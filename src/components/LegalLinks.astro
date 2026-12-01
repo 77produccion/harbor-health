@@ -1,12 +1,17 @@
 ---
 import { getLocale, getUI } from '../lib/i18n';
 import { legalUI, termsDocuments, termsRoute, termsSlugs } from '../lib/legal';
+import { accountDeletionCopy, accountDeletionRoute } from '../lib/account-deletion';
 import { cookiesRoute } from '../lib/cookies';
 
+interface Props { showHealthAccountDeletion?: boolean }
+const { showHealthAccountDeletion = false } = Astro.props;
 const locale = getLocale(Astro.url.pathname);
 const ui = getUI(Astro.url.pathname);
 const { title } = legalUI[locale];
 const currentRoute = Astro.url.pathname.replace(/\/?$/, '/');
+const deletionRoute = accountDeletionRoute(locale);
+const deletionCopy = accountDeletionCopy[locale];
 const noticeRoute = cookiesRoute(locale);
 ---
 
@@ -19,6 +24,11 @@ const noticeRoute = cookiesRoute(locale);
       </a>
     );
   })}
+  {showHealthAccountDeletion && (
+    <a href={deletionRoute} aria-current={currentRoute === deletionRoute ? 'page' : undefined}>
+      {deletionCopy.title}
+    </a>
+  )}
   <a href={noticeRoute} aria-current={currentRoute === noticeRoute ? 'page' : undefined}>
     {ui.consent.notice}
   </a>
