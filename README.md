@@ -27,7 +27,7 @@ Abrir http://127.0.0.1:4321/es/. La configuración de entorno es opcional para d
 | `content/site.json` | Idiomas, mercados, avisos y destinos CTA. |
 | `content/editorial/evidence.json` | Fuentes y bloqueos editoriales usados por los validadores; no se expone al visitante. |
 | `public/images/` | Imágenes utilizadas y originales necesarios para regenerarlas. |
-| `public/videos/` | Únicamente los dos clips integrados. |
+| `public/videos/` | Vídeos locales de portada y de los cierres de Health. |
 | `public/assets/motion/` | CSS de microinteracciones utilizado por la home. |
 | `scripts/` | Generación de imágenes, validación de contenido y build protegido. |
 | `tests/` | Pruebas unitarias y de navegador. |

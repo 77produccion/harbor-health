@@ -29,7 +29,7 @@ test('la navegación usa solo el símbolo y el eslogan se lee fuera del logo', a
     await expect(page.locator('header .brand-wordmark-name')).toHaveText('Harbor');
     await expect(page.locator('header .brand-wordmark-product span')).toHaveText(['H', 'e', 'a', 'l', 't', 'h']);
     await expect(page.getByRole('link', { name: 'Harbor Health, inicio', exact: true })).toBeVisible();
-    const slogan = page.locator('footer .hw-brand-slogan[lang="en"], footer .brand-slogan[lang="en"]');
+    const slogan = page.locator('footer .brand-slogan[lang="en"]');
     await expect(slogan).toContainText('Understanding your Health.');
     await expect(slogan).toContainText('Understanding Why.™');
     await expect(page.locator('header')).not.toContainText('Understanding');
@@ -67,7 +67,7 @@ test('las imágenes aportadas cargan con recortes propios y originales conservad
   const hero = page.locator('[data-hero-image]');
   await expect(hero).toHaveAttribute('src', '/images/home-workspace-poster-1600.webp');
   await expect.poll(() => hero.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
-  for (const selector of ['[data-health-ending-photo] img']) {
+  for (const selector of ['[data-health-atmosphere="closing-home"] img']) {
     const image = page.locator(selector);
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);

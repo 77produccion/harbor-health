@@ -6,7 +6,7 @@ test.beforeEach(async ({ page }) => {
   })));
 });
 
-test('portada: imagen 16:9, clip ligero sin controles que no se repite al volver', async ({ page }) => {
+test('portada: vídeo 16:9 en bucle y pausa persistente desde el pie', async ({ page }) => {
   await page.goto('/es/');
   const hero = page.locator('[data-editorial-video="hero-workspace"]');
   const box = (await hero.boundingBox())!;
@@ -15,15 +15,23 @@ test('portada: imagen 16:9, clip ligero sin controles que no se repite al volver
   await expect(video).toHaveCSS('object-fit', 'contain');
   await expect(video).toHaveAttribute('data-video-src', '/videos/health-workspace-720.mp4');
   await expect(hero.locator('button')).toHaveCount(0);
-  expect(await video.evaluate((v: HTMLVideoElement) => v.muted && !v.loop && !v.controls)).toBe(true);
+  expect(await video.evaluate((v: HTMLVideoElement) => v.muted && v.loop && !v.controls)).toBe(true);
   await expect(hero).toHaveAttribute('data-playing', 'true');
-  await expect(hero).toHaveAttribute('data-video-finished', '', { timeout: 9000 });
-  await expect(hero).toHaveAttribute('data-playing', 'false');
-  expect(await video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeLessThan(5);
+  await video.evaluate((v: HTMLVideoElement) => new Promise<void>((resolve) => {
+    v.addEventListener('seeked', () => resolve(), { once: true });
+    v.currentTime = v.duration - 0.4;
+  }));
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeLessThan(2);
   await page.locator('#professionals').scrollIntoViewIfNeeded();
-  await page.evaluate(() => scrollTo(0, 0));
-  await expect(hero).toHaveAttribute('data-video-finished', '');
   await expect(hero).toHaveAttribute('data-playing', 'false');
+  const control = page.locator('footer [data-editorial-video-toggle]');
+  await control.click();
+  await expect(control).toHaveText('Reproducir vídeo');
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect(hero).toHaveAttribute('data-playing', 'false');
+  await page.reload();
+  await expect(video).not.toHaveAttribute('src', /.+/);
+  await expect(control).toHaveText('Reproducir vídeo');
 });
 
 for (const width of [390, 1440, 1900]) {
@@ -44,6 +52,28 @@ for (const width of [390, 1440, 1900]) {
   });
 }
 
+for (const [path, clip] of [
+  ['/es/', 'notebook'],
+  ['/es/conocimiento-y-limites/', 'water'],
+  ['/es/profesionales/', 'pages'],
+]) {
+  test(`el cierre ${clip} carga el clip solo al entrar en pantalla`, async ({ page }) => {
+    await page.setViewportSize({ width: clip === 'notebook' ? 390 : 1440, height: 900 });
+    await page.goto(path);
+    const background = page.locator(`[data-editorial-video="${clip}"]`);
+    const video = background.locator('video');
+    await expect(background.locator('video[src]')).toHaveCount(0);
+    await background.scrollIntoViewIfNeeded();
+    await expect(video).toHaveAttribute('src', `/videos/health-closing-${clip}.mp4`);
+    await expect(background).toHaveClass(/has-video-frame/);
+    await expect(background).toHaveAttribute('data-video-finished', '', { timeout: 9000 });
+    await expect(background).toHaveAttribute('data-playing', 'false');
+    expect(await video.evaluate((el: HTMLVideoElement) =>
+      el.duration <= 4.4 && !el.loop && el.muted && !el.controls,
+    )).toBe(true);
+  });
+}
+
 test('ahorro de datos conserva el poster sin solicitar el vídeo', async ({ page }) => {
   await page.addInitScript(() =>
     Object.defineProperty(navigator, 'connection', {
@@ -55,6 +85,9 @@ test('ahorro de datos conserva el poster sin solicitar el vídeo', async ({ page
   );
   await page.goto('/es/');
   await expect(page.locator('[data-hero-image]')).toBeVisible();
+  const closing = page.locator('[data-editorial-video="notebook"]');
+  await closing.scrollIntoViewIfNeeded();
+  await expect.poll(() => closing.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator('video[src]')).toHaveCount(0);
 });
 

@@ -94,14 +94,6 @@ export function initHealthEditorial() {
         });
       });
     }
-    const endingPhoto = document.querySelector<HTMLElement>('[data-health-ending-photo]');
-    if (endingPhoto) {
-      openMedia(endingPhoto);
-      gsap.fromTo(endingPhoto.querySelector('img'), { scale: 1.15 }, {
-        scale: 1, ease: 'none',
-        scrollTrigger: { trigger: endingPhoto, start: 'top 95%', end: 'center 50%', scrub: 0.6 },
-      });
-    }
   }, document.body);
 
   refreshOnMedia(document.body, () => {

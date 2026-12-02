@@ -43,9 +43,32 @@ En `public/images/`; se conservan intactos. Los nombres aportados se mantienen p
 
 Los cuatro posters se conservan como recursos ya extraídos de los clips, a 0,5 segundos para evitar el inicio negro. Se sirven con `srcset`; no hace falta FFmpeg para construir. Si cambia un clip, sustituir también sus dos posters y ejecutar las pruebas de medios.
 
-Los MP4 originales `harbor-line-visual.mp4` y `harbor-line-visual (1).mp4` se conservan intactos (14,4 y 9 MB). La web usa los derivados H.264 1280×720, sin audio, CRF 29, preset slow, `yuv420p` y `faststart` (1,38 y 0,92 MB). Los archivos conservan el metraje; el navegador solo reproduce hasta 4,4 segundos y no hace bucle. En Profesionales el marco usa `object-fit: cover`. Compilar no requiere FFmpeg. Los clips `(2)` de ejercicio y `(3)` de tensión arterial no se integran ni acreditan prestaciones de Health.
+Los MP4 originales `harbor-line-visual.mp4` y `harbor-line-visual (1).mp4` se conservan intactos (14,4 y 9 MB). La web usa los derivados H.264 1280×720, sin audio, CRF 29, preset slow, `yuv420p` y `faststart` (1,38 y 0,92 MB). Los vídeos de portada conservan el metraje y se reproducen en bucle mientras están visibles. El pie permite pausarlos sin añadir controles sobre la imagen. En Profesionales el marco usa `object-fit: cover`. Compilar no requiere FFmpeg. Los clips `(2)` de ejercicio y `(3)` de tensión arterial no se integran ni acreditan prestaciones de Health.
 
 Las fotografías de `ScenePhoto.astro` usan ocho variantes `cinematic-{preparation,documents,questions,clinician}-{480,800}.webp`, regeneradas desde los originales por `scripts/build-editorial-images.mjs`. El `sizes` de cada consumidor evita descargar el original de 1400 px en marcos pequeños. Las capturas profesionales y móvil también declaran el tamaño real de su composición.
+
+`HealthAtmosphere.astro` usa cuatro imágenes editoriales generadas con GPT Images el 2 de diciembre de 2026: papel y luz en Cómo funciona, libros y gafas en Profesionales, un sobre y lápiz en Acceso, y una superficie de agua en el cierre de Fuentes y límites. Ninguna representa pacientes, instalaciones ni una interfaz del producto. Las imágenes anteriores se conservan intactas.
+
+Cada motivo `health-atmosphere-*` tiene recortes 4:5 para móvil (480 y 720 px) y 16:9 para escritorio (800 y 1280 px); WebP preferente y JPEG progresivo de respaldo. El build sirve solo variantes locales optimizadas, no los PNG fuente ni una API de imágenes. Las capas tienen carga diferida, prioridad baja, máscara hacia el texto y menor opacidad en móvil. No deben contener información necesaria para entender la sección.
+
+Las portadas de Cómo funciona y Ejemplo usan dos composiciones distintas generadas con GPT Images (`health-editorial-process-*` y `health-editorial-example-*`): escáner con papel en blanco y preparación de una libreta, respectivamente. Son imágenes ambientales: no describen equipos requeridos, usuarios ni datos reales. Se sirven como WebP de 640/1200 px o JPEG de respaldo. Las fotos interiores se asignan por identificador de sección en `src/lib/editorial-media.ts` y no se heredan entre rutas.
+
+### Fondos de los CTA finales de Harbor Health
+
+Los seis cierres usan una base azul y un fondo decorativo por vista. `HealthAtmosphere.astro` limita la opacidad al 27 % en escritorio y al 18 % en móvil, antes del desvanecido. Se conserva el mismo esquema de recortes WebP y respaldo JPEG.
+
+| Vista | Fuente del motivo |
+| --- | --- |
+| Portada | `src/assets/health-notebook.jpg`, libreta de Unsplash documentada arriba. |
+| Cómo funciona | `editorial-writing-1400.webp`, detalle de manos escribiendo. |
+| Ejemplo | `editorial-questions-1400.webp`, la imagen original de preparación, reencuadrada para el cierre. |
+| Fuentes y límites | `health-atmosphere-tide-*`, superficie de agua generada. |
+| Profesionales | [Libro abierto junto a una planta · Pexels](https://www.pexels.com/photo/an-open-book-on-a-table-next-to-a-plant-15954750). |
+| Acceso | [Luz de ventana sobre pared azul · Pexels](https://www.pexels.com/photo/sun-shining-on-blue-wall-through-sheer-curtain-16260994). |
+
+Las dos imágenes de Pexels se usan con su [licencia de contenido](https://www.pexels.com/license/) y se sirven como derivados locales. Los fondos no son material clínico ni representan usuarios del producto.
+
+**Vídeo de stock de los cierres:** [superficie marina](https://www.pexels.com/video/serene-blue-ocean-surface-in-slow-motion-33937706) en Fuentes y límites (`health-closing-water.mp4`), [escritura en una libreta](https://www.pexels.com/video/person-writing-on-a-notebook-8478110) en portada (`health-closing-notebook.mp4`) y [páginas de un libro](https://www.pexels.com/video/close-up-view-of-the-flipping-pages-of-an-old-book-13617608) en Profesionales (`health-closing-pages.mp4`). Se usan bajo la [licencia de Pexels](https://www.pexels.com/license/). Los derivados locales duran 4,2 segundos, son MP4 H.264 16:9 sin pista de audio, y se reproducen una sola vez al entrar en pantalla. Los planos de papel se suavizaron para que no se pueda leer el texto. La foto queda como respaldo con ahorro de datos, sin JavaScript o si el vídeo no se reproduce.
 
 ## Capturas de producto
 

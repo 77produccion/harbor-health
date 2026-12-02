@@ -25,7 +25,9 @@ for (const width of [390, 768, 1024, 1440]) {
     await expect(page.locator('.health-trust [data-knowledge-backdrop]')).toBeVisible();
     await expect(page.locator('.health-trust [data-knowledge-node]')).toHaveCount(3);
     await expect(page.locator('.health-trust [data-product-capture]')).toHaveCount(0);
-    await expect(page.locator('[data-health-ending-photo] img')).toHaveAttribute('srcset', /480w/);
+    const ending = page.locator('#closing [data-health-atmosphere="closing-home"]');
+    await expect(ending.locator('source[media][type="image/webp"]')).toHaveAttribute('srcset', /480w/);
+    await expect(ending).toHaveCSS('pointer-events', 'none');
     const firstAnswer = page.locator('.hw-faq-answers details').first();
     await expect(firstAnswer).toHaveAttribute('open', '');
     await expect(firstAnswer.locator('p')).toBeVisible();

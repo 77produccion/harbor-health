@@ -1,0 +1,102 @@
+---
+interface Props {
+  motif: 'paper' | 'reference' | 'access' | 'tide'
+    | 'closing-home' | 'closing-process' | 'closing-example' | 'closing-clinical' | 'closing-access';
+  tone?: 'light' | 'dark';
+  closing?: boolean;
+}
+const { motif, tone = 'light', closing = false } = Astro.props;
+const base = `/images/health-atmosphere-${motif}`;
+const mobile = '(max-width: 699px)';
+const desktopSizes = closing ? '100vw' : motif === 'access' ? '50vw' : '62vw';
+const closingVideo: Partial<Record<Props['motif'], string>> = {
+  'closing-home': 'notebook',
+  'closing-clinical': 'pages',
+  tide: 'water',
+};
+const clip = closing ? closingVideo[motif] : undefined;
+---
+
+<div
+  class:list={['health-atmosphere', closing && 'health-atmosphere-closing']}
+  data-health-atmosphere={motif}
+  data-editorial-video={clip || undefined}
+  data-tone={tone}
+  aria-hidden="true"
+>
+  <picture>
+    <source media={mobile} type="image/webp" srcset={`${base}-480.webp 480w, ${base}-720.webp 720w`} sizes="100vw" width="480" height="600" />
+    <source media={mobile} type="image/jpeg" srcset={`${base}-480.jpg`} width="480" height="600" />
+    <source type="image/webp" srcset={`${base}-800.webp 800w, ${base}-1280.webp 1280w`} sizes={desktopSizes} width="1280" height="720" />
+    <img src={`${base}-800.jpg`} width="800" height="450" alt="" loading="lazy" decoding="async" fetchpriority="low" />
+  </picture>
+  {clip && <video data-video-src={`/videos/health-closing-${clip}.mp4`} muted playsinline preload="none" tabindex="-1"></video>}
+</div>
+
+<script>
+  import { initEditorialVideos } from '../scripts/editorial-video';
+  initEditorialVideos();
+</script>
+
+<style>
+  .health-atmosphere {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 38%;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: .2;
+    mask-image: linear-gradient(90deg, transparent, #000 55%);
+  }
+  .health-atmosphere picture, .health-atmosphere img { display: block; width: 100%; height: 100%; }
+  .health-atmosphere img { object-fit: cover; object-position: center; }
+  .health-atmosphere[data-tone='light'] img { filter: grayscale(.72); }
+  .health-atmosphere[data-health-atmosphere='paper'] {
+    inset-block-end: auto;
+    height: min(72%, 540px);
+    mask-image: radial-gradient(ellipse at 90% 0%, #000, #000 24%, transparent 76%);
+  }
+  .health-atmosphere[data-tone='dark'] { opacity: .34; }
+  .health-atmosphere[data-health-atmosphere='access'] img { object-position: center 38%; }
+  .health-atmosphere-closing[data-tone='dark'] {
+    inset: 0;
+    opacity: .27;
+    mask-image: linear-gradient(105deg, transparent 12%, #000 86%);
+  }
+  .health-atmosphere-closing img { filter: grayscale(.8); }
+  .health-atmosphere-closing video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(.8);
+    opacity: 0;
+    transition: opacity .45s ease;
+  }
+  .health-atmosphere-closing.has-video-frame video { opacity: 1; }
+  .health-atmosphere-closing[data-health-atmosphere='closing-home'] {
+    inset-block-end: 25%;
+    mask-image: radial-gradient(ellipse at 90% 30%, #000 4%, transparent 76%);
+  }
+  .health-atmosphere[data-health-atmosphere='tide'] :is(img, video) { object-position: center 75%; }
+  @media (max-width: 699px) {
+    .health-atmosphere {
+      inset-inline-start: 0;
+      opacity: .14;
+      mask-image: linear-gradient(170deg, #000, transparent 58%);
+    }
+    .health-atmosphere[data-tone='dark'] { opacity: .24; }
+    .health-atmosphere-closing[data-tone='dark'] {
+      opacity: .18;
+      mask-image: linear-gradient(155deg, #000 5%, transparent 83%);
+    }
+    .health-atmosphere-closing[data-health-atmosphere='closing-home'] {
+      inset-block-end: 50%;
+      mask-image: radial-gradient(ellipse at 90% 9%, #000 6%, transparent 85%);
+    }
+  }
+  @media (forced-colors: active), print {
+    .health-atmosphere { display: none; }
+  }
+</style>

@@ -36,16 +36,61 @@
   border-color: #74909f;
 }
 .sc-closing.sc-closing-center .action.action-secondary:hover { background: #e8f2f5; }
-.sc-page.sc-page-evidence .sc-closing {
-  background: linear-gradient(122deg, #061a33, #173c59);
+.sc-page:is(.sc-page-process, .sc-page-evidence, .sc-page-clinical) .sc-closing {
+  background: radial-gradient(ellipse at 88% 14%, #24536b, transparent 70%), #061a33;
+}
+.sc-page .sc-closing.sc-closing-final {
+  color: #fff;
+  background: radial-gradient(ellipse at 87% 22%, #21516c, transparent 80%), #061a33;
+}
+.sc-page .sc-closing-final::after { content: none; }
+.sc-page .sc-closing-final .sc-closing-copy > p { color: #e6eef6; }
+.sc-page .sc-closing-final .sc-actions a.action:not(.action-secondary) {
+  color: #061a33;
+  background: #f7fbff;
+  border-color: #f7fbff;
+}
+.sc-page .sc-closing-final .sc-actions a.action-secondary {
+  color: #f2f8fb;
+  background: #061a33;
+  border-color: #c2d7e4;
+}
+.sc-page .sc-closing-final .sc-actions a.action:hover {
+  color: #061a33;
+  background: #d9edf7;
+  border-color: #d9edf7;
 }
 
 .sc-editorial-process {
+  position: relative;
+  isolation: isolate;
   padding: clamp(3.75rem, 8vw, 8rem) var(--sc-edge);
   color: #16354b;
   background:
     radial-gradient(ellipse at 98% 15%, #d8eaed 0, transparent 46%),
     #f5f8f8;
+}
+.sc-reference-atmospheric {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(120deg, #f5f8f9, #eaf1f1);
+}
+.sc-reference-atmospheric > [data-health-atmosphere] {
+  inset: 0 0 auto 54%;
+  height: min(100%, 700px);
+  opacity: .16;
+}
+.sc-page-choice .sc-paths .sc-path {
+  min-height: clamp(230px, 32vw, 430px);
+  background: #09283e;
+}
+.sc-page-choice .sc-paths .sc-path-solid {
+  background: radial-gradient(ellipse at 90% 8%, #356678, #12344b 80%);
+}
+.sc-page-choice .sc-paths .sc-path::after { content: none; }
+.sc-page-choice .sc-path > [data-health-atmosphere] { inset-inline-start: 0; }
+@media (max-width: 699px) {
+  .sc-reference-atmospheric > [data-health-atmosphere] { inset-inline-start: 0; opacity: .12; }
 }
 .sc-editorial-process-head {
   max-width: 1480px;
@@ -144,3 +189,5 @@
   .sc-process-symbol { width: 39px; height: 39px; }
   .sc-process-symbol svg { width: 20px; }
 }
+.sc-hero-media > picture { display: contents; }
+.sc-example-views { display: grid; align-content: start; gap: 1rem; min-width: 0; }

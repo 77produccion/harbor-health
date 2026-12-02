@@ -78,6 +78,10 @@
 !/public/images/editorial-notes-1400.webp
 !/public/images/editorial-clinician-1000.webp
 !/public/images/cinematic-*.webp
+!/public/images/health-atmosphere-*.webp
+!/public/images/health-atmosphere-*.jpg
+!/public/images/health-editorial-*.webp
+!/public/images/health-editorial-*.jpg
 !/public/images/og-health.png
 !/public/images/og-health-en.png
 !/public/images/og-health-nl.png
@@ -90,6 +94,7 @@
 !/public/videos/harbor-line-visual (1).mp4
 !/public/videos/health-workspace-720.mp4
 !/public/videos/health-professional-720.mp4
+!/public/videos/health-closing-*.mp4
 
 # Siempre privados/generados, incluso dentro de directorios admitidos.
 node_modules/

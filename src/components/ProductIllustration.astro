@@ -1,5 +1,5 @@
 ---
-import { BookOpen, Camera, ClipboardPenLine, FileText, FileUp, Quote, Type } from '@lucide/astro';
+import { Activity, BookOpen, Camera, CircleCheck, ClipboardPenLine, Clock, FileText, FileUp, FlaskConical, HelpCircle, Pill, Quote, Stethoscope, TriangleAlert, Type } from '@lucide/astro';
 import { getLocale, getUI } from '../lib/i18n';
 import editorial from '../../content/health-editorial.json';
 import illustrations from '../../content/product-illustrations.json';
@@ -23,6 +23,14 @@ const title = report ? (compact ? labels.reportPreview : copy.review)
 const Symbol = report || variant === 'upload' ? FileText : variant === 'questions' ? Quote
   : variant === 'medical-library' ? BookOpen : ClipboardPenLine;
 const methods = [Camera, FileUp, Type];
+const topics = [Activity, FlaskConical, Clock, TriangleAlert, Stethoscope, Pill, FileText, HelpCircle];
+const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+const rows = [
+  { test: 'WBC', result: 6.4, unit: '×10⁹/L', min: 4, max: 10 },
+  { test: 'RBC', result: 4.7, unit: '×10¹²/L', min: 4.2, max: 5.4 },
+  { test: 'HGB', result: 13.8, unit: 'g/dL', min: 12, max: 16 },
+  { test: 'PLT', result: 246, unit: '×10⁹/L', min: 150, max: 400 },
+];
 ---
 
 <div
@@ -30,19 +38,18 @@ const methods = [Camera, FileUp, Type];
   data-product-illustration={variant}
   aria-hidden={compact ? 'true' : undefined}
 >
-  <div class="product-illustration-title"><Symbol size={20} stroke-width={1.65} aria-hidden="true" /><strong>{title}</strong></div>
+  <div class="product-illustration-title"><Symbol size={20} stroke-width={1.65} aria-hidden="true" /><strong>{title}</strong><span class="product-sample">{copy.sample}</span></div>
   {report && (
     <div class="product-illustration-data">
-      {compact ? (
-        <>
-          <div class="product-illustration-row">{copy.data.map((label) => <span>{label}</span>)}</div>
-          {['WBC', 'RBC', 'HGB'].map((label) => (
-            <div class="product-illustration-row"><b>{label}</b><i></i><i></i><i></i></div>
+      {!compact && <p class="product-source"><FileText size={15} aria-hidden="true" />{ui.product.files.laboratory}</p>}
+      <table aria-label={`${copy.entry} · ${copy.sample}`}>
+        <thead><tr>{copy.data.map((label) => <th scope="col">{label}</th>)}</tr></thead>
+        <tbody>
+          {rows.slice(0, compact ? 3 : rows.length).map(({ test, result, unit, min, max }) => (
+            <tr><th scope="row">{test}</th><td>{number.format(result)} <span class="product-unit">{unit}</span></td><td>{number.format(min)}–{number.format(max)}</td></tr>
           ))}
-        </>
-      ) : (
-        <ul role="list">{copy.data.map((label) => <li>{label}</li>)}</ul>
-      )}
+        </tbody>
+      </table>
     </div>
   )}
   {variant === 'upload' && (
@@ -50,14 +57,33 @@ const methods = [Camera, FileUp, Type];
       {methods.map((Icon, index) => <li><Icon size={21} aria-hidden="true" />{copy.upload[index]}</li>)}
     </ul>
   )}
-  {variant === 'questions' && question && <blockquote>{question}</blockquote>}
-  {(variant === 'medical-library' || variant === 'medical-proposal') && (
-    <ul class="product-illustration-fields" role="list">
-      <li>{variant === 'medical-library' ? ui.product.reading : copy.scope}</li>
-      <li>{ui.knowledge.source}</li>
-    </ul>
+  {variant === 'questions' && (
+    <div class="product-consultation">
+      <p class="product-field-label">{copy.reason}</p>
+      <ul class="product-topic-list" role="list">
+        {topics.map((Icon, index) => (
+          <li class:list={[index === 1 && 'product-topic-selected']}>
+            <Icon size={18} aria-hidden="true" /><span>{copy.topics[index]}</span>
+            {index === 1 && <CircleCheck size={15} aria-hidden="true" />}
+          </li>
+        ))}
+      </ul>
+      {question && <blockquote>{question}</blockquote>}
+    </div>
   )}
-  {!compact && <p class="product-illustration-note">{ui.product.note}</p>}
+  {variant === 'medical-library' && (
+    <div class="product-library">
+      <div class="product-library-source"><BookOpen size={17} aria-hidden="true" /><span><b>{ui.knowledge.source}</b><small>{copy.draft}</small></span></div>
+      <div class="product-library-entry"><strong>{copy.entry}</strong><p>{copy.values[0]}</p></div>
+    </div>
+  )}
+  {variant === 'medical-proposal' && (
+    <dl class="product-proposal">
+      {copy.fields.map((label, i) => (
+        <div><dt>{label}</dt><dd>{[copy.values[0], copy.values[1], copy.draft, copy.values[2]][i]}</dd></div>
+      ))}
+    </dl>
+  )}
 </div>
 
 <style>
@@ -71,34 +97,46 @@ const methods = [Camera, FileUp, Type];
     overflow-wrap: anywhere;
     box-shadow: 0 18px 36px -31px #061a3370;
   }
-  .product-illustration-title { display: flex; align-items: center; gap: .55rem; color: #135e69; }
+  .product-illustration-title { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .55rem; color: #135e69; }
+  .product-sample { margin-inline-start: auto; font-size: .72em; color: #34566b; }
   .product-illustration-title svg,
   .product-illustration-methods svg { flex-shrink: 0; }
   .product-illustration strong { font-weight: 600; }
   .product-illustration ul { padding: 0; margin: .9rem 0 0; list-style: none; }
-  .product-illustration-data ul { display: flex; flex-wrap: wrap; gap: .6rem .85rem; padding-block: .65rem; border-block: 1px solid #b8cdd3; }
-  .product-illustration-data li { padding-inline-end: .8rem; border-inline-end: 1px solid #b8cdd3; }
-  .product-illustration-data li:last-child { padding-inline-end: 0; border: 0; }
+  .product-source { display: flex; align-items: center; gap: .4rem; margin: .75rem 0 .45rem; font-size: .8em; }
+  .product-illustration table { width: 100%; border-collapse: collapse; text-align: start; font-size: .85em; font-variant-numeric: tabular-nums; background: #fff; }
+  .product-illustration :is(th, td) { padding: .45em .6em; border-bottom: 1px solid #deeaec; text-align: start; }
+  .product-illustration thead { color: #27485b; background: #e9f2f5; }
+  .product-unit { white-space: nowrap; color: #35586c; }
   .product-illustration-methods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
   .product-illustration-methods li { display: grid; justify-items: center; gap: .45rem; padding: .65rem .3rem; background: #e9f4f4; text-align: center; }
   .product-illustration-methods svg { color: #146978; }
-  .product-illustration-fields li { border-block-start: 1px solid #b8cdd3; padding: .65rem 0; }
-  .product-illustration-note { color: #385970; margin: .85rem 0 0; font-size: .78rem; }
+  .product-field-label { font-weight: 600; margin: .8rem 0 0; }
+  .product-topic-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
+  .product-topic-list li { display: flex; align-items: center; gap: .4rem; padding: .48rem .5rem; border: 1px solid #d9e5e8; border-radius: .45rem; background: #fff; font-size: .77em; line-height: 1.35; }
+  .product-topic-list svg { flex-shrink: 0; color: #146978; }
+  .product-topic-list .product-topic-selected { background: #ddf1f4; border-color: #85b8c1; }
+  .product-topic-selected > svg:last-child { margin-inline-start: auto; }
+  .product-library { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1fr); gap: .65rem; margin-top: .8rem; }
+  .product-library-source, .product-library-entry, .product-proposal dd { padding: .7rem; border-radius: 5px; background: #eaf3f3; }
+  .product-library-entry { background: #fff; border: 1px solid #dce9ec; }
+  .product-library-source { display: flex; align-items: flex-start; gap: .45rem; font-size: .88em; }
+  .product-library-source svg { flex-shrink: 0; }
+  .product-library-source small { display: block; margin-top: .3rem; }
+  .product-library-entry p { margin: .3rem 0 0; }
+  .product-proposal { display: grid; gap: .65rem; margin: .8rem 0 0; }
+  .product-proposal dt { font-size: .8em; font-weight: 600; }
+  .product-proposal dd { margin: .23rem 0 0; font-size: .88em; }
+  .product-proposal div:nth-child(2) dd { border: 1px solid #72a6b1; background: #fff; }
   .product-illustration blockquote { margin: .85rem 0 0; padding-inline-start: .85rem; border-inline-start: 2px solid #347b8c; font: 500 clamp(1.25rem, 2.4vw, 2.05rem)/1.3 'Lora Variable', Georgia, serif; }
   .product-illustration-compact { padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
   .product-illustration-compact .product-illustration-title { color: #112f4d; font-size: clamp(.65rem, .9vw, .9rem); margin-block-end: .38rem; }
   .product-illustration-compact .product-illustration-title svg { width: 13px; height: 13px; }
-  .product-illustration-compact .product-illustration-data { border: 1px solid #d7e3ea; border-radius: 3px; }
-  .product-illustration-row {
-    display: grid;
-    grid-template-columns: 1.2fr repeat(3, 1fr);
-    align-items: center;
-    gap: .32rem;
-    min-height: clamp(.66rem, 1.45vw, 1.5rem);
-    padding-inline: .25rem;
-    border-block-start: 1px solid #e0e9ed;
-    font-size: clamp(.33rem, .55vw, .7rem);
+  .product-illustration-compact .product-illustration-data { border: 1px solid #d7e3ea; border-radius: 3px; overflow: hidden; }
+  .product-illustration-compact table { font-size: clamp(.38rem, .62vw, .67rem); }
+  @media (max-width: 440px) {
+    .product-library { grid-template-columns: minmax(0, 1fr); }
+    .product-topic-list li { gap: .25rem; }
+    .product-topic-list svg { width: 14px; }
   }
-  .product-illustration-row:first-child { border: 0; color: #28465d; background: #edf4fa; }
-  .product-illustration-row i { width: 46%; height: 3px; border-radius: 4px; background: #bdd1df; }
 </style>

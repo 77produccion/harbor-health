@@ -25,5 +25,5 @@ const { Content } = await render(page);
   <EditorialPage page={page} routes={routes}>
     <Content />
   </EditorialPage>
-  <Footer />
+  <Footer videoId={page.data.id === 'health.professionals' ? 'editorial-professional-video' : undefined} />
 </CommercialLayout>
