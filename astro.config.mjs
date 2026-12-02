@@ -20,7 +20,7 @@ export default defineConfig({
   integrations: [mdx()],
   output: 'static',
   i18n: {
-    defaultLocale: 'es',
+    defaultLocale: 'en',
     locales: ['es', 'en', 'nl', 'fr', 'pt', 'de', 'pap'],
     routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false },
   },
