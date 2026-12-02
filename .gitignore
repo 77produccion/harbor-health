@@ -94,6 +94,7 @@
 !/public/videos/harbor-line-visual (1).mp4
 !/public/videos/health-workspace-720.mp4
 !/public/videos/health-professional-720.mp4
+!/public/videos/health-closing-*.mp4
 
 # Siempre privados/generados, incluso dentro de directorios admitidos.
 node_modules/

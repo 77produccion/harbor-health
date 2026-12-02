@@ -44,6 +44,28 @@ for (const width of [390, 1440, 1900]) {
   });
 }
 
+for (const [path, clip] of [
+  ['/es/', 'notebook'],
+  ['/es/conocimiento-y-limites/', 'water'],
+  ['/es/profesionales/', 'pages'],
+]) {
+  test(`el cierre ${clip} carga el clip solo al entrar en pantalla`, async ({ page }) => {
+    await page.setViewportSize({ width: clip === 'notebook' ? 390 : 1440, height: 900 });
+    await page.goto(path);
+    const background = page.locator(`[data-editorial-video="${clip}"]`);
+    const video = background.locator('video');
+    await expect(background.locator('video[src]')).toHaveCount(0);
+    await background.scrollIntoViewIfNeeded();
+    await expect(video).toHaveAttribute('src', `/videos/health-closing-${clip}.mp4`);
+    await expect(background).toHaveClass(/has-video-frame/);
+    await expect(background).toHaveAttribute('data-video-finished', '', { timeout: 9000 });
+    await expect(background).toHaveAttribute('data-playing', 'false');
+    expect(await video.evaluate((el: HTMLVideoElement) =>
+      el.duration <= 4.4 && !el.loop && el.muted && !el.controls,
+    )).toBe(true);
+  });
+}
+
 test('ahorro de datos conserva el poster sin solicitar el vídeo', async ({ page }) => {
   await page.addInitScript(() =>
     Object.defineProperty(navigator, 'connection', {
@@ -55,6 +77,9 @@ test('ahorro de datos conserva el poster sin solicitar el vídeo', async ({ page
   );
   await page.goto('/es/');
   await expect(page.locator('[data-hero-image]')).toBeVisible();
+  const closing = page.locator('[data-editorial-video="notebook"]');
+  await closing.scrollIntoViewIfNeeded();
+  await expect.poll(() => closing.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator('video[src]')).toHaveCount(0);
 });
 

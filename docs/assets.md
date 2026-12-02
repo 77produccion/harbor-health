@@ -55,7 +55,7 @@ Las portadas de Cómo funciona y Ejemplo usan dos composiciones distintas genera
 
 ### Fondos de los CTA finales de Harbor Health
 
-Los seis cierres usan una base azul y un fondo decorativo estático por vista. `HealthAtmosphere.astro` limita la opacidad al 27 % en escritorio y al 18 % en móvil, antes del desvanecido. Se conserva el mismo esquema de recortes WebP y respaldo JPEG.
+Los seis cierres usan una base azul y un fondo decorativo por vista. `HealthAtmosphere.astro` limita la opacidad al 27 % en escritorio y al 18 % en móvil, antes del desvanecido. Se conserva el mismo esquema de recortes WebP y respaldo JPEG.
 
 | Vista | Fuente del motivo |
 | --- | --- |
@@ -68,7 +68,7 @@ Los seis cierres usan una base azul y un fondo decorativo estático por vista. `
 
 Las dos imágenes de Pexels se usan con su [licencia de contenido](https://www.pexels.com/license/) y se sirven como derivados locales. Los fondos no son material clínico ni representan usuarios del producto.
 
-**Preselección de vídeo de stock, sin integrar:** [superficie marina en cámara lenta](https://www.pexels.com/video/serene-blue-ocean-surface-in-slow-motion-33937706), [escritura en una libreta](https://www.pexels.com/video/person-writing-on-a-notebook-8478110) y [páginas de un libro](https://www.pexels.com/video/close-up-view-of-the-flipping-pages-of-an-old-book-13617608). Para una prueba, seleccionar un tramo horizontal breve, sin audio, sin marcas ni texto legible, y conservar la imagen estática como respaldo.
+**Vídeo de stock de los cierres:** [superficie marina](https://www.pexels.com/video/serene-blue-ocean-surface-in-slow-motion-33937706) en Fuentes y límites (`health-closing-water.mp4`), [escritura en una libreta](https://www.pexels.com/video/person-writing-on-a-notebook-8478110) en portada (`health-closing-notebook.mp4`) y [páginas de un libro](https://www.pexels.com/video/close-up-view-of-the-flipping-pages-of-an-old-book-13617608) en Profesionales (`health-closing-pages.mp4`). Se usan bajo la [licencia de Pexels](https://www.pexels.com/license/). Los derivados locales duran 4,2 segundos, son MP4 H.264 16:9 sin pista de audio, y se reproducen una sola vez al entrar en pantalla. Los planos de papel se suavizaron para que no se pueda leer el texto. La foto queda como respaldo con ahorro de datos, sin JavaScript o si el vídeo no se reproduce.
 
 ## Capturas de producto
 
