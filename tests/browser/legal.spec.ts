@@ -44,8 +44,8 @@ for (const [slug, document] of [['harbor-health', health], ['harbor-living', liv
 
 test('Health y Living tienen accesos distintos y enlazan los términos aplicables', async ({ page }) => {
   await page.goto('/');
-  await expect(page).toHaveURL(/\/es\/harbor-living\/$/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(livingHeading);
+  await expect(page).toHaveURL('/en/harbor-living/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('More peace of mind at home.');
 
   await page.goto('/es/');
   await expect(page.locator('main h1')).toContainText('resultados de laboratorio');

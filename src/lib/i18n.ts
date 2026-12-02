@@ -23,7 +23,7 @@ export function isLocale(value: string): value is Locale {
 }
 export function getLocale(pathname: string): Locale {
   const value = pathname.split('/')[1];
-  return isLocale(value) ? value : 'es';
+  return isLocale(value) ? value : 'en';
 }
 export function getUI(pathname: string) {
   return dictionaries[getLocale(pathname)];
