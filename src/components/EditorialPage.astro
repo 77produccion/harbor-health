@@ -5,6 +5,7 @@ import EditorialVideo from './EditorialVideo.astro';
 import ExplorePages from './ExplorePages.astro';
 import ProductIllustration from './ProductIllustration.astro';
 import HealthProcess from './HealthProcess.astro';
+import HealthAtmosphere from './HealthAtmosphere.astro';
 import illustrationCopy from '../../content/product-illustrations.json';
 import '../styles/health-interiors.css';
 import { Plus } from '@lucide/astro';
@@ -73,6 +74,7 @@ const { page, routes } = Astro.props;
 const [hero, ...sections] = page.data.sections;
 const locale = getLocale(Astro.url.pathname);
 const isProcess = page.data.id === 'health.how-it-works';
+const isTrust = page.data.id === 'health.trust';
 const sampleQuestion = page.data.id === 'health.demo'
   ? (await getHome(locale)).scenes.find((scene) => scene.id === 'consultation')?.items[0]?.title
   : undefined;
@@ -232,7 +234,6 @@ const captureForSection = (id: string) => {
 
     if (section.type === 'cards' && section.items) {
       if (page.data.id === 'health.access') {
-        const pathImages = [media.detail, '/images/home-clinician-poster-800.webp'];
         return (
           <section
             class="sc-paths"
@@ -249,18 +250,7 @@ const captureForSection = (id: string) => {
                 const linkedAction = section.actions?.find((actionId) => actionId === item.id);
                 return (
                   <article class:list={['sc-path', index === 1 && 'sc-path-solid']} data-scene-copy>
-                    {pathImages[index] && (
-                      <div class="sc-path-media" aria-hidden="true">
-                        <img
-                          src={pathImages[index]}
-                          width="1400"
-                          height="1000"
-                          alt=""
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </div>
-                    )}
+                    {index === 0 && <HealthAtmosphere motif="access" tone="dark" />}
                     <div class="sc-path-copy">
                       <h3>{item.title}</h3>
                       <p>{item.text}</p>
@@ -284,24 +274,15 @@ const captureForSection = (id: string) => {
 
       return (
         <section
-          class="sc-reference"
+          class="sc-reference sc-reference-atmospheric"
           id={section.id}
           data-visual-scene
           aria-labelledby={`section-${section.id}`}
         >
+          <HealthAtmosphere motif="reference" />
           <div class="sc-reference-aside" data-scene-copy>
             <h2 id={`section-${section.id}`}>{section.title}</h2>
             {section.text && <p>{section.text}</p>}
-            <figure class="sc-reference-media">
-              <img
-                src={media.accent}
-                width="1400"
-                height="1000"
-                alt=""
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
           </div>
           <div class="sc-reference-list">
             {section.items.map((item) => (
@@ -358,16 +339,7 @@ const captureForSection = (id: string) => {
           data-visual-scene
           aria-labelledby={`section-${section.id}`}
         >
-          <div class="sc-closing-media" aria-hidden="true">
-            <img
-              src={media.closing}
-              width="1600"
-              height="800"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
+          {isTrust && <HealthAtmosphere motif="tide" tone="dark" />}
           <div class="sc-closing-copy" data-scene-copy>
             <h2 id={`section-${section.id}`}>{section.title}</h2>
             {section.text && <p>{section.text}</p>}

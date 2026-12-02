@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import { BookOpen, ClipboardCheck, FileUp, MessageSquareText } from '@lucide/astro';
 import { getUI } from '../lib/i18n';
 import ProductIllustration from './ProductIllustration.astro';
+import HealthAtmosphere from './HealthAtmosphere.astro';
 
 type Section = CollectionEntry<'pages'>['data']['sections'][number];
 interface Props { section: Section; coverage?: Section }
@@ -12,6 +13,7 @@ const symbols = { upload: FileUp, review: ClipboardCheck, knowledge: BookOpen, p
 ---
 
 <section id={section.id} class="sc-editorial-process" data-flow-process data-visual-scene aria-labelledby="section-process">
+  <HealthAtmosphere motif="paper" />
   <div class="sc-editorial-process-head">
     <h2 id="section-process">{section.title}</h2>
     {section.text && <p>{section.text}</p>}

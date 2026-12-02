@@ -31,3 +31,40 @@ test('el ejemplo anterior conserva solo el contenido editorial, sin simulador', 
   await expect(page.locator('[data-product-illustration="questions"] blockquote')).toBeVisible();
   await expect(page.locator('[data-product-window], [data-download-pdf]')).toHaveCount(0);
 });
+
+for (const [route, motifs] of [
+  ['como-funciona', ['paper']],
+  ['conocimiento-y-limites', ['tide']],
+  ['profesionales', ['reference']],
+  ['ejemplo', []],
+  ['acceso', ['access']],
+] as const) {
+  test(`${route}: fondos selectivos, adaptativos y sin bloquear enlaces`, async ({ page }) => {
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`/es/${route}/`);
+      const layers = page.locator('[data-health-atmosphere]');
+      expect(await layers.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-health-atmosphere')))).toEqual(motifs);
+      for (const layer of await layers.all()) {
+        const img = layer.locator('img');
+        await expect(layer).toHaveAttribute('aria-hidden', 'true');
+        await expect(layer).toHaveCSS('pointer-events', 'none');
+        await expect(img).toHaveAttribute('alt', '');
+        await expect(img).toHaveAttribute('loading', 'lazy');
+        await expect(img).toHaveAttribute('fetchpriority', 'low');
+        await img.scrollIntoViewIfNeeded();
+        await expect.poll(() => img.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+        expect(await layer.evaluate((el) => Number(getComputedStyle(el).opacity))).toBeLessThanOrEqual(.34);
+        const motif = await layer.getAttribute('data-health-atmosphere');
+        const currentSrc = await img.evaluate((image: HTMLImageElement) => image.currentSrc);
+        expect(currentSrc).toContain(`health-atmosphere-${motif}-`);
+        expect(currentSrc).toMatch(width === 390 ? /-(480|720)\.webp$/ : /-(800|1280)\.webp$/);
+        const response = await page.request.get(currentSrc);
+        expect(response.ok()).toBe(true);
+        expect((await response.body()).byteLength).toBeLessThan(width === 390 ? 65_000 : 110_000);
+        await expect(layer.locator('source[type="image/jpeg"]')).toHaveAttribute('srcset', /-480\.jpg$/);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    }
+  });
+}

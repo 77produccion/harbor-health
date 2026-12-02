@@ -47,6 +47,10 @@ Los MP4 originales `harbor-line-visual.mp4` y `harbor-line-visual (1).mp4` se co
 
 Las fotografías de `ScenePhoto.astro` usan ocho variantes `cinematic-{preparation,documents,questions,clinician}-{480,800}.webp`, regeneradas desde los originales por `scripts/build-editorial-images.mjs`. El `sizes` de cada consumidor evita descargar el original de 1400 px en marcos pequeños. Las capturas profesionales y móvil también declaran el tamaño real de su composición.
 
+`HealthAtmosphere.astro` usa cuatro imágenes editoriales generadas con GPT Images el 2 de diciembre de 2026: papel y luz en Cómo funciona, libros y gafas en Profesionales, un sobre y lápiz en Acceso, y una superficie de agua en el cierre de Fuentes y límites. Ninguna representa pacientes, instalaciones ni una interfaz del producto. Las imágenes anteriores se conservan intactas.
+
+Cada motivo `health-atmosphere-*` tiene recortes 4:5 para móvil (480 y 720 px) y 16:9 para escritorio (800 y 1280 px); WebP preferente y JPEG progresivo de respaldo. El build sirve solo variantes locales optimizadas, no los PNG fuente ni una API de imágenes. Las capas tienen carga diferida, prioridad baja, máscara hacia el texto y menor opacidad en móvil. No deben contener información necesaria para entender la sección.
+
 ## Capturas de producto
 
 `content/product-captures.json` contiene dimensiones, pies y textos alternativos de las ocho capturas integradas, además de los controles del visor en siete idiomas. Las capturas siguen en inglés, con `lang="en"`, sin simular traducciones de la interfaz. `ProductCapture.astro` proporciona carga diferida, fuentes responsive y enlaces a la imagen completa. Con JavaScript, `src/scripts/capture-viewer.ts` abre un diálogo en la misma página, con entrada/salida suave, zoom, desplazamiento de la imagen ampliada, Escape, cierre exterior y retorno del foco. La imagen completa se carga al abrir el visor. Sin JavaScript, el enlace conserva su destino en la misma pestaña; no abre ventanas nuevas.
