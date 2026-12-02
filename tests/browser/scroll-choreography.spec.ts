@@ -1,30 +1,22 @@
 import { test, expect } from '@playwright/test';
 import { readdir, readFile } from 'node:fs/promises';
 
-test('el proceso sigue el scroll y se recorre en ambos sentidos', async ({ page }) => {
+test('los cuatro pasos se leen sin fijar la pantalla y la revisión anima en ambos sentidos', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/es/como-funciona/');
-  const scene = page.locator('.sc-steps');
-  await expect(scene).toHaveClass(/is-scroll-story/);
-  const bounds = await scene.evaluate((el) => ({
-    top: el.getBoundingClientRect().top + scrollY,
-    range: el.getBoundingClientRect().height - innerHeight,
-  }));
-  const last = scene.locator('.sc-step').last();
-  const progress = () =>
-    last.evaluate((el) => Number(getComputedStyle(el).getPropertyValue('--step-progress')));
-  await page.evaluate(
-    ({ top, range }) => window.scrollTo({ top: top + range, behavior: 'instant' }),
-    bounds,
-  );
-  await expect.poll(progress).toBeGreaterThan(0.95);
-  await page.evaluate(({ top }) => window.scrollTo({ top, behavior: 'instant' }), bounds);
-  await expect.poll(progress).toBeLessThan(0.05);
-  // The words themselves never wait for a reveal to become readable.
-  await expect(last.locator('p')).toHaveCSS('opacity', '1');
-  await page.setViewportSize({ width: 1440, height: 618 });
+  const scene = page.locator('[data-flow-process]');
+  await page.getByRole('link', { name: 'Ver los cuatro pasos' }).click();
+  await expect(page).toHaveURL(/#process$/);
+  await expect(scene.locator('[data-process-entry]')).toHaveCount(4);
   await expect(scene).not.toHaveClass(/is-scroll-story/);
-  await expect(scene.locator('.sc-step')).toHaveCount(4);
+  const review = scene.locator('[data-process-entry="review"]');
+  const progress = () =>
+    review.evaluate((el) => Number(getComputedStyle(el).getPropertyValue('--review-progress')));
+  await review.evaluate((el) => window.scrollTo({ top: scrollY + el.getBoundingClientRect().top, behavior: 'instant' }));
+  await expect.poll(progress).toBeGreaterThan(0.95);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await expect.poll(progress).toBeLessThan(0.2);
+  await expect(review.locator('h3')).toHaveCSS('opacity', '1');
 });
 
 test('OS reduce no apaga la experiencia completa solicitada por el responsable', async ({
@@ -34,6 +26,7 @@ test('OS reduce no apaga la experiencia completa solicitada por el responsable',
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/es/');
   const hero = page.locator('[data-editorial-video="hero-workspace"]');
+  await hero.scrollIntoViewIfNeeded();
   await expect(hero).toHaveAttribute('data-playing', 'true');
   const backdrop = page.locator('[data-knowledge-backdrop]');
   await expect(backdrop).toHaveCSS('clip-path', /inset/);
@@ -68,7 +61,7 @@ test('todas las vistas mantienen contenido y navegación sin JavaScript', async 
   ]) {
     await page.goto(`${baseURL}/es/${route}`);
     await expect(page.locator('h1')).toBeVisible();
-    const items = page.locator('.sc-step, .sc-reference-list article, .hw-journey-chapter');
+    const items = page.locator('[data-process-entry], .sc-step, .sc-reference-list article, .hw-journey-chapter');
     for (const item of await items.all()) await expect(item).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   }

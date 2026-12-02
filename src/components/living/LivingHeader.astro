@@ -1,0 +1,52 @@
+---
+import { Menu, X } from '@lucide/astro';
+import type { Locale } from '../../lib/i18n';
+import { getUI } from '../../lib/i18n';
+import { privacyUI } from '../../lib/legal';
+import living from '../../../content/living.json';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const page = living[locale];
+const ui = getUI(Astro.url.pathname);
+const links = [
+  { href: `${page.route}#harbor-family`, label: page.familyHeading },
+  { href: `${page.route}#organizations`, label: page.organizationHeading },
+  { href: `/${locale}/`, label: 'Harbor Health' },
+];
+const { contact } = privacyUI[locale];
+---
+
+<header class="living-nav" data-living-header>
+  <div class="living-wrap">
+    <a class="living-mark" href={page.route} aria-current={Astro.url.pathname === page.route ? 'page' : undefined}>
+      <img src="/images/harbor-living-wordmark.webp" width="512" height="163" alt="Harbor Living" />
+    </a>
+    <nav class="living-nav-desktop" aria-label={ui.a11y.navigation}>
+      {links.map(({ href, label }) => <a href={href}>{label}</a>)}
+      <a class="living-nav-contact" href="#living-contact">{contact}</a>
+    </nav>
+    <details class="living-nav-mobile" data-living-menu>
+      <summary aria-label={ui.nav.menu}>
+        <Menu class="living-menu-open" size={21} aria-hidden="true" />
+        <X class="living-menu-close" size={21} aria-hidden="true" />
+      </summary>
+      <nav aria-label={ui.a11y.mobile}>
+        {links.map(({ href, label }) => <a href={href}>{label}</a>)}
+        <a href="#living-contact">{contact}</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('[data-living-menu]');
+  menu?.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('a')) menu.open = false;
+  });
+  menu?.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary')?.focus();
+  });
+</script>

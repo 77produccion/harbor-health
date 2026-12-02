@@ -8,6 +8,7 @@
 !/README.md
 !/THIRD_PARTY_NOTICES.md
 !/astro.config.mjs
+!/vercel.json
 !/package.json
 !/package-lock.json
 !/playwright.config.ts
@@ -59,6 +60,7 @@
 !/public/images/b87f262f-a492-4ef8-ac85-de128a1a4eef.png
 !/public/images/harbor-health.png
 !/public/images/harbor-health-symbol.webp
+!/public/images/harbor-living-wordmark.webp
 !/public/images/favicon.png
 !/public/images/home-workspace-poster-1600.webp
 !/public/images/home-workspace-poster-800.webp

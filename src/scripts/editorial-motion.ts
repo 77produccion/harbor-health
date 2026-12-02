@@ -8,10 +8,10 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
  * SplitText is included in GSAP; autoSplit preserves wraps when fonts/width change.
  * Call inside a GSAP context/matchMedia so the original markup is restored on exit.
  */
-export function enterHero(copy: HTMLElement) {
+export function enterHero(copy: HTMLElement, splitLines = true) {
   const title = copy.querySelector('h1');
   if (!title) return;
-  SplitText.create(title, {
+  if (splitLines) SplitText.create(title, {
     type: 'lines',
     mask: 'lines',
     autoSplit: true,
@@ -25,6 +25,7 @@ export function enterHero(copy: HTMLElement) {
       });
     },
   });
+  else gsap.from(title, { y: 10, duration: 0.52, ease: 'power2.out', clearProps: 'transform' });
   const lead = copy.querySelectorAll(':scope > p, .hw-hero-intro > p');
   const actions = copy.querySelector('.hw-actions, .sc-actions');
   const opening = gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.65 } });

@@ -8,10 +8,12 @@ import {
   safeAttribution,
   safeEvent,
 } from '../lib/marketing-policy.mjs';
+import { revealCookieBanner, dismissCookieBanner } from './consent-motion';
 
 type Choice = 'accepted' | 'rejected';
 type Consent = { version: 1; choice: Choice; at: number; provider?: string };
 type Configuration = {
+  showPrompt: boolean;
   provider: 'none' | 'ga4' | 'gtm';
   id: string | null;
   enabledOnPage: boolean;
@@ -80,7 +82,7 @@ export function track(name: string, properties: Record<string, unknown> = {}) {
 export function initMarketing() {
   const raw = document.querySelector('#harbor-measurement-config')?.textContent;
   if (!raw || send) return;
-  const { id, provider, enabledOnPage, allowlists } = JSON.parse(raw) as Configuration;
+  const { id, provider, enabledOnPage, showPrompt, allowlists } = JSON.parse(raw) as Configuration;
   const configured = !!id && provider !== 'none';
   const identity = configured ? `${provider}:${id}` : undefined;
   const locale = document.documentElement.lang;
@@ -95,6 +97,7 @@ export function initMarketing() {
   const measured = new Set<string>();
   const dialog = document.querySelector<HTMLDialogElement>('[data-consent-dialog]');
   const request = document.querySelector<HTMLElement>('[data-consent-request]');
+  let bannerAnimation: ReturnType<typeof revealCookieBanner> | undefined;
   const privacyMessage = document.querySelector<HTMLElement>('[data-privacy-signal]');
   const statuses = document.querySelectorAll<HTMLElement>('[data-consent-status]');
   const acceptButtons = document.querySelectorAll<HTMLButtonElement>('[data-consent-accept]');
@@ -212,10 +215,21 @@ export function initMarketing() {
   function refreshConsent() {
     const blocked = hasPrivacySignal();
     const choice = readConsent(consent, Date.now(), identity);
-    if (request) request.hidden = !configured || blocked || choice !== null;
+    if (request) {
+      const shouldShow = showPrompt && !blocked && choice === null;
+      if (shouldShow && request.hidden) bannerAnimation = revealCookieBanner(request);
+      else if (!shouldShow && !request.hidden) {
+        bannerAnimation?.kill();
+        dismissCookieBanner(request);
+      }
+    }
     if (privacyMessage) privacyMessage.hidden = !blocked;
     acceptButtons.forEach((button) => {
-      button.disabled = !configured || blocked;
+      button.disabled = blocked;
+    });
+    document.querySelectorAll<HTMLButtonElement>('dialog [data-consent-accept], dialog [data-consent-reject]').forEach((button) => {
+      const current = button.hasAttribute('data-consent-accept') ? 'accepted' : 'rejected';
+      button.setAttribute('aria-pressed', String(choice === current));
     });
     statuses.forEach((element) => {
       element.hidden =
@@ -247,7 +261,7 @@ export function initMarketing() {
   }
 
   function apply(choice: Choice) {
-    if (choice === 'accepted' && (!configured || hasPrivacySignal())) return;
+    if (choice === 'accepted' && hasPrivacySignal()) return;
     consent = {
       version: 1,
       choice,

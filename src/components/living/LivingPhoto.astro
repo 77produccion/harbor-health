@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import exterior from '../../assets/living/exterior.jpg';
+import interior from '../../assets/living/interior.jpg';
+import afternoon from '../../assets/living/afternoon.jpg';
+import residences from '../../assets/living/residences.jpg';
+
+const photos = {
+  exterior: { image: exterior, widths: [640, 980, 1440, 1920, 2400], sizes: '100vw' },
+  interior: { image: interior, widths: [480, 800, 1200, 1700], sizes: '(max-width: 54rem) 86vw, 56vw' },
+  afternoon: { image: afternoon, widths: [384, 680, 1000], sizes: '(max-width: 54rem) 28vw, 16vw' },
+  residences: { image: residences, widths: [640, 1000, 1440, 2000], sizes: '100vw' },
+};
+
+interface Props {
+  photo: keyof typeof photos;
+}
+const { photo } = Astro.props;
+const { image, widths, sizes } = photos[photo];
+const hero = photo === 'exterior';
+---
+
+<Image
+  src={image}
+  {widths}
+  {sizes}
+  width={widths[widths.length - 1]}
+  format="webp"
+  quality={78}
+  alt=""
+  loading={hero ? 'eager' : 'lazy'}
+  fetchpriority={hero ? 'high' : undefined}
+  decoding="async"
+  data-living-photo={photo}
+/>

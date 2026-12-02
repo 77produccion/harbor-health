@@ -5,6 +5,9 @@ import { getUI, getLocale } from '../../lib/i18n';
 import { getPageRoutes } from '../../lib/content';
 import HomeAction from './HomeAction.astro';
 import LivingLink from '../LivingLink.astro';
+import LanguageSelector from '../LanguageSelector.astro';
+interface Props { coverLanguage?: boolean }
+const { coverLanguage = false } = Astro.props;
 const ui = getUI(Astro.url.pathname);
 const locale = getLocale(Astro.url.pathname);
 const routes = await getPageRoutes(locale);
@@ -35,6 +38,7 @@ const routes = await getPageRoutes(locale);
     <div class="hw-nav-action">
       <HomeAction id="app" placement="header" secondary />
     </div>
+    {coverLanguage && <LanguageSelector inHeader />}
     <details class="hw-mobile-menu mobile-navigation">
       <summary aria-label={ui.nav.menu}>
         <Menu size={22} class="hw-menu-open" aria-hidden="true" />

@@ -7,25 +7,40 @@ interface Props {
   id: keyof typeof manifest.captures;
   compact?: boolean;
   sizes?: string;
+  editorial?: boolean;
+  caption?: string;
+  linkOnly?: boolean;
+  linkText?: string;
 }
-const { id, compact = false, sizes } = Astro.props;
+const { id, compact = false, sizes, editorial = false, caption, linkOnly = false, linkText } = Astro.props;
 const capture = manifest.captures[id];
 const locale = getLocale(Astro.url.pathname);
 const viewer = manifest.viewer[locale];
+const title = caption ?? capture.caption;
+const openLabel = linkText ?? (editorial ? viewer.zoomIn : manifest.openLabel);
+const captionLanguage = editorial ? locale : manifest.language;
+const Frame = linkOnly ? 'div' : 'figure';
 const widths = [480, 960, 1600].filter((width) => width < capture.width).concat(capture.width);
 const image = (width: number) => `/images/product/${id}-${width}.webp`;
 ---
 
-<figure
-  class:list={['product-capture', compact && 'product-capture-compact']}
+<Frame
+  class:list={['product-capture', compact && 'product-capture-compact', editorial && 'product-capture-editorial', linkOnly && 'product-capture-link-only']}
   data-product-capture={id}
-  lang={manifest.language}
+  lang={captionLanguage}
 >
+  {linkOnly ? (
+    <a href={image(capture.width)} data-capture-open aria-haspopup="dialog" aria-label={`${title} · ${openLabel}`}>
+      <ZoomIn size={17} aria-hidden="true" />
+      {openLabel}
+    </a>
+  ) : (
+  <>
   <a
     href={image(capture.width)}
     data-capture-open
     aria-haspopup="dialog"
-    aria-label={`${capture.caption} ${manifest.openLabel}`}
+    aria-label={`${title} · ${openLabel}`}
   >
     <img
       src={image(widths.find((width) => width >= 960) ?? capture.width)}
@@ -39,21 +54,24 @@ const image = (width: number) => `/images/product/${id}-${width}.webp`;
       width={capture.width}
       height={capture.height}
       alt={capture.alt}
+      lang={manifest.language}
       loading="lazy"
       decoding="async"
     />
   </a>
   <figcaption>
-    <span>{capture.caption}</span>
+    <span>{title}</span>
     <a href={image(capture.width)} data-capture-open aria-haspopup="dialog">
-      {manifest.openLabel}
+      {openLabel}
     </a>
   </figcaption>
-</figure>
+  </>
+  )}
+</Frame>
 <dialog
   class="capture-viewer"
-  aria-label={capture.caption}
-  lang={manifest.language}
+  aria-label={title}
+  lang={captionLanguage}
   data-capture-viewer
 >
   <div class="capture-viewer-toolbar" lang={locale}>
@@ -76,7 +94,7 @@ const image = (width: number) => `/images/product/${id}-${width}.webp`;
       <X size={24} />
     </button>
   </div>
-  <div class="capture-viewer-stage" role="region" tabindex="0" aria-label={capture.alt}>
+  <div class="capture-viewer-stage" role="region" tabindex="0" aria-label={capture.alt} lang={manifest.language}>
     <img
       data-capture-full
       data-src={image(capture.width)}
@@ -100,13 +118,23 @@ const image = (width: number) => `/images/product/${id}-${width}.webp`;
     margin: 28px 0 0;
     color: inherit;
   }
-  .product-capture > a {
+  .product-capture:not(.product-capture-link-only) > a {
     display: block;
     overflow: hidden;
     border: 1px solid #b7c7d4;
     border-radius: 6px;
     background: #f7f9fb;
     cursor: zoom-in;
+  }
+  .product-capture-link-only > a {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 44px;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: .22em;
+    font: 500 .8rem/1.4 var(--hw-sans, 'Poppins', sans-serif);
   }
   .product-capture img {
     display: block;

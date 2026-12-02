@@ -25,11 +25,9 @@ for (const route of ['como-funciona', 'conocimiento-y-limites', 'profesionales',
   });
 }
 
-test('la demo móvil permanece visible incluso antes de su entrada por scroll', async ({ page }) => {
+test('el ejemplo anterior conserva solo el contenido editorial, sin simulador', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/es/');
-  await page.locator('[data-chapter-choice="levels"]').click();
-  await expect(page.locator('.hw-journey-stage')).toHaveCSS('visibility', 'visible');
-  await page.locator('[data-reading-level="l2"]').click();
-  await expect(page.locator('[data-reading-panel="l2"]')).toBeVisible();
+  await page.goto('/es/ejemplo/');
+  await expect(page.locator('[data-product-illustration="questions"] blockquote')).toBeVisible();
+  await expect(page.locator('[data-product-window], [data-download-pdf]')).toHaveCount(0);
 });

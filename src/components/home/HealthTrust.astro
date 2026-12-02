@@ -1,0 +1,39 @@
+---
+import { BookOpen, FileText, Stethoscope } from '@lucide/astro';
+import type { HomeScene } from '../../lib/content';
+import HomeTextLink from './HomeTextLink.astro';
+
+interface Props {
+  scene: HomeScene;
+}
+const { scene } = Astro.props;
+const symbols = { origin: FileText, review: BookOpen, publication: Stethoscope };
+const actions = [...new Set([...scene.actions, ...scene.items.flatMap((item) => item.actions)])];
+---
+
+<section id={scene.id} class="health-trust" data-home-scene={scene.id} aria-labelledby="knowledge-title">
+  <div class="hw-wrap wrap health-trust-grid">
+    <div class="health-trust-copy">
+      <h2 id="knowledge-title">{scene.title}</h2>
+      {scene.paragraphs.map((text) => <p>{text}</p>)}
+      {actions.map((id) => <HomeTextLink id={id} placement="journey" />)}
+    </div>
+    <div class="health-trust-diagram">
+      <div class="health-trust-backdrop" data-knowledge-backdrop aria-hidden="true"></div>
+      <ol class="health-trust-path" role="list">
+        {scene.items.map((item) => {
+          const Symbol = symbols[item.id as keyof typeof symbols];
+          return (
+            <li class="health-trust-step" data-knowledge-node={item.id}>
+              <div class="health-trust-mark" aria-hidden="true"><Symbol size={23} stroke-width={1.65} /></div>
+              <div>
+                <h3>{item.title}</h3>
+                {item.paragraphs.map((text) => <p>{text}</p>)}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </div>
+</section>

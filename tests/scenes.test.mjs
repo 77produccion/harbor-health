@@ -27,10 +27,10 @@ test('las escenas rechazan imports, expresiones, scripts, props ejecutables y UR
   assert.throws(() => parseScenes(`import x from 'x'\n\n${body}`, site, 'es'));
   assert.throws(() => parseScenes(body.replace('kind="product-hero"', 'kind="product-hero" onClick={run()}'), site, 'es'));
   assert.throws(() => parseScenes(body.replace('Conoce qué mide cada análisis', '{process.env.SECRET}\n\nConoce qué mide cada análisis'), site, 'es'));
-  assert.throws(() => parseScenes(body.replace('action:access', 'javascript:alert(1)'), site, 'es'));
+  assert.throws(() => parseScenes(body.replace('action:how-it-works', 'javascript:alert(1)'), site, 'es'));
   assert.throws(() => parseScenes(body.replace('kind="product-hero"', 'kind="custom"'), site, 'es'));
 });
 test('las etiquetas de acción y los IDs de items deben coincidir con el catálogo', () => {
-  assert.throws(() => parseScenes(body.replace('[Entrar a Harbor Health]', '[Gratis ahora]'), site, 'es'));
+  assert.throws(() => parseScenes(body.replace('[Abrir la App](action:app)', '[Gratis ahora](action:app)'), site, 'es'));
   assert.throws(() => parseScenes(body.replace('items="l1,l2"', 'items="l1,l1"'), site, 'es'));
 });

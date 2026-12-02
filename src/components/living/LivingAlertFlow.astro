@@ -1,0 +1,58 @@
+---
+import { ChevronRight } from '@lucide/astro';
+interface Props { atHome: string; alert: string; people: string }
+const { atHome, alert, people } = Astro.props;
+const steps = [
+  { name: atHome, kind: 'device' },
+  { name: alert, kind: 'notification' },
+  { name: people, kind: 'people' },
+] as const;
+---
+
+<ol class="living-flow" role="list" data-living-flow>
+  {steps.map(({ name, kind }, index) => (
+    <li class="living-flow-step" data-living-step>
+      <div class="living-flow-art" aria-hidden="true">
+        <span class="living-flow-halo" data-living-halo></span>
+        <svg class="living-flow-figure" viewBox="0 0 104 88" focusable="false" data-living-figure>
+          {kind === 'device' && <>
+            <ellipse cx="52" cy="74" rx="27" ry="4" fill="#254e44" opacity=".13" />
+            <path d="M28 33 52 13l24 20v31H28Z" fill="#d2ded2" stroke="#759285" stroke-width="1.25" stroke-linejoin="round" />
+            <path d="M23 36 52 12l29 24" fill="none" stroke="#254e44" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="40" y="37" width="25" height="31" rx="6" fill="#163c36" opacity=".2" transform="translate(2 1)" />
+            <rect x="39" y="35" width="25" height="31" rx="6" fill="#fbf8ed" stroke="#254e44" stroke-width="1.7" />
+            <rect x="44" y="41" width="15" height="13" rx="4" fill="#234940" />
+            <circle cx="51.5" cy="47.5" r="2.25" fill="#b1d8bd" />
+            <path d="M48 60h7" stroke="#85a297" stroke-width="1.5" stroke-linecap="round" />
+          </>}
+          {kind === 'notification' && <>
+            <ellipse cx="53" cy="80" rx="23" ry="3.5" fill="#254e44" opacity=".13" />
+            <rect x="34" y="8" width="39" height="69" rx="11" fill="#173d35" opacity=".15" transform="translate(3 2)" />
+            <rect x="32" y="7" width="39" height="69" rx="11" fill="#fbf8ed" stroke="#20463c" stroke-width="2.4" />
+            <path d="M46 13h11m-11 56h11" stroke="#20463c" stroke-width="2.4" stroke-linecap="round" />
+            <rect x="45" y="26" width="43" height="29" rx="7" fill="#315b50" />
+            <circle cx="59" cy="40.5" r="8" fill="#e1eddb" />
+            <path d="M55.3 42.7h7.4c-.8-.9-1-1.7-1-3.1a2.7 2.7 0 0 0-5.4 0c0 1.4-.2 2.2-1 3.1Zm3 1.7h1.4" fill="none" stroke="#315b50" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M71 38h11m-11 5h7" stroke="#ddeddb" stroke-width="1.5" stroke-linecap="round" />
+          </>}
+          {kind === 'people' && <>
+            <ellipse cx="52" cy="73" rx="31" ry="4" fill="#254e44" opacity=".13" />
+            <circle cx="66" cy="29" r="11" fill="#91ae9e" />
+            <path d="M47 63v-3a19 19 0 0 1 38 0v3a4 4 0 0 1-4 4H51a4 4 0 0 1-4-4Z" fill="#91ae9e" />
+            <circle cx="39" cy="31" r="13" fill="#315b50" stroke="#f2f1e6" stroke-width="2" />
+            <path d="M16 67v-3a23 23 0 0 1 46 0v3a5 5 0 0 1-5 5H21a5 5 0 0 1-5-5Z" fill="#315b50" stroke="#f2f1e6" stroke-width="2" />
+            <circle cx="71" cy="61" r="13" fill="#f1f6e9" stroke="#759285" stroke-width="1.4" />
+            <path d="M71 66.2c-1.7-1.6-5.2-3.6-5.2-6.2a2.8 2.8 0 0 1 5.2-1.2 2.8 2.8 0 0 1 5.2 1.2c0 2.6-3.5 4.6-5.2 6.2Z" fill="#447969" />
+          </>}
+        </svg>
+      </div>
+      <span class="living-flow-label">{name}</span>
+      {index < steps.length - 1 && (
+        <span class="living-flow-connector" aria-hidden="true">
+          <span data-living-flow-path></span>
+          <ChevronRight size={14} stroke-width={1.6} aria-hidden="true" />
+        </span>
+      )}
+    </li>
+  ))}
+</ol>

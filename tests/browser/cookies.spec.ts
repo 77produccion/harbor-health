@@ -74,9 +74,8 @@ test('cookie settings are available across the site without a measurement provid
     await openSettings(page);
     const dialog = settingsDialog(page);
     await expect(dialog).toHaveAccessibleName('Cookies and measurement');
-    await expect(dialog.locator('a[href="/en/cookies/"]')).toBeVisible();
-    await expect(dialog.locator('[data-consent-accept]:enabled')).toBeHidden();
-    await expect(page.locator('[data-consent-request]')).toBeHidden();
+    await expect(dialog.locator('a[href="/en/legal/cookies/"]')).toBeVisible();
+    await expect(dialog.locator('[data-consent-accept]')).toBeEnabled();
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
     await expect(page.locator('[data-consent-open]').first()).toBeFocused();

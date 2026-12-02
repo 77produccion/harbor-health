@@ -17,16 +17,33 @@ En `public/images/`; se conservan intactos. Los nombres aportados se mantienen p
 
 `scripts/build-assets.mjs` y sus módulos de imágenes regeneran los derivados y las siete imágenes Open Graph `og-health*.png` desde los MDX. No necesitan archivos de carpetas hermanas ni servicios externos. También se incluyen los derivados actuales para disponer de ellos desde el primer checkout.
 
+`harbor-living-wordmark.webp` es una reducción sin reencuadre del archivo aportado `LOGO/PNG/LIVING/HARBOR LIVING (1).png`; el build usa el WebP incluido.
+
+### Fotografía de Harbor Living
+
+`src/assets/living/` conserva las fuentes redimensionadas. Astro y Sharp generan WebP y `srcset` desde esas fuentes; el navegador no consulta Unsplash. Recursos editoriales para revisión visual, no instalaciones reales de Harbor ni testimonios. Revisar derechos y aprobar la selección antes de publicar.
+
+| Archivo | Uso | Fuente |
+| --- | --- | --- |
+| `exterior.jpg` | Portada a todo el ancho | [Unsplash](https://images.unsplash.com/photo-1600585154340-be6161a56a0c) |
+| `interior.jpg` | Interior de Harbor Family | [Unsplash](https://images.unsplash.com/photo-1600210492486-724fe5c67fb0) |
+| `afternoon.jpg` | Detalle de luz de Harbor Family | [Joshua Bartholomew / Unsplash](https://unsplash.com/photos/warm-sunlight-creates-sharp-shadows-in-a-room-with-plants-NJIf4tYJaGw) |
+| `residences.jpg` | Fachada de la sección de organizaciones | [Unsplash](https://images.unsplash.com/photo-1460317442991-0ec209397118) |
+
+### Fotografía de cierre de Harbor Health
+
+`src/assets/health-notebook.jpg` muestra una libreta, una pluma y gafas ([Unsplash](https://images.unsplash.com/photo-1517842645767-c639042777db)). Es decorativa, no representa pacientes ni datos reales. Astro genera sus variantes WebP y las sirve desde el mismo origen. Revisar la selección antes de publicar.
+
 ## Vídeos y posters
 
 | Clip en `public/videos/` | Consumidor | Poster en `public/images/` |
 | --- | --- | --- |
-| `health-workspace-720.mp4` | Hero de home. | `home-workspace-poster-{800,1600}.webp`. |
-| `health-professional-720.mp4` | Sección profesional de home y hero de profesionales. | `home-clinician-poster-{800,1600}.webp`. |
+| `health-workspace-720.mp4` | Portada de Health; marco 16:9, sin recorte. | `home-workspace-poster-{800,1600}.webp`. |
+| `health-professional-720.mp4` | Hero de la página interior de profesionales. | `home-clinician-poster-{800,1600}.webp`. |
 
 Los cuatro posters se conservan como recursos ya extraídos de los clips, a 0,5 segundos para evitar el inicio negro. Se sirven con `srcset`; no hace falta FFmpeg para construir. Si cambia un clip, sustituir también sus dos posters y ejecutar las pruebas de medios.
 
-Los MP4 originales `harbor-line-visual.mp4` y `harbor-line-visual (1).mp4` se conservan intactos (14,4 y 9 MB). Los consumidores usan derivados H.264 1280×720, sin audio, CRF 29, preset slow, `yuv420p` y `faststart`: 1,38 y 0,92 MB, aproximadamente un 90% menos en conjunto. No se recorta ni cambia la duración. Se generaron con FFmpeg; se entregan ya generados y compilar no requiere instalarlo. No se incluyen los clips `(2)` de ejercicio ni `(3)` de tensión arterial: no están integrados y no acreditan prestaciones de Health.
+Los MP4 originales `harbor-line-visual.mp4` y `harbor-line-visual (1).mp4` se conservan intactos (14,4 y 9 MB). La web usa los derivados H.264 1280×720, sin audio, CRF 29, preset slow, `yuv420p` y `faststart` (1,38 y 0,92 MB). Los archivos conservan el metraje; el navegador solo reproduce hasta 4,4 segundos y no hace bucle. En Profesionales el marco usa `object-fit: cover`. Compilar no requiere FFmpeg. Los clips `(2)` de ejercicio y `(3)` de tensión arterial no se integran ni acreditan prestaciones de Health.
 
 Las fotografías de `ScenePhoto.astro` usan ocho variantes `cinematic-{preparation,documents,questions,clinician}-{480,800}.webp`, regeneradas desde los originales por `scripts/build-editorial-images.mjs`. El `sizes` de cada consumidor evita descargar el original de 1400 px en marcos pequeños. Las capturas profesionales y móvil también declaran el tamaño real de su composición.
 
@@ -38,14 +55,14 @@ Las imágenes de `public/images/product/source/` son fuentes recortadas y sanead
 
 | Fuente aportada | Fuente saneada | Consumidor |
 | --- | --- | --- |
-| `01 Harbor Web/...174046.png` | `upload.png` | Cómo funciona, documentos; solo foto/archivo/texto, sin destacar el conector pendiente. |
+| `01 Harbor Web/...174046.png` | `upload.png` | Fuente de referencia para el esquema HTML de carga. |
 | `01 Harbor Web/...174058.png` | `results.png` | Home, documentos; sin barra de cuenta. |
-| `01 Harbor Web/...174111.png` | `laboratory.png` | Home, dato y explicación; valores, rangos y estados ocultos de forma irreversible. |
+| `01 Harbor Web/...174111.png` | `laboratory.png` | Visor opcional de la explicación en portada; valores, rangos y estados ocultos de forma irreversible. |
 | `01 Harbor Web/...174159.png` | `questions.png` | Home, preparación de consulta; página de ejemplo. |
-| `02 Harbor App/...170710.jpg` | `mobile-questions.png` | Cierre de home, experiencia móvil; sin barra de estado del teléfono. |
-| `04 Portal Médico/...174540.png` | `medical-library.png` | Conocimiento y límites; profesionales, gobernanza. |
-| `04 Portal Médico/...174725.png` | `medical-proposal.png` | Home, procedencia; profesionales, participación. |
-| `04 Portal Médico/...174835.png` | `medical-status.png` | Home, participación editorial. |
+| `02 Harbor App/...170710.jpg` | `mobile-questions.png` | Archivo saneado conservado para las comprobaciones de recursos; ya no se muestra en el cierre. |
+| `04 Portal Médico/...174540.png` | `medical-library.png` | Fuente de referencia para el esquema HTML de biblioteca y gobernanza. |
+| `04 Portal Médico/...174725.png` | `medical-proposal.png` | Fuente de referencia para el esquema HTML de participación. |
+| `04 Portal Médico/...174835.png` | `medical-status.png` | Fuente saneada conservada para las comprobaciones de recursos. |
 
 No se incluyen nombres, correos de cuenta ni conversaciones personales. No se utilizan los logins de Developer o Superadmin como prueba de funciones internas, ni el portal editorial como atención de pacientes. Las capturas no acreditan por sí solas disponibilidad, validación clínica ni autorización de publicación; los bloqueos editoriales siguen vigentes.
 

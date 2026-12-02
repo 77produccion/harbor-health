@@ -10,11 +10,10 @@ import '../styles/photographic-home.css';
 import '../styles/site-header.css';
 import '../styles/cinematic.css';
 import '../styles/motion-policy.css';
+import '../styles/health-editorial.css';
 import SeoHead from '../components/SeoHead.astro';
 import Consent from '../components/home/Consent.astro';
-import LanguageSelector from '../components/LanguageSelector.astro';
-import { getLocale, getUI } from '../lib/i18n';
-import { serializeJsonLd } from '../lib/seo-policy.mjs';
+import { getLocale } from '../lib/i18n';
 interface Props {
   title: string;
   description: string;
@@ -23,7 +22,6 @@ interface Props {
 }
 const { title, description, faq, publishable = false } = Astro.props;
 const locale = getLocale(Astro.url.pathname);
-const ui = getUI(Astro.url.pathname);
 ---
 
 <!doctype html>
@@ -45,12 +43,12 @@ const ui = getUI(Astro.url.pathname);
   </head>
   <body class="cinematic-site">
     <slot />
-    <Consent enabledOnPage />
-    <LanguageSelector />
-    <script type="application/json" id="harbor-product-ui" set:html={serializeJsonLd(ui.product)} />
+    <Consent analytics showPrompt />
     <script>
-      import { initHome } from '../scripts/home';
-      initHome();
+      import { initHealthEditorial } from '../scripts/health-editorial-motion';
+      import { initMarketing } from '../scripts/marketing';
+      initMarketing();
+      initHealthEditorial();
     </script>
   </body>
 </html>

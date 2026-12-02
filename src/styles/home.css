@@ -1401,6 +1401,36 @@ summary:focus-visible {
     gap: 24px;
   }
 }
+.hw-journey.is-interactive:not(.is-live) .hw-journey-chapter {
+  display: none;
+}
+.hw-journey.is-interactive:not(.is-live)[data-current-mode='documents'] #documents,
+.hw-journey.is-interactive:not(.is-live)[data-current-mode='levels'] #levels,
+.hw-journey.is-interactive:not(.is-live)[data-current-mode='consultation'] #consultation {
+  display: flex;
+}
+@media (min-width: 1000px) and (height < 600px) {
+  .hw-journey.is-interactive > .hw-journey-grid {
+    padding-block: 120px 64px;
+    align-items: start;
+  }
+  .hw-journey.is-interactive .hw-journey-chapter {
+    min-height: 0;
+    padding: 0;
+  }
+  .hw-journey.is-interactive .hw-journey-stage {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+  }
+  .hw-journey.is-interactive .hw-product {
+    height: auto;
+  }
+  .hw-journey.is-interactive .hw-product-body {
+    overflow: visible;
+  }
+}
 @media (max-width: 999px) {
   .hw-journey-mobile-nav {
     display: flex;
@@ -1416,14 +1446,6 @@ summary:focus-visible {
   .hw-journey-mobile-nav a[aria-current='step'] {
     border-color: var(--hw-blue);
     color: var(--hw-blue);
-  }
-  .hw-journey.is-interactive .hw-journey-chapter {
-    display: none;
-  }
-  .hw-journey.is-interactive[data-current-mode='documents'] #documents,
-  .hw-journey.is-interactive[data-current-mode='levels'] #levels,
-  .hw-journey.is-interactive[data-current-mode='consultation'] #consultation {
-    display: flex;
   }
   :root {
     --hw-nav: 76px;

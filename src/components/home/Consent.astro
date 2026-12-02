@@ -1,20 +1,22 @@
 ---
-import { X } from '@lucide/astro';
+import { Cookie, X } from '@lucide/astro';
 import { getLocale, getUI } from '../../lib/i18n';
+import { cookiesRoute, cookiesUI } from '../../lib/legal';
 import policy from '../../../content/marketing.json';
-import { cookiesRoute } from '../../lib/cookies';
 import { measurementConfig } from '../../lib/marketing-policy.mjs';
 import { serializeJsonLd } from '../../lib/seo-policy.mjs';
-interface Props { enabledOnPage?: boolean }
-const { enabledOnPage = false } = Astro.props;
 const ui = getUI(Astro.url.pathname);
-const noticeRoute = cookiesRoute(getLocale(Astro.url.pathname));
+const locale = getLocale(Astro.url.pathname);
+const copy = cookiesUI[locale];
+const { analytics = false, showPrompt = false } = Astro.props;
+interface Props { analytics?: boolean; showPrompt?: boolean }
 const configuration = {
   ...measurementConfig(import.meta.env.PUBLIC_GA4_ID, import.meta.env.PUBLIC_GTM_ID),
+  enabledOnPage: analytics,
+  analytics,
+  showPrompt,
   allowlists: policy.attributionAllowlist,
-  enabledOnPage,
 };
-const configured = configuration.provider !== 'none';
 ---
 
 <script
@@ -22,50 +24,48 @@ const configured = configuration.provider !== 'none';
   id="harbor-measurement-config"
   set:html={serializeJsonLd(configuration)}
 />
-{configured && enabledOnPage && (
-  <aside class="cookie-request" data-consent-request hidden aria-label={ui.consent.title}>
-    <p>
-      {ui.consent.request}
-      <a href={noticeRoute}>{ui.consent.notice}</a>
-    </p>
-    <div class="cookie-actions">
-      <button type="button" data-consent-reject>{ui.consent.reject}</button>
-      <button type="button" data-consent-accept>{ui.consent.accept}</button>
-    </div>
-  </aside>
-)}
-<dialog id="cookie-settings" class="cookie-dialog" data-consent-dialog aria-labelledby="cookie-settings-title">
-  <div class="cookie-dialog-heading">
-    <h2 id="cookie-settings-title">{ui.consent.title}</h2>
-    <button type="button" class="cookie-close" data-consent-close aria-label={ui.consent.close}>
-      <X size={22} aria-hidden="true" />
-    </button>
+{showPrompt && <aside class="harbor-consent-request" data-consent-request hidden aria-labelledby="consent-banner-title">
+  <div class="harbor-consent-orbit" aria-hidden="true">
+    <span data-consent-orbit></span>
+    <span data-consent-orbit></span>
+    <span data-consent-orbit></span>
+    <div data-consent-glyph><Cookie size={27} stroke-width={1.4} /></div>
   </div>
-  <dl class="cookie-categories">
-    <div>
-      <dt>{ui.consent.necessary}</dt>
-      <dd>{ui.consent.necessaryDescription}</dd>
+  <div class="harbor-consent-content">
+    <div class="harbor-consent-message">
+      <h2 id="consent-banner-title">{copy.bannerTitle}</h2>
+      <p>{copy.bannerText}</p>
     </div>
-    <div>
-      <dt>{ui.consent.optional}</dt>
-      <dd>{configured ? ui.consent.description : ui.consent.unconfigured}</dd>
-    </div>
-  </dl>
-  {configured && (
-    <div class="cookie-status" aria-live="polite">
-      <p data-privacy-signal hidden>{ui.consent.privacySignal}</p>
-      <p data-consent-status="accepted" hidden>{ui.consent.statusAccepted}</p>
-      <p data-consent-status="rejected" hidden>{ui.consent.statusRejected}</p>
-      <p data-consent-status="unset" hidden>{ui.consent.statusUnset}</p>
-    </div>
-  )}
-  <a href={noticeRoute}>{ui.consent.notice}</a>
-  {configured && (
-    <div class="cookie-actions">
+    <div class="harbor-consent-actions">
       <button type="button" data-consent-reject>{ui.consent.reject}</button>
-      <button type="button" data-consent-accept>{ui.consent.accept}</button>
+      <button type="button" data-consent-accept>{copy.bannerAccept}</button>
     </div>
-  )}
+    <div class="harbor-consent-links">
+      <button type="button" data-consent-open hidden>{copy.bannerSettings}</button>
+      <a href={cookiesRoute(locale)}>{copy.title}</a>
+    </div>
+  </div>
+</aside>}
+<dialog id="cookie-settings" class="harbor-consent-dialog" data-consent-dialog aria-labelledby="measurement-title">
+  <button type="button" class="harbor-consent-close" data-consent-close aria-label={ui.consent.close}>
+    <X size={22} aria-hidden="true" />
+  </button>
+  <h2 id="measurement-title">{ui.consent.title}</h2>
+  <p>{ui.consent.description}</p>
+  {configuration.provider === 'none' && <p>{ui.consent.unconfigured}</p>}
+  <p data-privacy-signal hidden>
+    {ui.consent.privacySignal}
+  </p>
+  <div aria-live="polite">
+    <p data-consent-status="accepted" hidden>{ui.consent.statusAccepted}</p>
+    <p data-consent-status="rejected" hidden>{ui.consent.statusRejected}</p>
+    <p data-consent-status="unset" hidden>{ui.consent.statusUnset}</p>
+  </div>
+  <p><a href={cookiesRoute(locale)}>{copy.title}</a></p>
+  <div class="harbor-consent-actions">
+    <button type="button" data-consent-reject>{ui.consent.reject}</button>
+    <button type="button" data-consent-accept>{ui.consent.accept}</button>
+  </div>
 </dialog>
 
 <script>
@@ -74,130 +74,128 @@ const configured = configuration.provider !== 'none';
 </script>
 
 <style>
-  .cookie-request,
-  .cookie-dialog {
-    color: var(--ink);
-    background: var(--paper, var(--hw-paper));
-    border: 1px solid var(--line, var(--hw-line));
-    border-radius: 16px;
-    font: 400 .875rem/1.55 var(--sans, var(--hw-sans));
+  .harbor-consent-request,
+  .harbor-consent-dialog {
+    --consent-ink: #122d32;
+    --consent-border: #a6b5b8;
+    color: var(--consent-ink);
+    background: #fcfaf4;
+    border: 1px solid var(--consent-border);
+    border-radius: 8px;
+    font: 400 .875rem/1.55 'Poppins', system-ui, sans-serif;
   }
-  .cookie-request {
+  .harbor-consent-request[hidden] { display: none; }
+  :global(html[data-cookie-prompt-open]) { scroll-padding-block-end: var(--harbor-cookie-offset, 0px); }
+  :global(html[data-cookie-prompt-open] body) { padding-block-end: var(--harbor-cookie-offset, 0px); }
+  .harbor-consent-request {
     position: fixed;
+    inset: auto auto max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
     z-index: 40;
-    inset: auto 1rem max(1rem, env(safe-area-inset-bottom));
-    max-width: 60rem;
-    max-height: 70dvh;
-    margin-inline: auto;
-    padding: 1rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    overflow: auto;
-    box-shadow: 0 8px 40px #061a3326;
-  }
-  .cookie-request p,
-  .cookie-status p {
-    margin: 0;
-  }
-  .cookie-request a {
-    display: block;
-    width: fit-content;
-    margin-top: .2rem;
-  }
-  .cookie-dialog {
-    width: min(36rem, calc(100% - 2rem));
-    max-height: calc(100dvh - 2rem);
-    padding: clamp(1rem, 4vw, 2rem);
-    overflow: auto;
-  }
-  .cookie-dialog::backdrop {
-    background: #061a3399;
-  }
-  .cookie-dialog-heading {
+    width: min(31rem, calc(100% - 7rem));
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: start;
-    gap: .75rem;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: .9rem;
+    padding: .9rem 1.05rem .85rem .8rem;
+    border-radius: 14px;
+    box-shadow: 0 1px 2px #061a331f, 0 14px 45px #061a333b;
+    overflow: hidden;
   }
-  .cookie-dialog h2 {
-    margin: 0;
-    font: 400 clamp(1.5rem, 4vw, 2rem)/1.15 var(--serif, var(--hw-serif));
-  }
-  .cookie-close {
-    display: inline-grid;
+  .harbor-consent-orbit {
+    position: relative;
+    align-self: start;
+    aspect-ratio: 1;
+    margin-block-start: .05rem;
+    isolation: isolate;
+    display: grid;
     place-items: center;
-    min-width: 44px;
+  }
+  .harbor-consent-orbit span {
+    position: absolute;
+    inset: 13%;
+    border: 1px solid #467c71;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .harbor-consent-orbit span:nth-child(1) { border-color: #86ada1; border-inline-end-color: transparent; }
+  .harbor-consent-orbit span:nth-child(2) { inset: 6%; border-style: dashed; border-color: #84aa98; }
+  .harbor-consent-orbit span:nth-child(3) { inset: 0; border-color: #bed6ca; border-block-start-color: transparent; }
+  .harbor-consent-orbit > div {
+    display: grid;
+    place-items: center;
+    width: 55%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    color: #fdf6e1;
+    background: #214e45;
+  }
+  .harbor-consent-request h2 { margin: 0 0 .35rem; font: 500 clamp(1.17rem, 3.2vw, 1.48rem)/1.17 'Lora Variable', serif; }
+  .harbor-consent-request p { margin: 0 0 .65rem; font-size: .78rem; }
+  .harbor-consent-request .harbor-consent-actions { gap: .42rem; }
+  .harbor-consent-links { display: flex; flex-wrap: wrap; gap: 0 .9rem; margin-block-start: .2rem; }
+  .harbor-consent-links button,
+  .harbor-consent-links a { min-height: 26px; font: 500 .74rem/1.3 'Poppins', sans-serif; }
+  .harbor-consent-links button { border: 0; background: transparent; padding: 0; color: #146476; cursor: pointer; text-decoration: underline; text-underline-offset: .18em; }
+  .harbor-consent-links a { display: inline-flex; align-items: center; }
+  .harbor-consent-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(calc(100% - 2rem), 34rem);
+    max-height: calc(100% - 2rem);
+    padding: clamp(1.25rem, 5vw, 2.1rem);
+    box-shadow: 0 14px 45px #061a332b;
+  }
+  .harbor-consent-dialog::backdrop { background: #061a33a0; }
+  .harbor-consent-dialog h2 { margin: .45rem 2.3rem 1rem 0; font: 500 clamp(1.35rem, 4vw, 2rem)/1.2 'Lora Variable', serif; }
+  .harbor-consent-dialog p { margin: 0 0 .7rem; }
+  .harbor-consent-dialog .harbor-consent-actions { margin-top: 1.05rem; }
+  .harbor-consent-dialog a,
+  .harbor-consent-request a { color: #146476; text-decoration: underline; text-underline-offset: .18em; }
+  .harbor-consent-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+  .harbor-consent-actions button,
+  .harbor-consent-close {
     min-height: 44px;
-    padding: 0;
-    border: 0;
-    border-radius: .5rem;
-    color: inherit;
+    border: 1px solid #667d81;
+    border-radius: 4px;
     background: transparent;
+    color: inherit;
     cursor: pointer;
   }
-  .cookie-categories {
-    display: grid;
-    gap: .875rem;
-    margin: .875rem 0;
-  }
-  .cookie-categories dt {
-    font-weight: 600;
-  }
-  .cookie-categories dd {
-    margin: .15rem 0 0;
-  }
-  .cookie-status {
-    margin-bottom: .5rem;
-  }
-  .cookie-request a,
-  .cookie-dialog a {
-    color: var(--blue-dark, var(--hw-blue));
-    text-decoration: underline;
-    text-underline-offset: .2em;
-  }
-  .cookie-actions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .5rem;
-  }
-  .cookie-dialog .cookie-actions {
-    margin-top: 1rem;
-  }
-  .cookie-actions button {
-    min-height: 44px;
-    padding: .55rem .875rem;
-    color: inherit;
-    background: transparent;
-    border: 1px solid currentColor;
-    border-radius: .5rem;
-    font: 500 .875rem/1.3 var(--sans, var(--hw-sans));
-    cursor: pointer;
-  }
-  .cookie-actions button:hover:not(:disabled),
-  .cookie-close:hover {
-    background: color-mix(in srgb, currentColor 7%, transparent);
-  }
-  .cookie-actions button:disabled {
-    cursor: not-allowed;
-    opacity: .55;
-  }
-  @media (max-width: 700px) {
-    .cookie-request {
-      flex-direction: column;
-      align-items: stretch;
+  .harbor-consent-actions button { padding: .45rem .7rem; font: 500 .8rem/1.35 'Poppins', sans-serif; }
+  .harbor-consent-actions button[aria-pressed='true'] { background: #d9e9e1; border-color: #315b50; }
+  .harbor-consent-actions button:disabled { opacity: .6; cursor: not-allowed; }
+  .harbor-consent-close { position: absolute; inset: .65rem .65rem auto auto; width: 44px; display: grid; place-items: center; }
+  :is(.harbor-consent-dialog, .harbor-consent-request) :focus-visible { outline: 2px solid #147185; outline-offset: 3px; }
+  @media (max-width: 36rem) {
+    .harbor-consent-request {
+      inset: auto 1rem max(5.15rem, calc(env(safe-area-inset-bottom) + 4rem)) 1rem;
+      width: auto;
+      grid-template-columns: 2.65rem minmax(0, 1fr);
+      gap: .6rem;
+      padding: .75rem;
     }
-  }
-  @media (max-width: 560px) {
-    .cookie-dialog {
-      inset: auto 0 0;
-      width: 100%;
-      max-width: none;
-      max-height: min(85dvh, calc(100dvh - 1rem));
-      margin: 0;
-      padding-bottom: max(1rem, env(safe-area-inset-bottom));
-      border-radius: 16px 16px 0 0;
+    .harbor-consent-orbit svg { width: 16px; height: 16px; }
+    .harbor-consent-content { display: contents; }
+    .harbor-consent-request p { margin: 0; }
+    .harbor-consent-request .harbor-consent-actions {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .harbor-consent-request .harbor-consent-actions button { min-width: 0; font-size: .72rem; padding-inline: .45rem; }
+    .harbor-consent-links { grid-column: 1 / -1; margin-block-start: -.3rem; }
+  }
+  .harbor-consent-request[data-consent-inline] {
+    position: relative;
+    inset: auto;
+    z-index: auto;
+    width: min(100%, 35rem);
+    grid-template-columns: 2.65rem minmax(0, 1fr);
+    padding: .75rem;
+    gap: .5rem .65rem;
+  }
+  @media print {
+    :global(html[data-cookie-prompt-open] body) { padding-block-end: 0; }
+    .harbor-consent-dialog, .harbor-consent-request { display: none !important; }
   }
 </style>

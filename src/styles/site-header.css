@@ -6,7 +6,7 @@
   height: 80px;
   border: 0;
   border-radius: 12px;
-  background: #fbfcfa;
+  background: transparent;
   color: #061a33;
   backdrop-filter: none;
   transform: none;
@@ -14,8 +14,26 @@
 }
 .harbor-header.hw-nav.is-scrolled {
   height: 80px;
-  background: #fbfcfa;
+  background: transparent;
   box-shadow: 0 5px 24px #061a3317;
+}
+/* Filter the surface, not the header: fixed menus keep their viewport anchor. */
+.harbor-header.hw-nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border: 1px solid #ffffffb8;
+  border-radius: inherit;
+  background: #fbfcfa;
+  box-shadow: inset 0 1px #fff;
+}
+@supports (backdrop-filter: blur(8px)) {
+  .harbor-header.hw-nav::before {
+    background: linear-gradient(145deg, #ffffffef, #f3f7f8d9 72%, #ffffffed);
+    backdrop-filter: blur(8px) saturate(135%);
+  }
 }
 .harbor-header .hw-nav-inner {
   display: flex;
@@ -168,6 +186,9 @@ body.hw-menu-visible {
   }
   .harbor-header .hw-mobile-menu {
     margin-left: auto;
+  }
+  .harbor-header .language-selector-header + .hw-mobile-menu {
+    margin-inline-start: 0;
   }
   .harbor-header .hw-mobile-menu nav {
     inset: 82px 0 0;

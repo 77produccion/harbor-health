@@ -1,0 +1,146 @@
+.sc-hero-cinema .sc-hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sc-hero-cinema {
+  isolation: isolate;
+  --editorial-video-position: 56% 48%;
+}
+.sc-hero-cinema::after {
+  background:
+    linear-gradient(180deg, #061a3326, #061a333b 32%, #061a33ef 100%),
+    linear-gradient(90deg, #061a33b3, transparent 87%);
+}
+.sc-hero-cinema .sc-hero-copy {
+  width: 100%;
+  align-self: flex-end;
+  max-width: min(1280px, 100%);
+}
+.sc-hero-cinema .sc-hero-copy h1 { max-width: 20ch; overflow-wrap: anywhere; }
+.sc-closing .action.action-secondary,
+.sc-hero-cinema .action.action-secondary {
+  color: #f2f8fb;
+  background: #061a3340;
+  border-color: #e0edf0a6;
+}
+.sc-closing .action.action-secondary:hover,
+.sc-hero-cinema .action.action-secondary:hover {
+  color: #061a33;
+  background: #f7fbfc;
+}
+.sc-closing.sc-closing-center .action.action-secondary {
+  color: #14364d;
+  background: #ffffffd9;
+  border-color: #74909f;
+}
+.sc-closing.sc-closing-center .action.action-secondary:hover { background: #e8f2f5; }
+.sc-page.sc-page-evidence .sc-closing {
+  background: linear-gradient(122deg, #061a33, #173c59);
+}
+
+.sc-editorial-process {
+  padding: clamp(3.75rem, 8vw, 8rem) var(--sc-edge);
+  color: #16354b;
+  background:
+    radial-gradient(ellipse at 98% 15%, #d8eaed 0, transparent 46%),
+    #f5f8f8;
+}
+.sc-editorial-process-head {
+  max-width: 1480px;
+  margin: 0 auto clamp(1.8rem, 4.6vw, 4.7rem);
+}
+.sc-editorial-process-head h2 {
+  max-width: 20ch;
+  margin: 0;
+  font: 450 clamp(2.5rem, 5.2vw, 5.9rem)/1.04 'Lora Variable', Georgia, serif;
+  letter-spacing: -.05em;
+}
+.sc-editorial-process-list {
+  max-width: 1480px;
+  padding: 0;
+  margin: 0 auto;
+  list-style: none;
+}
+.sc-process-entry {
+  position: relative;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(1.35rem, 5vw, 6rem);
+  padding: clamp(1.3rem, 3.5vw, 3.15rem) 0;
+  border-top: 1px solid #a8c4cc;
+}
+.sc-process-entry-copy {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(.75rem, 2vw, 1.65rem);
+}
+.sc-process-symbol {
+  display: grid;
+  place-items: center;
+  width: 49px;
+  height: 49px;
+  color: #166b79;
+  border: 1px solid #a7c6ce;
+  border-radius: 50%;
+  background: #edf8f7;
+}
+.sc-process-entry-copy h3 {
+  margin: 0 0 .6rem;
+  font: 500 clamp(1.36rem, 2.6vw, 2.65rem)/1.13 'Lora Variable', Georgia, serif;
+  letter-spacing: -.033em;
+}
+.sc-process-entry-copy p,
+.sc-process-coverage p {
+  max-width: 44ch;
+  margin: 0;
+  font: 400 clamp(.86rem, 1.2vw, 1.05rem)/1.65 'Poppins', system-ui, sans-serif;
+}
+.sc-process-entry[data-process-entry='review'] {
+  background: linear-gradient(110deg, #0e2b43, #1c4c66);
+  color: #f2f8fc;
+  padding-inline: clamp(.85rem, 3vw, 2.65rem);
+  border-radius: 8px;
+}
+.sc-process-entry[data-process-entry='review'] + li { border-top-color: transparent; }
+.sc-process-entry[data-process-entry='review'] .sc-process-symbol { border-color: #75b8c1; }
+.sc-process-entry[data-process-entry='review']::after {
+  content: '';
+  position: absolute;
+  inset: auto 14px 0;
+  height: 3px;
+  border-radius: 3px;
+  background: #90d1d8;
+  transform: scaleX(var(--review-progress, 1));
+  transform-origin: left;
+}
+.sc-process-coverage {
+  padding: clamp(.8rem, 2.25vw, 1.8rem);
+  border-inline-start: 2px solid #5d9dac;
+  background: #e7f0f2;
+}
+.sc-process-coverage h4 {
+  font: 550 clamp(1rem, 1.5vw, 1.28rem)/1.3 'Lora Variable', Georgia, serif;
+  margin: 0 0 .5rem;
+}
+.sc-process-coverage .sc-process-note { margin-top: .7rem; color: #34576c; font-size: .79rem; }
+
+@media (max-width: 999px) {
+  .sc-hero-cinema {
+    align-items: stretch;
+    justify-content: flex-end;
+    min-height: min(84svh, 760px);
+    --editorial-video-position: 64% 50%;
+  }
+  .sc-hero-cinema::after {
+    background: linear-gradient(180deg, #061a3359, #061a3380 45%, #061a33fa 100%);
+  }
+}
+@media (max-width: 699px) {
+  .sc-process-entry { grid-template-columns: minmax(0, 1fr); }
+  .sc-process-symbol { width: 39px; height: 39px; }
+  .sc-process-symbol svg { width: 20px; }
+}

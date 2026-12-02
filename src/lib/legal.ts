@@ -1,6 +1,8 @@
 import health from '../../content/legal/health.json';
 import living from '../../content/legal/living.json';
 import ui from '../../content/legal/ui.json';
+import privacy from '../../content/legal/privacy.json';
+import cookies from '../../content/legal/cookies.json';
 import es from '../../content/legal/translations/es.json';
 import nl from '../../content/legal/translations/nl.json';
 import fr from '../../content/legal/translations/fr.json';
@@ -28,6 +30,10 @@ export type TermsSlug = keyof typeof termsDocuments;
 export const termsPages = Object.values(termsDocuments);
 export const termsSlugs = Object.keys(termsDocuments) as TermsSlug[];
 export const legalUI = ui;
+export const privacyUI = privacy;
+export const cookiesUI = cookies;
+export const publicContactEmail = 'info@myharborliving.com';
+export const privacyArticles = { 'harbor-living': 13, 'harbor-health': 9 } as const;
 const translations = { es, nl, fr, pt, de, pap };
 
 export function getTerms(locale: Locale, slug: TermsSlug) {
@@ -47,6 +53,14 @@ export function getTerms(locale: Locale, slug: TermsSlug) {
 
 export function termsRoute(locale: Locale, slug: TermsSlug) {
   return `/${locale}/legal/${slug}/`;
+}
+
+export function privacyRoute(locale: Locale) {
+  return `/${locale}/legal/privacy/`;
+}
+
+export function cookiesRoute(locale: Locale) {
+  return `/${locale}/legal/cookies/`;
 }
 
 export function relatedClause(slug: TermsSlug, label: string, locale: Locale) {

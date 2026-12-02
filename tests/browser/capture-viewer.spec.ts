@@ -11,7 +11,7 @@ for (const width of [390, 1440]) {
     const opener = figure.locator('[data-capture-open]').first();
     await expect(opener).not.toHaveAttribute('target', '_blank');
     await opener.click();
-    const dialog = page.getByRole('dialog', { name: 'Your documents, organised by category.' });
+    const dialog = page.getByRole('dialog', { name: 'Documento original' });
     await expect(dialog).toBeVisible();
     expect(context.pages()).toHaveLength(1);
     await expect(dialog.locator('[data-capture-full]')).toHaveAttribute(
@@ -38,22 +38,17 @@ for (const width of [390, 1440]) {
     await expect(dialog).not.toBeVisible();
     await expect(opener).toBeFocused();
     await expect(page.locator('html')).not.toHaveCSS('overflow', 'hidden');
-    await figure.locator('figcaption [data-capture-open]').click();
+    await opener.click();
     await expect(dialog).toBeVisible();
     await dialog.getByRole('button', { name: 'Cerrar imagen' }).click();
     await expect(dialog).not.toBeVisible();
   });
 }
 
-test('el visor también funciona en páginas interiores y conserva la navegación sin JavaScript', async ({
-  page,
+test('el visor conserva su enlace directo en portada sin JavaScript', async ({
   browser,
   baseURL,
 }) => {
-  await page.goto('/es/como-funciona/');
-  await page.locator('[data-product-capture="upload"] [data-capture-open]').first().click();
-  await expect(page.getByRole('dialog')).toBeVisible();
-  await page.keyboard.press('Escape');
   const context = await browser.newContext({ javaScriptEnabled: false });
   const plain = await context.newPage();
   await plain.goto(`${baseURL}/es/`);

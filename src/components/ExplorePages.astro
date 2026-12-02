@@ -1,47 +1,39 @@
 ---
-import { getCollection } from 'astro:content';
-import { site } from '../lib/content';
+import { getPageRoutes, site } from '../lib/content';
 import { getLocale } from '../lib/i18n';
-import { editorialMedia } from '../lib/editorial-media';
+import { ArrowUpRight } from '@lucide/astro';
 const locale = getLocale(Astro.url.pathname);
-const pages = await getCollection('pages');
+const routes = await getPageRoutes(locale);
 const choices = ['how-it-works', 'trust', 'professionals'] as const;
 const cards = choices
-  .map((id) => {
-    const page = pages.find(
-      (page) => page.data.id === site.actions[id].pageId && page.data.locale === locale,
-    )!;
-    return {
-      title: site.actions[id].labels[locale],
-      route: page.data.route,
-      image: editorialMedia[page.data.id as keyof typeof editorialMedia].hero,
-      srcset:
-        page.data.id === 'health.how-it-works'
-          ? '/images/cinematic-preparation-480.webp 480w, /images/cinematic-preparation-800.webp 800w'
-          : page.data.id === 'health.trust'
-            ? '/images/cinematic-documents-480.webp 480w, /images/cinematic-documents-800.webp 800w'
-            : '/images/home-clinician-poster-800.webp 800w, /images/home-clinician-poster-1600.webp 1600w',
-    };
-  })
+  .map((id) => ({ title: site.actions[id].labels[locale], route: routes[site.actions[id].pageId] }))
   .filter((card) => card.route !== Astro.url.pathname);
 ---
 
-<nav class="sc-explore" aria-label={site.sharedCopy[locale].footerNavigation} data-explore-rail>
-  {cards.map((card) => (
-    <a href={card.route} class="sc-explore-link">
-      <div>
-        <img
-          src={card.image}
-          srcset={card.srcset}
-          sizes="(max-width: 639px) 90vw, (max-width: 999px) 40vw, 30vw"
-          width="1200"
-          height="800"
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-      <span>{card.title}</span>
-    </a>
-  ))}
+<nav class="health-explore" aria-label={site.sharedCopy[locale].footerNavigation} data-explore-rail>
+  <div class="hw-wrap wrap">
+    {cards.map((card) => (
+      <a href={card.route}>{card.title}<ArrowUpRight size={17} aria-hidden="true" /></a>
+    ))}
+  </div>
 </nav>
+
+<style>
+  .health-explore { color: #163750; background: #f4f7f7; border-block: 1px solid #cbd6dc; }
+  .health-explore > div {
+    width: 100%;
+    max-width: 1560px;
+    margin: 0 auto;
+    padding: .4rem var(--hw-gutter, var(--sc-edge, clamp(24px, 5.55vw, 80px)));
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 clamp(1.1rem, 3vw, 3rem);
+  }
+  .health-explore a { display: inline-flex; align-items: center; min-height: 44px; gap: .45rem; font-size: .83rem; text-decoration: underline; text-underline-offset: .2em; color: inherit; }
+  .health-explore a:hover { color: #126476; }
+  .health-explore svg { flex-shrink: 0; }
+  @media (max-width: 399px) {
+    .health-explore > div { display: grid; }
+    .health-explore a + a { border-block-start: 1px solid #cbd6dc; }
+  }
+</style>

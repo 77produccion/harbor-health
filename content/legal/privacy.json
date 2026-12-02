@@ -1,0 +1,44 @@
+{
+  "es": {
+    "title": "Privacidad",
+    "intro": "Consulta los apartados de privacidad de Harbor Living y Harbor Health. Si tienes preguntas sobre el tratamiento de tus datos personales, puedes escribirnos.",
+    "contact": "Contacto",
+    "quickLinks": "Enlaces rápidos"
+  },
+  "en": {
+    "title": "Privacy",
+    "intro": "Read the privacy sections for Harbor Living and Harbor Health. If you have questions about how your personal data is handled, you can email us.",
+    "contact": "Contact",
+    "quickLinks": "Quick links"
+  },
+  "nl": {
+    "title": "Privacy",
+    "intro": "Lees de privacybepalingen voor Harbor Living en Harbor Health. Hebt u vragen over de verwerking van uw persoonsgegevens? Mail ons gerust.",
+    "contact": "Contact",
+    "quickLinks": "Snelle links"
+  },
+  "fr": {
+    "title": "Confidentialité",
+    "intro": "Consultez les clauses de confidentialité de Harbor Living et Harbor Health. Pour toute question sur le traitement de vos données personnelles, vous pouvez nous écrire.",
+    "contact": "Contact",
+    "quickLinks": "Liens rapides"
+  },
+  "pt": {
+    "title": "Privacidade",
+    "intro": "Consulte as cláusulas de privacidade de Harbor Living e Harbor Health. Se tiver dúvidas sobre o tratamento dos seus dados pessoais, escreva para nós.",
+    "contact": "Contato",
+    "quickLinks": "Links rápidos"
+  },
+  "de": {
+    "title": "Datenschutz",
+    "intro": "Lesen Sie die Datenschutzbestimmungen in den Bedingungen von Harbor Living und Harbor Health. Bei Fragen zur Verarbeitung Ihrer personenbezogenen Daten können Sie uns schreiben.",
+    "contact": "Kontakt",
+    "quickLinks": "Schnellzugriff"
+  },
+  "pap": {
+    "title": "Privasidat",
+    "intro": "Lesa e sekshonnan di privasidat di Harbor Living i Harbor Health. Si bo tin pregunta tokante prosesamentu di bo datonan personal, bo por skirbi nos.",
+    "contact": "Kontakto",
+    "quickLinks": "Enlasenan rápido"
+  }
+}

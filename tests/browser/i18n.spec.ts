@@ -1,6 +1,5 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { readFile } from 'node:fs/promises';
 const copy = {
   es: ['Comprende tus resultados de laboratorio.', 'como-funciona', 'conocimiento-y-limites'],
   en: ['Understand your laboratory results.', 'how-it-works', 'knowledge-and-limits'],
@@ -52,9 +51,15 @@ for (const [locale, [title, how, trust]] of Object.entries(copy)) {
     await expect(page.locator('html')).toHaveAttribute('lang', locale);
     await expect(page.locator('h1')).toHaveText(title);
     await expect(page.locator('[data-home-scene]')).toHaveCount(8);
-    await expect(page.locator('.language-trigger')).toHaveText(locale.toUpperCase());
+    const flag = page.locator('.language-trigger img');
+    await expect(flag).toBeVisible();
+    await expect.poll(() => flag.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(96);
+    await expect(page.locator('.language-trigger')).toHaveText('');
     await page.locator('.language-trigger').click();
     await expect(page.locator('#language-options a')).toHaveCount(7);
+    await expect(page.locator('#language-options a img')).toHaveCount(7);
+    await expect(page.locator(`#language-options a[hreflang="${locale}"] img`))
+      .toHaveAttribute('src', (await flag.getAttribute('src'))!);
     await expect(page.locator(`#language-options a[hreflang="${locale}"]`)).toHaveAttribute('aria-current', 'true');
     await page.keyboard.press('Escape');
     await expect(page.locator('.hw-desktop-nav a').nth(0)).toHaveAttribute('href', `/${locale}/${how}/`);
@@ -76,23 +81,32 @@ for (const [locale, [title, how, trust]] of Object.entries(copy)) {
     await expect(page).toHaveURL(/\/en\/how-it-works\/$/);
     expect(errors).toEqual([]);
   });
-  test(`${locale}: móvil, interacción, PDF y accesibilidad`, async ({ page }) => {
+  test(`${locale}: recorrido móvil sin simulador y revisión automatizada de accesibilidad`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`/${locale}/`);
     await expect(page.locator('h1')).toHaveText(title);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
-    const ui = JSON.parse(await readFile(`content/home-ui.${locale}.json`, 'utf8'));
-    await page.locator('[data-chapter-choice="levels"]').click();
-    await page.locator('[data-reading-level="l2"]').click();
-    await expect(page.locator('[data-reading-panel="l2"]')).toBeVisible();
-    await page.locator('[data-chapter-choice="consultation"]').click();
-    const downloadEvent = page.waitForEvent('download');
-    await page.locator('[data-download-pdf]').click();
-    expect((await downloadEvent).suggestedFilename()).toBe(ui.product.pdfFile);
-    await expect(page.locator('[data-download-pdf] span')).toHaveText(ui.product.download);
+    await expect(page.locator('[data-health-chapter]')).toHaveCount(3);
+    await expect(page.locator('#knowledge [data-knowledge-node]')).toHaveCount(3);
+    await expect(page.locator('#knowledge a[data-marketing-action="trust"]')).toBeVisible();
+    const ending = page.locator('#closing .health-ending-actions');
+    await expect(ending.locator('.hw-button')).toHaveCount(1);
+    await expect(ending.locator('.hw-button')).toHaveAttribute('data-marketing-action', 'app');
+    await expect(ending.locator('.hw-link')).toHaveAttribute('data-marketing-action', 'professional-access');
+    await expect(page.locator('[data-marketing-action="demo"], [data-product-window]')).toHaveCount(0);
     const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
     expect(result.violations).toEqual([]);
     await page.setViewportSize({ width: 320, height: 800 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    const labelsFit = await page.locator('.health-story-nav a span').evaluateAll((labels) =>
+      labels.length === 3 && labels.every((label) => {
+        const range = document.createRange();
+        range.selectNodeContents(label);
+        const text = range.getBoundingClientRect();
+        const parent = label.parentElement!.getBoundingClientRect();
+        return range.getClientRects().length === 1 && text.left >= parent.left && text.right <= parent.right;
+      }),
+    );
+    expect(labelsFit).toBe(true);
   });
 }
