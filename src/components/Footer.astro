@@ -1,31 +1,140 @@
 ---
 import { site, getPageRoutes } from '../lib/content';
-import { getLocale } from '../lib/i18n';
+import { getLocale, getUI } from '../lib/i18n';
+import { privacyUI, publicContactEmail } from '../lib/legal';
+import { Mail } from '@lucide/astro';
 import LegalLinks from './LegalLinks.astro';
 import LivingLink from './LivingLink.astro';
 const locale = getLocale(Astro.url.pathname);
 const shared = site.sharedCopy[locale];
 const routes = await getPageRoutes(locale);
 const links = ['people', 'professionals', 'how-it-works', 'trust', 'access-options'] as const;
+interface Props { embedded?: boolean; videoId?: string }
+const { embedded = false, videoId } = Astro.props;
+const Container = embedded ? 'div' : 'footer';
+const labels = privacyUI[locale];
+const ui = getUI(Astro.url.pathname);
 ---
 
-<footer class="site-footer">
-  <div class="footer-main">
-    <div class="footer-brand">
-      <a href={`/${locale}/`}>{site.product}</a>
+<Container class:list={['health-footer', embedded && 'health-footer-embedded']}>
+  <div class="health-footer-main">
+    <div class="health-footer-brand">
+      <a class="health-footer-name" href={`/${locale}/`}>{site.product}</a>
       <p class="brand-slogan" lang="en">
         {site.sharedCopy.es.brandSlogan.map((line) => (
           <span>{line}</span>
         ))}
       </p>
       <p>{shared.brandRelationship}</p>
+      <p class="health-footer-scope">{embedded ? ui.footer.scope : shared.scope}</p>
     </div>
-    <nav class="footer-navigation" aria-label={shared.footerNavigation}>
+    <div class="health-footer-contact">
+      <h2 class="health-footer-label">{labels.contact}</h2>
+      <a href={`mailto:${publicContactEmail}`}><Mail size={18} aria-hidden="true" />{publicContactEmail}</a>
+    </div>
+    <nav class="health-footer-navigation" aria-label={shared.footerNavigation}>
+      <h2 class="health-footer-label">{labels.quickLinks}</h2>
       {links.map((id) => (
         <a href={routes[site.actions[id].pageId]}>{site.actions[id].labels[locale]}</a>
       ))}
       <LivingLink />
     </nav>
   </div>
-  <div class="footer-bottom"><p>{shared.scope}</p><LegalLinks preferences showHealthAccountDeletion /></div>
-</footer>
+  <div class="health-footer-legal">
+    <LegalLinks preferences showHealthAccountDeletion />
+    {videoId && (
+      <button
+        type="button"
+        data-editorial-video-toggle
+        aria-controls={videoId}
+        data-play-label={ui.media.play}
+        data-pause-label={ui.media.pause}
+        hidden
+      >{ui.media.pause}</button>
+    )}
+  </div>
+</Container>
+
+<style>
+  .health-footer {
+    --footer-edge: var(--sc-edge, clamp(24px, 5.55vw, 80px));
+    padding: clamp(40px, 5vw, 76px) var(--footer-edge) 64px;
+    background: #0c223b;
+    color: #ebf4fb;
+    font: 400 .87rem/1.65 'Poppins', system-ui, sans-serif;
+  }
+  .health-footer-embedded {
+    padding: 38px 0 12px;
+    background: none;
+    border-block-start: 1px solid #b6c9d43b;
+  }
+  .health-footer-main, .health-footer-legal { max-width: 1560px; margin-inline: auto; }
+  .health-footer-main {
+    display: grid;
+    align-items: start;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem clamp(1.6rem, 5vw, 5rem);
+  }
+  .health-footer .health-footer-main h2.health-footer-label {
+    margin: 0 0 .75rem;
+    max-width: none;
+    color: #b9dce3;
+    font: 600 .79rem/1.3 'Poppins', system-ui, sans-serif;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+  }
+  .health-footer :global(a) { color: inherit; text-underline-offset: .2em; }
+  .health-footer-name {
+    display: inline-block;
+    font: 500 clamp(1.65rem, 3vw, 2.4rem)/1.15 'Lora Variable', Georgia, serif;
+  }
+  .health-footer-brand p { margin: .6rem 0 0; color: #cfdfec; }
+  .health-footer-brand .brand-slogan { color: #f7fbff; font-weight: 500; }
+  .health-footer-brand .brand-slogan span { display: block; }
+  .health-footer-scope { max-width: 43ch; font-size: .82rem; }
+  .health-footer-contact a, .health-footer-navigation :global(a) {
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    width: fit-content;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .health-footer-contact a { display: inline-block; }
+  .health-footer-contact svg { margin-inline-end: .5rem; vertical-align: middle; color: #99ced5; }
+  .health-footer :global(a:hover) { color: #fff; text-decoration: underline; }
+  .health-footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 1.5rem;
+    border-block-start: 1px solid #b6c9d43b;
+    margin-block-start: 30px;
+    padding-block-start: 13px;
+  }
+  .health-footer-legal button[data-editorial-video-toggle] {
+    padding: 0;
+    min-height: 44px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: .82rem;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  @media (max-width: 699px) {
+    .health-footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .health-footer-brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 519px) {
+    .health-footer-main { grid-template-columns: minmax(0, 1fr); }
+    .health-footer-navigation {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1rem;
+    }
+    .health-footer-navigation .health-footer-label { grid-column: 1 / -1; }
+  }
+</style>

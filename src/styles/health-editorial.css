@@ -410,7 +410,9 @@
 }
 .health-ending-grid {
   max-width: 740px;
-  padding-block-end: clamp(2.75rem, 7vw, 6.5rem);
+}
+.cinematic-site .health-ending > .hw-wrap {
+  gap: clamp(44px, 6vw, 88px);
 }
 .health-ending-copy > p { color: #e4eef7; }
 .health-ending-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.4rem; }

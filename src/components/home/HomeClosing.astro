@@ -3,15 +3,11 @@ import type { HomeScene } from '../../lib/content';
 import HealthAtmosphere from '../HealthAtmosphere.astro';
 import HomeAction from './HomeAction.astro';
 import HomeTextLink from './HomeTextLink.astro';
-import LegalLinks from '../LegalLinks.astro';
-import { getUI, getLocale } from '../../lib/i18n';
-import { site } from '../../lib/content';
+import Footer from '../Footer.astro';
 interface Props {
   scene: HomeScene;
 }
 const { scene } = Astro.props;
-const ui = getUI(Astro.url.pathname);
-const locale = getLocale(Astro.url.pathname);
 ---
 
 <footer id={scene.id} class="hw-section hw-closing health-ending closing" data-home-scene={scene.id}>
@@ -32,20 +28,6 @@ const locale = getLocale(Astro.url.pathname);
         </div>
       </div>
     </div>
-    <div class="hw-footer-bottom" data-closing-foot>
-      <div>
-        <a class="hw-footer-name" href={`/${locale}/`}>
-          {ui.brand}
-        </a>
-        <p class="hw-brand-slogan" lang="en">
-          {site.sharedCopy.es.brandSlogan.map((line) => (
-            <span>{line}</span>
-          ))}
-        </p>
-        <p>{site.sharedCopy[locale].brandRelationship}</p>
-      </div>
-      <p>{ui.footer.scope}</p>
-      <LegalLinks showHealthAccountDeletion />
-    </div>
+    <Footer embedded videoId="hero-workspace-video" />
   </div>
 </footer>

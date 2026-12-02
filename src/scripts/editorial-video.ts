@@ -1,7 +1,8 @@
 type Connection = EventTarget & { saveData?: boolean; effectiveType?: string };
 
-// Decorative motion is brief and never loops, so it needs no floating controls.
+// Closing backgrounds play briefly; heroes opt into native looping.
 const motionEnd = 4.4;
+const pauseKey = 'harbor:hero-video-paused';
 
 export function initEditorialVideos() {
   const connection = (navigator as Navigator & { connection?: Connection }).connection;
@@ -14,7 +15,25 @@ export function initEditorialVideos() {
     let visible = false;
     let finished = false;
     let refused = false;
+    let pausedByVisitor = false;
     let stopTimer: number | undefined;
+    const control = video.loop
+      ? document.querySelector<HTMLButtonElement>(`[data-editorial-video-toggle][aria-controls="${video.id}"]`)
+      : null;
+    if (control) {
+      try { pausedByVisitor = sessionStorage.getItem(pauseKey) === 'true'; } catch {}
+      const updateLabel = () => {
+        control.textContent = (pausedByVisitor ? control.dataset.playLabel : control.dataset.pauseLabel)!;
+      };
+      updateLabel();
+      control.hidden = false;
+      control.addEventListener('click', () => {
+        pausedByVisitor = !pausedByVisitor;
+        try { sessionStorage.setItem(pauseKey, String(pausedByVisitor)); } catch {}
+        updateLabel();
+        apply();
+      });
+    }
     const sync = () => { frame.dataset.playing = String(!video.paused && !video.ended); };
     const finish = () => {
       finished = true;
@@ -23,7 +42,7 @@ export function initEditorialVideos() {
       sync();
     };
     const apply = () => {
-      if (!visible || document.hidden || finished || refused || connection?.saveData ||
+      if (!visible || document.hidden || finished || refused || pausedByVisitor || connection?.saveData ||
         ['slow-2g', '2g'].includes(connection?.effectiveType ?? '')) {
         video.pause();
         return;
@@ -39,18 +58,19 @@ export function initEditorialVideos() {
       });
     };
     video.addEventListener('playing', () => {
-      if (!visible || document.hidden || finished) {
+      if (!visible || document.hidden || finished || pausedByVisitor) {
         video.pause();
         return;
       }
       frame.classList.add('has-video-frame');
       sync();
+      if (video.loop) return;
       // Cap elapsed visible motion even if frame events arrive late.
       window.clearTimeout(stopTimer);
       stopTimer = window.setTimeout(finish, Math.max(0, motionEnd - video.currentTime) * 1000);
     });
     video.addEventListener('timeupdate', () => {
-      if (!finished && video.currentTime >= motionEnd) finish();
+      if (!video.loop && !finished && video.currentTime >= motionEnd) finish();
     });
     video.addEventListener('pause', () => {
       window.clearTimeout(stopTimer);

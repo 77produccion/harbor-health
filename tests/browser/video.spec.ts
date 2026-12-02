@@ -6,7 +6,7 @@ test.beforeEach(async ({ page }) => {
   })));
 });
 
-test('portada: imagen 16:9, clip ligero sin controles que no se repite al volver', async ({ page }) => {
+test('portada: vídeo 16:9 en bucle y pausa persistente desde el pie', async ({ page }) => {
   await page.goto('/es/');
   const hero = page.locator('[data-editorial-video="hero-workspace"]');
   const box = (await hero.boundingBox())!;
@@ -15,15 +15,23 @@ test('portada: imagen 16:9, clip ligero sin controles que no se repite al volver
   await expect(video).toHaveCSS('object-fit', 'contain');
   await expect(video).toHaveAttribute('data-video-src', '/videos/health-workspace-720.mp4');
   await expect(hero.locator('button')).toHaveCount(0);
-  expect(await video.evaluate((v: HTMLVideoElement) => v.muted && !v.loop && !v.controls)).toBe(true);
+  expect(await video.evaluate((v: HTMLVideoElement) => v.muted && v.loop && !v.controls)).toBe(true);
   await expect(hero).toHaveAttribute('data-playing', 'true');
-  await expect(hero).toHaveAttribute('data-video-finished', '', { timeout: 9000 });
-  await expect(hero).toHaveAttribute('data-playing', 'false');
-  expect(await video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeLessThan(5);
+  await video.evaluate((v: HTMLVideoElement) => new Promise<void>((resolve) => {
+    v.addEventListener('seeked', () => resolve(), { once: true });
+    v.currentTime = v.duration - 0.4;
+  }));
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeLessThan(2);
   await page.locator('#professionals').scrollIntoViewIfNeeded();
-  await page.evaluate(() => scrollTo(0, 0));
-  await expect(hero).toHaveAttribute('data-video-finished', '');
   await expect(hero).toHaveAttribute('data-playing', 'false');
+  const control = page.locator('footer [data-editorial-video-toggle]');
+  await control.click();
+  await expect(control).toHaveText('Reproducir vídeo');
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect(hero).toHaveAttribute('data-playing', 'false');
+  await page.reload();
+  await expect(video).not.toHaveAttribute('src', /.+/);
+  await expect(control).toHaveText('Reproducir vídeo');
 });
 
 for (const width of [390, 1440, 1900]) {
