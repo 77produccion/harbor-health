@@ -11,6 +11,7 @@ import '../styles/cinematic.css';
 import '../styles/motion-policy.css';
 import SeoHead from '../components/SeoHead.astro';
 import LanguageSelector from '../components/LanguageSelector.astro';
+import Consent from '../components/home/Consent.astro';
 import { getLocale } from '../lib/i18n';
 interface Props {
   title: string;
@@ -18,8 +19,10 @@ interface Props {
   branded?: { name: string; kind: 'legal' | 'brand'; route: string; canonicalRoute?: string; alternates?: { locale: string; route: string }[] };
   publishable?: boolean;
   languageRoutes?: { locale: string; route: string }[];
+  cookiePrompt?: boolean;
+  showLanguage?: boolean;
 }
-const { title, description, branded, publishable, languageRoutes } = Astro.props;
+const { title, description, branded, publishable, languageRoutes, cookiePrompt, showLanguage = true } = Astro.props;
 const locale = getLocale(Astro.url.pathname);
 ---
 
@@ -35,10 +38,13 @@ const locale = getLocale(Astro.url.pathname);
   </head>
   <body class="cinematic-site">
     <slot />
-    <LanguageSelector translations={languageRoutes ?? branded?.alternates} />
+    <Consent showPrompt={cookiePrompt} />
+    {showLanguage && <LanguageSelector translations={languageRoutes ?? branded?.alternates} />}
     <script>
       import { initMotion } from '../scripts/motion';
+      import { initMarketing } from '../scripts/marketing';
       initMotion();
+      initMarketing();
     </script>
   </body>
 </html>

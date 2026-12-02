@@ -13,6 +13,8 @@ Hay seis vistas en siete idiomas (`es/en/nl/fr/pt/de/pap`): home, funcionamiento
 - `scripts/scene-content.mjs`: parser restringido, sin ejecución de JSX/imports.
 - `content/site.json`: destinos/etiquetas CTA, avisos y configuración compartida.
 - `content/home-ui.{locale}.json`: microcopy de controles y PDF.
+- `content/health-editorial.json`: rótulos del índice, del visor y de las ilustraciones de Health.
+- `content/product-illustrations.json`: etiquetas localizadas de los esquemas HTML del producto y del salto al proceso.
 - `content/editorial/evidence.json`: referencias y pendientes usados por el validador. Los documentos externos citados son antecedentes, no archivos que haya que clonar para ejecutar la web.
 
 No cambiar IDs al traducir. No duplicar copy público en componentes ni introducir aprobaciones ficticias. Las categorías de explicación L1/L2/L3 no demuestran planes, cobro ni acreditación médica.
@@ -31,19 +33,27 @@ Las capturas se integran junto a la función que ilustran y permiten abrir el We
 
 ## Movimiento y vídeos
 
-### Rediseño fotográfico de noviembre
+### Inicio de Harbor Living
 
-La versión editorial anterior está guardada en el commit `478e2ec`. La nueva dirección usa `src/styles/cinematic.css`, aislado bajo `body.cinematic-site` para que el CSS compartido de Astro no pierda prioridad ante estilos de ruta. Mantiene Lora/Poppins y el copy canónico sin reescribirlo.
+Rivian orienta la escala de portada y los cambios de encuadre; OpenBot, la explicación concreta del producto. Living abre con una fotografía panorámica, cambia a una composición exterior a la app para explicar el recorrido del aviso y cierra con una fachada de viviendas a todo el ancho. Las fotos son editoriales: no representan instalaciones, clientes ni un catálogo de dispositivos. No se reutiliza el vídeo de Health para representar Living.
 
-La home combina película 16:9 completa y fotografía en portada; contexto fotográfico en documentos y consulta; retrato ilustrativo y captura editorial sobre navy; película profesional amplia; FAQ nativa con la primera respuesta crítica abierta; cierre con agua y captura móvil. `ScenePhoto.astro` contiene solo fotografías decorativas, sin una segunda fuente de copy. El proceso interior conserva su recorrido sticky reversible cuando cabe.
+`living-motion.ts` usa GSAP/ScrollTrigger para abrir el encuadre en portada, desplazar las fotografías a distinto ritmo del texto y revelar las tres figuras del aviso. La secuencia vive dentro del bloque de Harbor Family y no se fija al viewport: horizontal en escritorio, vertical en móvil. Los iconos son conceptuales, no hardware o pantallas reales. El scroll es nativo. El HTML, las fotos y los enlaces siguen disponibles sin JavaScript. El copy de los capítulos vive en `content/living.json`, en los siete idiomas.
 
-Los pies de captura y enlaces de ampliación se mantienen por trazabilidad y lectura sin JavaScript, aunque la skill genérica los penaliza. Tampoco se fuerzan alturas exactas de pantalla, se cambia el logo ni se reescribe el contenido clínico para satisfacer su checker. El gate visual local no constituye aprobación; sus informes quedan en `.taste-skill/`. No se añaden recursos externos ni se cambia la política de movimiento reducido.
+El encabezado de Living permanece visible y el pie reúne enlaces rápidos, contacto y legales. `/{locale}/legal/privacy/` centraliza los artículos de privacidad y el correo confirmado; no se publica como política independiente ni sustituye las declaraciones aún pendientes.
 
-- `src/scripts/home.ts`: estado y recorrido compartido de documentos, lectura y consulta; categorías, niveles, preguntas y PDF.
-- El recorrido de home fija únicamente `.hw-journey-stage` en escritorio desde 1000×600 px. Los tres capítulos de texto mantienen su altura natural y activan el panel al avanzar o retroceder; un clic de pestaña lleva al capítulo correspondiente. Las fotos y traducciones largas ya no desactivan el sticky por exceder la altura disponible. En móvil y ventanas de menos de 600 px de alto conserva la selección manual. El cuerpo del producto puede desplazarse dentro del panel en ventanas bajas, sin ocultar pestañas ni el pie.
+### Portada comercial de Harbor Health
+
+La portada presenta el beneficio y ofrece un enlace al recorrido en la propia página; el acceso a la aplicación sigue separado en la cabecera. Conserva el vídeo 16:9 sin recortarlo y añade una captura decorativa del informe. Las tres escenas de `HealthStory.astro` muestran el informe, una explicación de lectura clara y una pregunta de consulta como composiciones HTML. Las capturas saneadas del producto quedan detrás de un enlace explícito al visor y no se cargan allí hasta abrirlo. Los textos y enlaces se leen sin JavaScript.
+
+- `src/scripts/health-editorial-motion.ts`: entrada ligera de la portada y cambios de encuadre reversibles con scroll nativo. El título no se divide al cambiar de tamaño y el fondo no se mueve al hacer scroll.
+- La escena de confianza separa los datos del informe, la explicación educativa y el criterio del profesional. El diagrama acompaña el texto con GSAP sin ocultarlo; los detalles de procedencia siguen en la página interior de conocimiento y límites. El cierre combina una foto de preparación con un CTA principal a la app y un enlace profesional secundario.
+- La sección profesional presenta dos rutas de acceso sin duplicar el vídeo ni la interfaz del portal. El vídeo profesional y el detalle del portal se reservan para la página interior. Después del FAQ, la portada usa un directorio breve de enlaces sin imágenes.
+- La portada no ofrece un simulador. La página editorial de ejemplo anterior conserva su contenido y muestra una ilustración HTML, sin controles de simulación ni descarga interactiva.
+- `ProductIllustration.astro` comparte esquemas HTML sin datos clínicos entre portada y vistas interiores. La cabecera compartida usa blanco translúcido con filtro estático y un fondo opaco como respaldo.
+- «Cómo funciona» enlaza al proceso en la misma página. Los cuatro pasos permanecen en el flujo de lectura, con la revisión del informe destacada y el aviso de cobertura junto al contenido disponible.
 - `src/scripts/editorial-motion.ts`: SplitText, apertura fotográfica y refresh de geometría.
 - `src/scripts/scene-motion.ts`: proceso sticky reversible y lectura progresiva en páginas interiores. En móvil/ventanas bajas conserva altura natural.
-- `src/scripts/editorial-video.ts`: autoplay silenciado al entrar en escena, pausa fuera de pantalla y con pestaña oculta, pausa manual persistente y fallback de poster. Ahorro de datos/2G requiere play manual; el navegador también puede bloquear autoplay.
+- `src/scripts/editorial-video.ts`: movimiento decorativo silenciado y sin controles superpuestos, limitado a 4,4 segundos sin bucle. Se pausa fuera de escena o con la pestaña oculta y conserva el poster con ahorro de datos/2G o si falla la reproducción. Portada conserva su marco 16:9; Profesionales usa un fondo a sangre con encuadre responsive.
 - `src/styles/motion-policy.css`: excepción de Harbor al movimiento reducido. El responsable solicitó experiencia completa incluso con `prefers-reduced-motion: reduce`; **puede afectar a personas con sensibilidad vestibular y no equivale a aprobación de accesibilidad**.
 
 Scroll nativo, sin scroll-jacking ni navegación dependiente de animaciones. No rotar/deformar el logo. Mantener lectura, enlaces y posters sin JavaScript.
@@ -55,6 +65,12 @@ Sin `SITE_URL` real o aprobaciones, la preview queda noindex, sin canonical inve
 Las rutas `/{locale}/legal/harbor-health/` y `/{locale}/legal/harbor-living/` muestran interfaz y texto completo en los siete idiomas. Los originales ingleses de noviembre de 2026 están en `content/legal/`; las traducciones asistidas y versionadas están en `content/legal/translations/`. El selector cambia de versión en el mismo documento y cada traducción enlaza al original. No hay traducción en tiempo de ejecución ni necesidad de JavaScript para leer o imprimir. Las traducciones se mantienen sin indexar y fuera de `hreflang`, sitemap y `llms.txt` hasta su revisión legal; con dominio configurado cada traducción tiene un canonical propio. El reenvío a Part A conserva el idioma al enlazar al artículo 16 de Living. La parte de alquiler y los avisos de privacidad no forman parte de los documentos entregados. Las páginas de Living usan `/{locale}/harbor-living/`; la raíz lleva a Living, sin mover la app ni cambiar sus accesos.
 
 GA4 **o** GTM, nunca ambos; sin IDs reales no hay envío externo. Se requiere consentimiento y se respetan GPC/DNT. Los eventos solo admiten propiedades enumeradas: no documentos, valores clínicos, nombres, preguntas libres ni URLs/query completas. Un clic de acceso no demuestra venta ni registro.
+
+Living y Health comparten preferencias de medición en el mismo origen (almacenamiento local, 180 días). Ambas landings muestran el aviso no modal si aún no hay elección vigente, incluso sin proveedor. La entrada y la salida se animan con GSAP; el aviso incluye un ajuste dentro de la página y un enlace a `/{locale}/legal/cookies/`. Si GPC/DNT indica rechazo, no se solicita aceptar. La integración de medición sigue limitada a la página principal de Health y no se amplía a Living, páginas legales ni subdominios autenticados. El control no borra cookies de otros servicios ni la caché del navegador.
+
+En la portada de Health, hasta 979 px el aviso se coloca entre la llamada a la acción y el vídeo, sin superponerse a él; la bandera queda en la cabecera. En escritorio y en Living se mantiene la disposición flotante del aviso.
+
+`vercel.json` separa la caché HTTP del consentimiento: el HTML localizado se revalida, los archivos de `/_astro/` con huella tienen caché inmutable y los archivos con nombres estables de `images`, `videos` y `assets` se revalidan después de una hora. La preview local de Astro no aplica encabezados de Vercel.
 
 ## Estado antes de lanzamiento
 

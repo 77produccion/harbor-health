@@ -20,18 +20,6 @@ export function initHome() {
   journey?.classList.add('is-interactive');
 
   function animatePanel(panel: HTMLElement, id: string) {
-    gsap.killTweensOf(panel);
-    gsap.fromTo(
-      panel,
-      { opacity: 0 },
-      {
-        opacity: 1,
-        duration: 0.6,
-        ease: 'power3.out',
-        clearProps: 'opacity',
-        overwrite: true,
-      },
-    );
     const detail =
       id === 'consultation'
         ? panel.querySelectorAll('.hw-question-choice > span')
@@ -41,15 +29,14 @@ export function initHome() {
     if (detail.length)
       gsap.fromTo(
         detail,
-        { autoAlpha: 0, y: 26 },
+        { y: 14 },
         {
-          autoAlpha: 1,
           y: 0,
           duration: 0.55,
           stagger: 0.07,
           delay: 0.1,
           ease: 'power2.out',
-          clearProps: 'opacity,visibility,transform',
+          clearProps: 'transform',
           overwrite: true,
         },
       );

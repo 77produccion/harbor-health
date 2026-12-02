@@ -1,0 +1,9 @@
+{
+  "es": { "reportPreview": "Datos del informe", "chapters": ["Informe", "Explicación", "Consulta"], "questionExample": "Una pregunta de ejemplo", "captureLink": "Ver captura de la app" },
+  "en": { "reportPreview": "Report data", "chapters": ["Report", "Explanation", "Consultation"], "questionExample": "A sample question", "captureLink": "View app screenshot" },
+  "nl": { "reportPreview": "Gegevens uit het rapport", "chapters": ["Rapport", "Uitleg", "Consult"], "questionExample": "Een voorbeeldvraag", "captureLink": "Bekijk schermafbeelding van de app" },
+  "fr": { "reportPreview": "Données du rapport", "chapters": ["Résultats", "Explication", "Consultation"], "questionExample": "Un exemple de question", "captureLink": "Voir la capture de l’application" },
+  "pt": { "reportPreview": "Dados do laudo", "chapters": ["Laudo", "Explicação", "Consulta"], "questionExample": "Uma pergunta de exemplo", "captureLink": "Ver captura do aplicativo" },
+  "de": { "reportPreview": "Daten aus dem Befund", "chapters": ["Befund", "Erklärung", "Sprechstunde"], "questionExample": "Eine Beispielfrage", "captureLink": "App-Screenshot ansehen" },
+  "pap": { "reportPreview": "Datonan di e rapòrt", "chapters": ["Rapòrt", "Splikashon", "Konsulta"], "questionExample": "Un pregunta di ehèmpel", "captureLink": "Mira kaptura di e app" }
+}

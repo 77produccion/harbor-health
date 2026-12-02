@@ -1,0 +1,46 @@
+---
+import { ArrowDown } from '@lucide/astro';
+import EditorialVideo from '../EditorialVideo.astro';
+import ProductIllustration from '../ProductIllustration.astro';
+import { site, type HomeScene } from '../../lib/content';
+import { getLocale } from '../../lib/i18n';
+
+interface Props { scene: HomeScene }
+const { scene } = Astro.props;
+const locale = getLocale(Astro.url.pathname);
+---
+
+<section id="hero" class="health-cover" data-health-cover data-home-scene="hero" aria-labelledby="home-title">
+  <div class="health-cover-atmosphere" data-cover-atmosphere aria-hidden="true"></div>
+  <div class="hw-wrap wrap health-cover-grid">
+    <div class="health-cover-copy" data-hero-copy>
+      <h1 id="home-title" data-home-title>{scene.title}</h1>
+      {scene.paragraphs.map((text) => <p>{text}</p>)}
+      {scene.actions.includes('how-it-works') && (
+        <div class="hw-actions">
+          <a class="health-cover-cta" href="#recorrido" data-marketing-action="how-it-works" data-placement="hero">
+            {site.actions['how-it-works'].labels[locale]}
+            <ArrowDown size={19} aria-hidden="true" />
+          </a>
+        </div>
+      )}
+    </div>
+    <div class="health-cover-consent" data-cover-consent-slot></div>
+    <div class="health-cover-media" data-cover-media>
+      <div class="health-cover-orbit" data-cover-orbit aria-hidden="true"></div>
+      <div class="health-cover-film">
+        <EditorialVideo
+          id="hero-workspace"
+          class="health-cover-video"
+          src="/videos/health-workspace-720.mp4"
+          poster="home-workspace"
+          sizes="(max-width: 619px) 90vw, (max-width: 979px) 78vw, 47vw"
+          hero
+        />
+      </div>
+      <div class="health-cover-sheet" data-cover-sheet aria-hidden="true">
+        <ProductIllustration variant="report" compact />
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,9 @@
+{
+  "es": { "data": ["Prueba", "Valor", "Unidad", "Rango"], "upload": ["Foto", "Archivo", "Texto"], "library": "Biblioteca de referencia", "proposal": "Propuesta de revisión", "review": "Comprobar con el original", "scope": "Alcance", "steps": "Ver los cuatro pasos" },
+  "en": { "data": ["Test", "Value", "Unit", "Range"], "upload": ["Photo", "File", "Text"], "library": "Reference library", "proposal": "Review proposal", "review": "Check against the original", "scope": "Scope", "steps": "See the four steps" },
+  "nl": { "data": ["Test", "Waarde", "Eenheid", "Bereik"], "upload": ["Foto", "Bestand", "Tekst"], "library": "Naslagbibliotheek", "proposal": "Voorstel ter beoordeling", "review": "Vergelijk met het origineel", "scope": "Reikwijdte", "steps": "Bekijk de vier stappen" },
+  "fr": { "data": ["Analyse", "Valeur", "Unité", "Intervalle"], "upload": ["Photo", "Fichier", "Texte"], "library": "Bibliothèque de référence", "proposal": "Proposition de révision", "review": "Vérifier avec l’original", "scope": "Périmètre", "steps": "Voir les quatre étapes" },
+  "pt": { "data": ["Exame", "Valor", "Unidade", "Intervalo"], "upload": ["Foto", "Arquivo", "Texto"], "library": "Biblioteca de referência", "proposal": "Proposta de revisão", "review": "Conferir com o original", "scope": "Escopo", "steps": "Ver as quatro etapas" },
+  "de": { "data": ["Test", "Wert", "Einheit", "Bereich"], "upload": ["Foto", "Datei", "Text"], "library": "Nachschlagebibliothek", "proposal": "Vorschlag zur Prüfung", "review": "Mit dem Original abgleichen", "scope": "Geltungsbereich", "steps": "Die vier Schritte ansehen" },
+  "pap": { "data": ["Prueba", "Valor", "Unidat", "Rango"], "upload": ["Foto", "Archivo", "Teksto"], "library": "Biblioteka di referensia", "proposal": "Propuesta pa revishon", "review": "Kompará ku e original", "scope": "Alkanse", "steps": "Mira e kuater pasonan" }
+}

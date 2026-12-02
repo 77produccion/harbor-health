@@ -1,0 +1,43 @@
+---
+import type { Locale } from '../../lib/i18n';
+import { cookiesRoute, cookiesUI, legalUI, privacyRoute, privacyUI, publicContactEmail, termsRoute } from '../../lib/legal';
+import living from '../../../content/living.json';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const page = living[locale];
+const { title: terms } = legalUI[locale];
+const labels = privacyUI[locale];
+---
+
+<footer id="living-contact" class="living-footer">
+  <div class="living-wrap">
+    <div class="living-footer-grid">
+      <div class="living-footer-brand">
+        <a class="living-mark" href={page.route}>
+          <img src="/images/harbor-living-wordmark.webp" width="512" height="163" alt="Harbor Living" loading="lazy" />
+        </a>
+      </div>
+      <nav aria-label={labels.quickLinks}>
+        <p class="living-footer-label">{labels.quickLinks}</p>
+        <a href={`${page.route}#harbor-family`}>{page.familyHeading}</a>
+        <a href={`${page.route}#organizations`}>{page.organizationHeading}</a>
+        <a href={`/${locale}/`}>Harbor Health</a>
+      </nav>
+      <div class="living-footer-contact">
+        <p class="living-footer-label">{labels.contact}</p>
+        <a href={`mailto:${publicContactEmail}`}>{publicContactEmail}</a>
+      </div>
+    </div>
+    <div class="living-footer-bottom">
+      <nav aria-label={terms}>
+        <a href={privacyRoute(locale)}>{labels.title}</a>
+        <a href={cookiesRoute(locale)}>{cookiesUI[locale].title}</a>
+        <button type="button" data-consent-open hidden>{cookiesUI[locale].settings}</button>
+        <a href={termsRoute(locale, 'harbor-living')}>{terms} · Harbor Living</a>
+        <a href={termsRoute(locale, 'harbor-health')}>{terms} · Harbor Health</a>
+      </nav>
+      <p>{page.scope}</p>
+    </div>
+  </div>
+</footer>

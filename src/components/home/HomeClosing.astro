@@ -1,7 +1,9 @@
 ---
 import type { HomeScene } from '../../lib/content';
+import { Image } from 'astro:assets';
+import notebook from '../../assets/health-notebook.jpg';
 import HomeAction from './HomeAction.astro';
-import ProductCapture from '../ProductCapture.astro';
+import HomeTextLink from './HomeTextLink.astro';
 import LegalLinks from '../LegalLinks.astro';
 import { getUI, getLocale } from '../../lib/i18n';
 import { site } from '../../lib/content';
@@ -13,34 +15,31 @@ const ui = getUI(Astro.url.pathname);
 const locale = getLocale(Astro.url.pathname);
 ---
 
-<footer id={scene.id} class="hw-section hw-closing closing" data-home-scene={scene.id}>
-  <div class="hw-closing-atmosphere" aria-hidden="true" data-closing-atmosphere>
-    <img
-      src="/images/home-water-1600.webp"
-      srcset="/images/home-water-800.webp 800w, /images/home-water-1600.webp 1600w"
-      sizes="(max-width: 639px) 1600px, 100vw"
-      width="1916"
-      height="821"
-      alt=""
-      loading="lazy"
-      decoding="async"
-    />
-  </div>
+<footer id={scene.id} class="hw-section hw-closing health-ending closing" data-home-scene={scene.id}>
   <div class="hw-wrap wrap">
-    <div class="hw-closing-layout">
-      <div class="hw-closing-head">
+    <div class="health-ending-grid">
+      <div class="health-ending-copy">
         <h2>{scene.title}</h2>
         {scene.paragraphs.map((text) => (
           <p>{text}</p>
         ))}
-        <div class="hw-actions">
-          {scene.actions.map((id, i) => (
-            <HomeAction id={id} placement="closing" secondary={i > 0} />
+        <div class="health-ending-actions">
+          {scene.actions.map((id) => id === 'app' ? (
+            <HomeAction id={id} placement="closing" />
+          ) : (
+            <HomeTextLink id={id} placement="closing" />
           ))}
         </div>
       </div>
-      <div class="hw-closing-capture">
-        <ProductCapture id="mobile-questions" sizes="(max-width: 639px) 210px, 290px" />
+      <div class="health-ending-photo" aria-hidden="true" data-health-ending-photo>
+        <Image
+          src={notebook}
+          widths={[480, 800, 1200, 1600]}
+          sizes="(max-width: 819px) 90vw, 52vw"
+          format="webp"
+          alt=""
+          loading="lazy"
+        />
       </div>
     </div>
     <div class="hw-footer-bottom" data-closing-foot>
@@ -63,20 +62,3 @@ const locale = getLocale(Astro.url.pathname);
     </div>
   </div>
 </footer>
-
-<style>
-  .hw-closing-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 260px;
-    align-items: center;
-    gap: clamp(32px, 5vw, 80px);
-  }
-  .hw-closing-capture {
-    max-width: 260px;
-  }
-  @media (max-width: 999px) {
-    .hw-closing-layout {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-</style>

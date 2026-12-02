@@ -3,10 +3,12 @@ import type { CollectionEntry } from 'astro:content';
 import Action from './Action.astro';
 import EditorialVideo from './EditorialVideo.astro';
 import ExplorePages from './ExplorePages.astro';
-import ProductCapture from './ProductCapture.astro';
-import ScenePhoto from './ScenePhoto.astro';
+import ProductIllustration from './ProductIllustration.astro';
+import HealthProcess from './HealthProcess.astro';
+import illustrationCopy from '../../content/product-illustrations.json';
+import '../styles/health-interiors.css';
 import { Plus } from '@lucide/astro';
-import { site } from '../lib/content';
+import { getHome, site } from '../lib/content';
 import { getLocale } from '../lib/i18n';
 import { editorialMedia } from '../lib/editorial-media';
 
@@ -70,6 +72,10 @@ const pageArt: Record<
 const { page, routes } = Astro.props;
 const [hero, ...sections] = page.data.sections;
 const locale = getLocale(Astro.url.pathname);
+const isProcess = page.data.id === 'health.how-it-works';
+const sampleQuestion = page.data.id === 'health.demo'
+  ? (await getHome(locale)).scenes.find((scene) => scene.id === 'consultation')?.items[0]?.title
+  : undefined;
 const shared = site.sharedCopy[locale];
 const media = editorialMedia[page.data.id] ?? editorialMedia['health.how-it-works'];
 const art = pageArt[page.data.id] ?? {
@@ -92,7 +98,6 @@ function imageForProse(id: string) {
 }
 
 const captureForSection = (id: string) => {
-  if (page.data.id === 'health.how-it-works' && id === 'documents') return 'upload' as const;
   if (page.data.id === 'health.professionals' && id === 'governance')
     return 'medical-library' as const;
   if (page.data.id === 'health.professionals' && id === 'participation')
@@ -111,9 +116,10 @@ const captureForSection = (id: string) => {
     {'video' in media && media.video ? (
       <EditorialVideo
         id="editorial-professional"
-        class="hw-hero-media sc-hero-video"
+        class="sc-hero-video"
         src={media.video}
         poster="home-clinician"
+        fit="cover"
         hero
       />
     ) : (
@@ -132,8 +138,12 @@ const captureForSection = (id: string) => {
       <h1 id="editorial-title">{hero.title}</h1>
       {hero.text && <p class="sc-hero-lede">{hero.text}</p>}
       <div class="sc-actions">
-        {hero.actions?.map((actionId) => (
-          <Action actionId={actionId as keyof typeof site.actions} routes={routes} />
+        {hero.actions?.map((actionId, index) => (
+          isProcess && actionId === 'how-it-works' ? (
+            <a class="action" href="#process">{illustrationCopy[locale].steps}</a>
+          ) : (
+            <Action actionId={actionId as keyof typeof site.actions} routes={routes} secondary={index > 0} />
+          )
         ))}
       </div>
     </div>
@@ -146,8 +156,12 @@ const captureForSection = (id: string) => {
   )}
 
   {sections.map((section) => {
-    const actions = section.actions?.map((actionId) => (
-      <Action actionId={actionId as keyof typeof site.actions} routes={routes} />
+    if (isProcess && section.id === 'documents') return null;
+    if (isProcess && section.id === 'process')
+      return <HealthProcess section={section} coverage={sections.find((item) => item.id === 'documents')} />;
+
+    const actions = section.actions?.map((actionId, index) => (
+      <Action actionId={actionId as keyof typeof site.actions} routes={routes} secondary={index > 0} />
     ));
 
     if (section.type === 'steps' && section.items) {
@@ -175,14 +189,11 @@ const captureForSection = (id: string) => {
                 </article>
               ))}
             </div>
-            {page.data.id === 'health.how-it-works' && (
-              <ScenePhoto src="/images/editorial-questions-1400.webp" class="sc-process-photo" />
-            )}
+            {page.data.id === 'health.demo' && <ProductIllustration variant="questions" question={sampleQuestion} />}
             {section.noticeKey && (
               <p class="sc-notice">{shared[section.noticeKey as keyof typeof shared]}</p>
             )}
             {actions?.length ? <div class="sc-actions">{actions}</div> : null}
-            {page.data.id === 'health.demo' && <ProductCapture id="questions" />}
           </div>
         </section>
       );
@@ -209,7 +220,7 @@ const captureForSection = (id: string) => {
             ))}
           </div>
           {page.data.id === 'health.trust' && section.id === 'sources' && (
-            <ProductCapture id="medical-library" />
+            <ProductIllustration variant="medical-library" />
           )}
           {section.noticeKey && (
             <p class="sc-notice">{shared[section.noticeKey as keyof typeof shared]}</p>
@@ -401,7 +412,7 @@ const captureForSection = (id: string) => {
               capture === 'medical-proposal' && 'sc-product-media-portrait',
             ]}
           >
-            <ProductCapture id={capture} />
+            <ProductIllustration variant={capture} />
           </div>
         )}
         {variant === 'feature' && image && !capture && (

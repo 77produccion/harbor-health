@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { BookOpen, ClipboardCheck, FileUp, MessageSquareText } from '@lucide/astro';
+import { getUI } from '../lib/i18n';
+import ProductIllustration from './ProductIllustration.astro';
+
+type Section = CollectionEntry<'pages'>['data']['sections'][number];
+interface Props { section: Section; coverage?: Section }
+const { section, coverage } = Astro.props;
+const ui = getUI(Astro.url.pathname);
+const symbols = { upload: FileUp, review: ClipboardCheck, knowledge: BookOpen, prepare: MessageSquareText };
+---
+
+<section id={section.id} class="sc-editorial-process" data-flow-process data-visual-scene aria-labelledby="section-process">
+  <div class="sc-editorial-process-head">
+    <h2 id="section-process">{section.title}</h2>
+    {section.text && <p>{section.text}</p>}
+  </div>
+  <ol class="sc-editorial-process-list" role="list">
+    {section.items?.map((item) => {
+      const Icon = symbols[item.id as keyof typeof symbols];
+      return (
+        <li class="sc-process-entry" data-process-entry={item.id}>
+          <div class="sc-process-entry-copy">
+            <div class="sc-process-symbol" aria-hidden="true"><Icon size={25} stroke-width={1.65} /></div>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          </div>
+          {item.id === 'upload' && <ProductIllustration variant="upload" />}
+          {item.id === 'review' && <ProductIllustration variant="review" />}
+          {item.id === 'knowledge' && coverage && (
+            <aside id={coverage.id} class="sc-process-coverage" aria-labelledby="section-documents">
+              <h4 id="section-documents">{coverage.title}</h4>
+              <p>{coverage.text}</p>
+              <p class="sc-process-note">{ui.product.coverage}</p>
+            </aside>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+</section>

@@ -52,7 +52,8 @@ test('Health y Living tienen accesos distintos y enlazan los términos aplicable
   await page.getByRole('banner').getByRole('link', { name: 'Harbor Living', exact: true }).click();
   await expect(page).toHaveURL(/\/es\/harbor-living\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(livingHeading);
-  await expect(page.getByRole('link', { name: 'Harbor Health', exact: true })).toHaveAttribute('href', '/es/');
+  await expect(page.getByRole('banner').getByRole('link', { name: 'Harbor Health', exact: true }))
+    .toHaveAttribute('href', '/es/');
   await page.getByRole('link', { name: /Términos y condiciones · Harbor Health/ }).click();
   await expect(page).toHaveURL(/\/es\/legal\/harbor-health\/$/);
   await page.getByRole('link', { name: 'artículo 16 de la Parte A' }).click();

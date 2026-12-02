@@ -1,12 +1,16 @@
 ---
 import { getLocale } from '../lib/i18n';
-import { legalUI, termsDocuments, termsRoute, termsSlugs } from '../lib/legal';
+import { cookiesRoute, cookiesUI, legalUI, termsDocuments, termsRoute, termsSlugs } from '../lib/legal';
 
+interface Props { preferences?: boolean }
+const { preferences = false } = Astro.props;
 const locale = getLocale(Astro.url.pathname);
 const { title } = legalUI[locale];
 ---
 
 <nav class="legal-links" aria-label={title}>
+  <a href={cookiesRoute(locale)}>{cookiesUI[locale].title}</a>
+  {preferences && <button type="button" data-consent-open hidden>{cookiesUI[locale].settings}</button>}
   {termsSlugs.map((slug) => {
     const route = termsRoute(locale, slug);
     return (
@@ -19,5 +23,6 @@ const { title } = legalUI[locale];
 
 <style>
   .legal-links { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; font-size: .82rem; }
-  .legal-links a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+  .legal-links a, .legal-links button { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+  .legal-links button { font: inherit; border: 0; background: transparent; padding: 0; cursor: pointer; }
 </style>

@@ -47,6 +47,13 @@ export function initSceneMotion() {
           },
         );
       });
+      const review = root.querySelector('[data-process-entry="review"]');
+      if (review) {
+        gsap.fromTo(review, { '--review-progress': 0.14 }, {
+          '--review-progress': 1, ease: 'none',
+          scrollTrigger: { trigger: review, start: 'top 88%', end: 'center 60%', scrub: 0.4 },
+        });
+      }
     },
     root,
   );

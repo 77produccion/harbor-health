@@ -11,7 +11,7 @@ const sceneIds = [
 const rules = {
   page_view: {},
   cta_click: {
-    action: ['access', 'app', 'professional-access', 'medical-editor', 'tour', 'trust'],
+    action: ['access', 'app', 'professional-access', 'medical-editor', 'tour', 'trust', 'how-it-works'],
     placement: ['header', 'hero', 'journey', 'professionals', 'closing', 'footer'],
   },
   section_view: { section: sceneIds },

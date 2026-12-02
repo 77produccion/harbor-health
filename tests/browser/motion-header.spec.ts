@@ -21,6 +21,7 @@ test('la cabecera mantiene geometría y navegación entre home e interiores', as
             top: style.top,
             left: style.left,
             background: style.backgroundColor,
+            glass: getComputedStyle(element, '::before').backdropFilter,
             radius: style.borderRadius,
             logoWidth: logo.width,
             links: [...element.querySelectorAll('.hw-desktop-nav a')].map((link) =>
@@ -30,6 +31,7 @@ test('la cabecera mantiene geometría y navegación entre home e interiores', as
           };
         });
       const initial = await snapshot();
+      expect(initial.glass).toContain('blur(');
       reference ??= initial;
       expect(initial).toEqual(reference);
       await page.evaluate(() => window.scrollTo(0, 250));
@@ -39,25 +41,18 @@ test('la cabecera mantiene geometría y navegación entre home e interiores', as
   }
 });
 
-test('la primera escena del recorrido tiene entrada sin ocultar sus controles', async ({
+test('la escena editorial abre su fondo con GSAP y permite ampliar la captura', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/es/');
-  const title = page.locator('#documents-title');
-  // La existencia del estado inicial comprueba que hay animación real,
-  // no solo un atributo de capítulo actualizado.
-  await expect(title).toHaveCSS('clip-path', /inset/);
-  const journeyTop = await page
-    .locator('[data-journey]')
-    .evaluate((el) => el.getBoundingClientRect().top + scrollY);
-  await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), journeyTop - 200);
-  await expect(title).toHaveCSS('clip-path', 'none');
-  await expect(page.locator('.hw-journey-stage')).toHaveCSS('visibility', 'visible');
-  await page.locator('[data-journey-chapter="levels"]').evaluate((el) => {
-    window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 112, behavior: 'instant' });
-  });
-  await expect(page.locator('[data-product-window]')).toHaveAttribute('data-mode', 'levels');
-  await expect(page.locator('[data-product-panel="levels"]')).toHaveCSS('opacity', '1');
-  await expect(page.locator('[data-product-mode="consultation"]')).toBeEnabled();
+  const chapter = page.locator('#documents');
+  const plate = chapter.locator('[data-health-plate]');
+  await expect(plate).toHaveCSS('clip-path', /inset\(11%/);
+  await chapter.locator('[data-health-visual]').evaluate((el) =>
+    window.scrollTo({ top: el.getBoundingClientRect().top + scrollY, behavior: 'instant' }),
+  );
+  await expect(plate).toHaveCSS('clip-path', 'inset(0%)');
+  await expect(chapter.getByRole('heading', { level: 2 })).toBeVisible();
+  await expect(chapter.locator('[data-capture-open]').first()).toBeVisible();
 });

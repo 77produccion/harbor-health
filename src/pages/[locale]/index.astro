@@ -15,7 +15,7 @@ const faq = home.scenes
 ---
 
 <HomeLayout {...home.data.seo} faq={faq} publishable={home.data.status === 'approved'}>
-  <HomeNav />
+  <HomeNav coverLanguage />
   <main id="contenido">
     <HomeScenes scenes={home.scenes.filter((scene) => scene.id !== 'closing')} />
   </main>

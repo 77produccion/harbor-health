@@ -1,0 +1,60 @@
+---
+import CommercialLayout from '../../../layouts/CommercialLayout.astro';
+import LivingHeader from '../../../components/living/LivingHeader.astro';
+import LivingFooter from '../../../components/living/LivingFooter.astro';
+import { getUI, locales } from '../../../lib/i18n';
+import { cookiesRoute, cookiesUI } from '../../../lib/legal';
+import '../../../styles/living.css';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+const { locale } = Astro.props;
+const copy = cookiesUI[locale];
+const ui = getUI(Astro.url.pathname);
+---
+
+<CommercialLayout title={`${copy.title} · Harbor Living`} description={copy.intro} branded={{ name: 'Harbor Living', kind: 'brand', route: cookiesRoute(locale) }} languageRoutes={locales.map((locale) => ({ locale, route: cookiesRoute(locale) }))}>
+  <a class="hw-skip skip-link" href="#contenido">{ui.a11y.skip}</a>
+  <LivingHeader {locale} />
+  <main id="contenido" class="living-main living-privacy">
+    <div class="living-wrap">
+      <div class="cookie-notice-copy">
+        <h1>{copy.title}</h1>
+        <p>{copy.intro}</p>
+        <button type="button" class="cookie-notice-settings" data-consent-open hidden>{copy.settings}</button>
+        <section>
+          <h2>{copy.storageTitle}</h2>
+          <p>{copy.storage}</p>
+        </section>
+        <section>
+          <h2>{copy.analyticsTitle}</h2>
+          <p>{copy.analytics}</p>
+        </section>
+        <section>
+          <h2>{copy.cacheTitle}</h2>
+          <p>{copy.cache}</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <LivingFooter {locale} />
+</CommercialLayout>
+
+<style>
+  .cookie-notice-copy { max-width: 46rem; }
+  .cookie-notice-copy p { max-width: 65ch; }
+  .cookie-notice-copy section { margin-block-start: 1.6rem; }
+  .cookie-notice-copy h2 { margin-block-end: .35rem; font-size: clamp(1.2rem, 3vw, 1.8rem); }
+  .cookie-notice-settings {
+    margin-block-start: .95rem;
+    min-height: 44px;
+    padding: .45rem .8rem;
+    border: 1px solid #4b695b;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font: 500 .85rem/1.3 'Poppins', system-ui, sans-serif;
+    cursor: pointer;
+  }
+</style>

@@ -1,7 +1,10 @@
 import { safeAttribution, safeEvent, readConsent } from '../lib/marketing-policy.mjs';
+import { revealCookieBanner, dismissCookieBanner } from './consent-motion';
 
 type Choice = 'accepted' | 'rejected';
 type Configuration = {
+  analytics: boolean;
+  showPrompt: boolean;
   provider: 'none' | 'ga4' | 'gtm';
   id: string | null;
   allowlists: Record<string, string[]>;
@@ -21,7 +24,7 @@ const signal = () =>
   Boolean((navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl);
 
 export function track(name: string, properties: Record<string, unknown> = {}) {
-  if (choice !== 'accepted' || signal()) return;
+  if (!config?.analytics || choice !== 'accepted' || signal()) return;
   const event = safeEvent(name, properties, document.documentElement.lang);
   if (!event) return;
   const attribution = safeAttribution(location.search, config?.allowlists);
@@ -86,10 +89,17 @@ export function initMarketing() {
   if (signal()) choice = 'rejected';
   const dialog = document.querySelector<HTMLDialogElement>('[data-consent-dialog]');
   const request = document.querySelector<HTMLElement>('[data-consent-request]');
+  let bannerAnimation: ReturnType<typeof revealCookieBanner> | undefined;
   const inView = new Set<string>();
   const measured = new Set<string>();
   let lastTrigger: HTMLElement | null = null;
   let pageMeasured = false;
+  function syncButtons() {
+    document.querySelectorAll<HTMLButtonElement>('dialog [data-consent-accept], dialog [data-consent-reject]').forEach((button) => {
+      const current = button.hasAttribute('data-consent-accept') ? 'accepted' : 'rejected';
+      button.setAttribute('aria-pressed', String(choice === current));
+    });
+  }
   function measurePage() {
     if (!pageMeasured && choice === 'accepted' && !signal()) {
       track('page_view');
@@ -112,14 +122,27 @@ export function initMarketing() {
     } catch {
       /* Use session memory when storage is unavailable. */
     }
-    if (request) request.hidden = true;
-    dialog?.close();
-    lastTrigger?.focus();
+    if (request && !request.hidden) {
+      bannerAnimation?.kill();
+      dismissCookieBanner(request);
+    }
+    syncButtons();
+    if (persist) {
+      dialog?.close();
+      if (lastTrigger && !lastTrigger.closest('[data-consent-request]')) lastTrigger.focus();
+    }
     if (config?.provider === 'ga4' && config.id)
       (window as unknown as Record<string, unknown>)[`ga-disable-${config.id}`] =
         choice !== 'accepted';
     if (choice === 'accepted') {
-      startProvider();
+      if (providerStarted) {
+        window.gtag?.('consent', 'update', {
+          analytics_storage: 'granted',
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+        });
+      } else startProvider();
       measurePage();
       measureVisible();
     } else
@@ -160,7 +183,9 @@ export function initMarketing() {
       button.disabled = true;
     });
   }
-  if (!choice && config.provider !== 'none' && request) request.hidden = false;
+  if (!choice && config.showPrompt && request) bannerAnimation = revealCookieBanner(request);
+  syncButtons();
+  if (!config.analytics) return;
   document.addEventListener('click', (event) => {
     const link =
       event.target instanceof Element

@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import CommercialLayout from '../../layouts/CommercialLayout.astro';
-import Header from '../../components/Header.astro';
+import HomeNav from '../../components/home/HomeNav.astro';
 import Footer from '../../components/Footer.astro';
 import EditorialPage from '../../components/EditorialPage.astro';
 import { getPageRoutes } from '../../lib/content';
@@ -20,8 +20,8 @@ const routes = await getPageRoutes(locale);
 const { Content } = await render(page);
 ---
 
-<CommercialLayout {...page.data.seo}>
-  <Header routes={routes} audience={page.data.audience} />
+<CommercialLayout {...page.data.seo} showLanguage={false}>
+  <HomeNav coverLanguage />
   <EditorialPage page={page} routes={routes}>
     <Content />
   </EditorialPage>

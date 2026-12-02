@@ -1,0 +1,83 @@
+---
+import type { HomeScene } from '../../lib/content';
+import { getLocale, getUI } from '../../lib/i18n';
+import { ArrowDown, BookOpen, FileText, Quote } from '@lucide/astro';
+import ProductCapture from '../ProductCapture.astro';
+import editorial from '../../../content/health-editorial.json';
+
+interface Props { scenes: HomeScene[] }
+const { scenes } = Astro.props;
+const ui = getUI(Astro.url.pathname);
+const copy = editorial[getLocale(Astro.url.pathname)];
+const story = [
+  { id: 'documents', capture: 'results', label: ui.product.file, variation: 'report' },
+  { id: 'levels', capture: 'laboratory', label: ui.product.reading, variation: 'explanation' },
+  { id: 'consultation', capture: 'questions', label: ui.product.questions, variation: 'questions' },
+] as const;
+---
+
+<section id="recorrido" class="health-story" data-health-story aria-label={ui.product.overviewDescription}>
+  <div class="health-story-nav-wrap">
+    <nav class="hw-wrap wrap health-story-nav" aria-label={ui.a11y.chapters}>
+      {story.map(({ id }, index) => (
+        <a href={`#${id}`} data-health-chapter-link={id}>
+          <span>{copy.chapters[index]}</span><ArrowDown size={15} aria-hidden="true" />
+        </a>
+      ))}
+    </nav>
+  </div>
+  {story.map(({ id, capture, label, variation }) => {
+    const scene = scenes.find((item) => item.id === id)!;
+    const [first, second] = scene.items;
+    return (
+      <section
+        id={id}
+        class:list={['health-story-chapter', `health-story-${variation}`]}
+        data-health-chapter={id}
+        data-home-scene={id}
+        aria-labelledby={`${id}-title`}
+      >
+        <div class="hw-wrap wrap health-story-grid">
+          <div class="health-story-copy">
+            <p class="health-story-kicker">{label}</p>
+            <h2 id={`${id}-title`} data-health-chapter-title>{scene.title}</h2>
+            {scene.paragraphs.map((text) => <p>{text}</p>)}
+          </div>
+          <div class="health-story-visual" data-health-visual>
+            <div class="health-story-plate" aria-hidden="true" data-health-plate></div>
+            <div class="health-story-inset" data-story-inset>
+              {id === 'documents' && (
+                <div class="health-report-sheet">
+                  <div class="health-illustration-label"><FileText size={21} aria-hidden="true" />{copy.reportPreview}</div>
+                  <h3>{first.title}</h3>
+                  {first.paragraphs.map((text) => <p>{text}</p>)}
+                  <ul class="health-report-types" role="list">
+                    {scene.items.slice(1).map((item) => <li>{item.title}</li>)}
+                  </ul>
+                </div>
+              )}
+              {id === 'levels' && (
+                <div class="health-explainer" data-health-explainer>
+                  <div class="health-illustration-label"><BookOpen size={21} aria-hidden="true" />{first.title}</div>
+                  <p class="health-explainer-example">{first.paragraphs[1]}</p>
+                  <div class="health-explainer-sources">
+                    <h3>{second.title}</h3>
+                    {second.paragraphs.map((text) => <p>{text}</p>)}
+                  </div>
+                </div>
+              )}
+              {id === 'consultation' && (
+                <div class="health-question">
+                  <div class="health-illustration-label"><Quote size={21} aria-hidden="true" />{copy.questionExample}</div>
+                  <blockquote><p>{first.title}</p></blockquote>
+                  {first.paragraphs.map((text) => <p>{text}</p>)}
+                </div>
+              )}
+              <ProductCapture id={capture} editorial linkOnly caption={label} linkText={copy.captureLink} />
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  })}
+</section>
