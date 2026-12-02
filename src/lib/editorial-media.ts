@@ -1,42 +1,30 @@
-// Recursos aportados por el responsable; son ilustrativos, no capturas clínicas.
+// Art direction by route and named scene. No positional photo fallback.
 export type EditorialMediaEntry = {
   hero: string;
-  detail: string;
-  accent: string;
-  closing: string;
+  heroSrcset?: string;
+  scenes?: Record<string, string>;
   video?: string;
 };
 
 export const editorialMedia: Record<string, EditorialMediaEntry> = {
   'health.how-it-works': {
-    hero: '/images/home-preparation-1536.webp',
-    detail: '/images/editorial-notes-1400.webp',
-    accent: '/images/home-documents-1400.webp',
-    closing: '/images/editorial-ocean-1600.webp',
+    hero: '/images/health-editorial-process-800.jpg',
+    heroSrcset: '/images/health-editorial-process-640.webp 640w, /images/health-editorial-process-1200.webp 1200w',
   },
   'health.trust': {
     hero: '/images/home-documents-1400.webp',
-    detail: '/images/editorial-writing-1400.webp',
-    accent: '/images/editorial-clinician-1000.webp',
-    closing: '/images/editorial-ocean-1600.webp',
+    heroSrcset: '/images/cinematic-documents-480.webp 480w, /images/cinematic-documents-800.webp 800w, /images/home-documents-1400.webp 1400w',
   },
   'health.professionals': {
     hero: '/images/home-clinician-poster-1600.webp',
-    detail: '/images/editorial-clinician-1000.webp',
-    accent: '/images/editorial-writing-1400.webp',
-    closing: '/images/editorial-ocean-1600.webp',
+    scenes: { 'patient-view': '/images/editorial-clinician-1000.webp' },
     video: '/videos/health-professional-720.mp4',
   },
   'health.demo': {
-    hero: '/images/editorial-questions-1400.webp',
-    detail: '/images/home-documents-1400.webp',
-    accent: '/images/editorial-writing-1400.webp',
-    closing: '/images/editorial-ocean-1600.webp',
+    hero: '/images/health-editorial-example-800.jpg',
+    heroSrcset: '/images/health-editorial-example-640.webp 640w, /images/health-editorial-example-1200.webp 1200w',
   },
   'health.access': {
     hero: '/images/home-professional-900.webp',
-    detail: '/images/home-preparation-1536.webp',
-    accent: '/images/editorial-questions-1400.webp',
-    closing: '/images/editorial-ocean-1600.webp',
   },
 };

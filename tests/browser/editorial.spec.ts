@@ -13,7 +13,7 @@ for (const route of ['como-funciona', 'conocimiento-y-limites', 'profesionales',
     await expect(page.locator('.editorial-page')).toHaveCount(0);
     for (const link of await page.locator('header a[href]').all()) expect(await link.getAttribute('href')).not.toContain('#');
     await page.locator('[data-visual-scene]').first().scrollIntoViewIfNeeded();
-    await expect(page.locator('[data-visual-scene] img').first()).toBeVisible();
+    await expect(page.locator('[data-visual-scene] :is(img, [data-product-illustration])').first()).toBeVisible();
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`/es/${route}/`);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
@@ -29,7 +29,27 @@ test('el ejemplo anterior conserva solo el contenido editorial, sin simulador', 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/es/ejemplo/');
   await expect(page.locator('[data-product-illustration="questions"] blockquote')).toBeVisible();
+  const report = page.locator('[data-product-illustration="review"]');
+  await expect(report.getByRole('row')).toHaveCount(5);
+  await expect(report).toContainText('Datos de prueba');
+  await expect(report.getByRole('row', { name: /HGB/ })).toContainText('13,8 g/dL');
+  await expect(page.locator('[data-product-illustration="questions"] li')).toHaveCount(8);
+  await expect(page.locator('[data-product-illustration]').filter({ hasText: 'Vista ilustrativa' })).toHaveCount(0);
   await expect(page.locator('[data-product-window], [data-download-pdf]')).toHaveCount(0);
+});
+
+test('las vistas interiores no comparten fotografías ni descargan capturas del producto', async ({ page }) => {
+  const images = new Map<string, string>();
+  for (const route of ['como-funciona', 'conocimiento-y-limites', 'profesionales', 'ejemplo', 'acceso']) {
+    await page.goto(`/es/${route}/`);
+    for (const path of await page.locator('[data-editorial-page] img').evaluateAll((nodes) =>
+      nodes.map((node) => (node as HTMLImageElement).getAttribute('src')!),
+    )) {
+      expect(path).not.toContain('/images/product/');
+      expect(images.get(path), `${path} se repite en ${route}`).toBeUndefined();
+      images.set(path, route);
+    }
+  }
 });
 
 for (const [route, motifs] of [

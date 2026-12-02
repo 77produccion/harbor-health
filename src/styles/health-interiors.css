@@ -168,3 +168,5 @@
   .sc-process-symbol { width: 39px; height: 39px; }
   .sc-process-symbol svg { width: 20px; }
 }
+.sc-hero-media > picture { display: contents; }
+.sc-example-views { display: grid; align-content: start; gap: 1rem; min-width: 0; }

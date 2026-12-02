@@ -37,28 +37,28 @@ const pageArt: Record<
     family: 'process',
     hero: 'split',
     closing: 'left',
-    prose: ['feature', 'panel'],
+    prose: ['quiet', 'quiet'],
     featureReverse: false,
   },
   'health.demo': {
     family: 'example',
     hero: 'stage',
     closing: 'center',
-    prose: ['feature'],
+    prose: ['quiet'],
     featureReverse: true,
   },
   'health.trust': {
     family: 'evidence',
     hero: 'manifesto',
     closing: 'left',
-    prose: ['feature', 'panel', 'quiet'],
+    prose: ['quiet', 'quiet', 'quiet'],
     featureReverse: true,
   },
   'health.professionals': {
     family: 'clinical',
     hero: 'cinema',
     closing: 'left',
-    prose: ['feature', 'quiet', 'quiet', 'panel'],
+    prose: ['feature', 'quiet', 'quiet', 'quiet'],
     featureReverse: false,
   },
   'health.access': {
@@ -91,13 +91,6 @@ const art = pageArt[page.data.id] ?? {
 const proseIds = sections
   .filter((section) => section.type === 'prose')
   .map((section) => section.id);
-const proseImages = [media.detail, media.accent, media.accent, media.detail] as const;
-
-function imageForProse(id: string) {
-  const proseIndex = proseIds.indexOf(id);
-  if (proseIndex < 0) return null;
-  return proseImages[proseIndex] ?? null;
-}
 
 const captureForSection = (id: string) => {
   if (page.data.id === 'health.professionals' && id === 'governance')
@@ -126,14 +119,10 @@ const captureForSection = (id: string) => {
       />
     ) : (
       <div class="sc-hero-media" aria-hidden="true">
-        <img
-          src={media.hero}
-          width="1536"
-          height="1024"
-          alt=""
-          fetchpriority="high"
-          loading="eager"
-        />
+        <picture>
+          {media.heroSrcset && <source type="image/webp" srcset={media.heroSrcset} sizes={art.hero === 'stage' ? '100vw' : '(max-width: 999px) 100vw, 54vw'} />}
+          <img src={media.hero} width="1200" height="800" alt="" fetchpriority="high" loading="eager" />
+        </picture>
       </div>
     )}
     <div class="sc-hero-copy" data-scene-copy>
@@ -191,7 +180,12 @@ const captureForSection = (id: string) => {
                 </article>
               ))}
             </div>
-            {page.data.id === 'health.demo' && <ProductIllustration variant="questions" question={sampleQuestion} />}
+            {page.data.id === 'health.demo' && (
+              <div class="sc-example-views">
+                <ProductIllustration variant="review" />
+                <ProductIllustration variant="questions" question={sampleQuestion} />
+              </div>
+            )}
             {section.noticeKey && (
               <p class="sc-notice">{shared[section.noticeKey as keyof typeof shared]}</p>
             )}
@@ -354,7 +348,7 @@ const captureForSection = (id: string) => {
 
     const proseIndex = proseIds.indexOf(section.id);
     const variant = art.prose[proseIndex] ?? 'quiet';
-    const image = imageForProse(section.id);
+    const image = media.scenes?.[section.id];
     const capture = captureForSection(section.id);
 
     return (

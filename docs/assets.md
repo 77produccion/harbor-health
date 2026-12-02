@@ -51,6 +51,8 @@ Las fotografías de `ScenePhoto.astro` usan ocho variantes `cinematic-{preparati
 
 Cada motivo `health-atmosphere-*` tiene recortes 4:5 para móvil (480 y 720 px) y 16:9 para escritorio (800 y 1280 px); WebP preferente y JPEG progresivo de respaldo. El build sirve solo variantes locales optimizadas, no los PNG fuente ni una API de imágenes. Las capas tienen carga diferida, prioridad baja, máscara hacia el texto y menor opacidad en móvil. No deben contener información necesaria para entender la sección.
 
+Las portadas de Cómo funciona y Ejemplo usan dos composiciones distintas generadas con GPT Images (`health-editorial-process-*` y `health-editorial-example-*`): escáner con papel en blanco y preparación de una libreta, respectivamente. Son imágenes ambientales: no describen equipos requeridos, usuarios ni datos reales. Se sirven como WebP de 640/1200 px o JPEG de respaldo. Las fotos interiores se asignan por identificador de sección en `src/lib/editorial-media.ts` y no se heredan entre rutas.
+
 ## Capturas de producto
 
 `content/product-captures.json` contiene dimensiones, pies y textos alternativos de las ocho capturas integradas, además de los controles del visor en siete idiomas. Las capturas siguen en inglés, con `lang="en"`, sin simular traducciones de la interfaz. `ProductCapture.astro` proporciona carga diferida, fuentes responsive y enlaces a la imagen completa. Con JavaScript, `src/scripts/capture-viewer.ts` abre un diálogo en la misma página, con entrada/salida suave, zoom, desplazamiento de la imagen ampliada, Escape, cierre exterior y retorno del foco. La imagen completa se carga al abrir el visor. Sin JavaScript, el enlace conserva su destino en la misma pestaña; no abre ventanas nuevas.
