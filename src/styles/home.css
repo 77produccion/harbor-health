@@ -1275,9 +1275,6 @@ summary:focus-visible {
 .hw-brand-slogan span {
   display: block;
 }
-.hw-footer-bottom .hw-link {
-  color: #dbe7f3;
-}
 
 @media (max-width: 999px) {
   .hw-hero::before {
@@ -1612,9 +1609,6 @@ summary:focus-visible {
   }
   .hw-footer-bottom {
     grid-template-columns: 1fr 1fr;
-  }
-  .hw-footer-bottom > button {
-    justify-self: start;
   }
 }
 @media (max-width: 639px) {

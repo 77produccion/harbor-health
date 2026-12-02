@@ -104,7 +104,7 @@ test('metadatos, schema y endpoints GEO no filtran borradores ni inventan canoni
   expect((await request.get('/images/og-health.png')).status()).toBe(200);
 });
 
-test('sin consentimiento no se mide; aceptar emite una sola página y solo datos permitidos', async ({ page }) => {
+test('sin proveedor configurado no se mide aunque se acepte el consentimiento', async ({ page }) => {
   await page.addInitScript(() => {
     (window as unknown as { events: unknown[] }).events = [];
     window.addEventListener('harbor:measurement', event => (window as unknown as { events: unknown[] }).events.push((event as CustomEvent).detail));
@@ -118,14 +118,14 @@ test('sin consentimiento no se mide; aceptar emite una sola página y solo datos
   await banner.getByRole('button', { name: 'Configurar', exact: true }).click();
   await page.getByRole('button', { name: 'Aceptar medición', exact: true }).click();
   await expect(banner).toBeHidden();
-  await page.getByRole('button', { name: 'Preferencias de medición', exact: true }).click();
+  await page.getByRole('button', { name: 'Ajustes de cookies', exact: true }).click();
   await page.getByRole('button', { name: 'Aceptar medición', exact: true }).click();
   const events = await page.evaluate(() => (window as unknown as { events: Record<string, unknown>[] }).events);
-  expect(events.filter(item => item.event === 'page_view')).toHaveLength(1);
+  expect(events).toEqual([]);
   expect(JSON.stringify(events)).not.toContain('secret');
   expect(JSON.stringify(events)).not.toContain('patient-name');
   expect(external).toEqual([]);
-  await page.getByRole('button', { name: 'Preferencias de medición', exact: true }).click();
+  await page.getByRole('button', { name: 'Ajustes de cookies', exact: true }).click();
   await page.getByRole('button', { name: 'Solo necesarias', exact: true }).click();
   const before = (await page.evaluate(() => (window as unknown as { events: unknown[] }).events)).length;
   await page.locator('#hero [data-marketing-action="how-it-works"]').click();
@@ -135,7 +135,7 @@ test('sin consentimiento no se mide; aceptar emite una sola página y solo datos
 test('la preferencia de privacidad del navegador impide activar medición', async ({ page }) => {
   await page.addInitScript(() => Object.defineProperty(navigator, 'globalPrivacyControl', { value: true }));
   await page.goto('/es/');
-  await page.getByRole('button', { name: 'Preferencias de medición', exact: true }).click();
+  await page.getByRole('button', { name: 'Ajustes de cookies', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Aceptar medición', exact: true })).toBeDisabled();
 });
 

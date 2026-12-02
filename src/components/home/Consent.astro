@@ -11,7 +11,8 @@ const copy = cookiesUI[locale];
 const { analytics = false, showPrompt = false } = Astro.props;
 interface Props { analytics?: boolean; showPrompt?: boolean }
 const configuration = {
-  ...measurementConfig(analytics ? import.meta.env.PUBLIC_GA4_ID : undefined, analytics ? import.meta.env.PUBLIC_GTM_ID : undefined),
+  ...measurementConfig(import.meta.env.PUBLIC_GA4_ID, import.meta.env.PUBLIC_GTM_ID),
+  enabledOnPage: analytics,
   analytics,
   showPrompt,
   allowlists: policy.attributionAllowlist,
@@ -45,7 +46,7 @@ const configuration = {
     </div>
   </div>
 </aside>}
-<dialog class="harbor-consent-dialog" data-consent-dialog aria-labelledby="measurement-title">
+<dialog id="cookie-settings" class="harbor-consent-dialog" data-consent-dialog aria-labelledby="measurement-title">
   <button type="button" class="harbor-consent-close" data-consent-close aria-label={ui.consent.close}>
     <X size={22} aria-hidden="true" />
   </button>
@@ -55,12 +56,22 @@ const configuration = {
   <p data-privacy-signal hidden>
     {ui.consent.privacySignal}
   </p>
+  <div aria-live="polite">
+    <p data-consent-status="accepted" hidden>{ui.consent.statusAccepted}</p>
+    <p data-consent-status="rejected" hidden>{ui.consent.statusRejected}</p>
+    <p data-consent-status="unset" hidden>{ui.consent.statusUnset}</p>
+  </div>
   <p><a href={cookiesRoute(locale)}>{copy.title}</a></p>
   <div class="harbor-consent-actions">
     <button type="button" data-consent-reject>{ui.consent.reject}</button>
     <button type="button" data-consent-accept>{ui.consent.accept}</button>
   </div>
 </dialog>
+
+<script>
+  import { initMarketing } from '../../scripts/marketing';
+  initMarketing();
+</script>
 
 <style>
   .harbor-consent-request,

@@ -9,6 +9,27 @@ const copy = {
   de: ['Verstehe deine Laborergebnisse.', 'so-funktioniert-es', 'wissen-und-grenzen'],
   pap: ['Komprondé bo resultadonan di laboratorio.', 'kon-e-ta-funshona', 'konosementu-i-limitashonnan'],
 };
+for (const [browserLocale, selectedLocale] of [['es-CO', 'es'], ['nl-NL', 'nl']]) {
+  test.describe(`Navegador en ${browserLocale}`, () => {
+    test.use({ locale: browserLocale });
+
+    test('la entrada inicial está en inglés y respeta el idioma elegido', async ({ page }) => {
+      await page.goto('/');
+      await expect(page).toHaveURL('/en/harbor-living/');
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+
+      await page.locator('.language-trigger').click();
+      await page.locator(`#language-options a[hreflang="${selectedLocale}"]`).click();
+      await expect(page).toHaveURL(`/${selectedLocale}/harbor-living/`);
+      await expect(page.locator('html')).toHaveAttribute('lang', selectedLocale);
+
+      await page.getByRole('banner').getByRole('link', { name: 'Harbor Health' }).click();
+      await expect(page).toHaveURL(`/${selectedLocale}/`);
+      await expect(page.locator('html')).toHaveAttribute('lang', selectedLocale);
+    });
+  });
+}
+
 for (const [locale, [title, how, trust]] of Object.entries(copy)) {
   test(`${locale}: Living tiene ruta y selector propios`, async ({ page }) => {
     await page.goto(`/${locale}/`);
