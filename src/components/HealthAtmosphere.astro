@@ -1,15 +1,17 @@
 ---
 interface Props {
-  motif: 'paper' | 'reference' | 'access' | 'tide';
+  motif: 'paper' | 'reference' | 'access' | 'tide'
+    | 'closing-home' | 'closing-process' | 'closing-example' | 'closing-clinical' | 'closing-access';
   tone?: 'light' | 'dark';
+  closing?: boolean;
 }
-const { motif, tone = 'light' } = Astro.props;
+const { motif, tone = 'light', closing = false } = Astro.props;
 const base = `/images/health-atmosphere-${motif}`;
 const mobile = '(max-width: 699px)';
-const desktopSizes = motif === 'tide' ? '100vw' : motif === 'access' ? '50vw' : '62vw';
+const desktopSizes = closing ? '100vw' : motif === 'access' ? '50vw' : '62vw';
 ---
 
-<div class="health-atmosphere" data-health-atmosphere={motif} data-tone={tone} aria-hidden="true">
+<div class:list={['health-atmosphere', closing && 'health-atmosphere-closing']} data-health-atmosphere={motif} data-tone={tone} aria-hidden="true">
   <picture>
     <source media={mobile} type="image/webp" srcset={`${base}-480.webp 480w, ${base}-720.webp 720w`} sizes="100vw" width="480" height="600" />
     <source media={mobile} type="image/jpeg" srcset={`${base}-480.jpg`} width="480" height="600" />
@@ -38,9 +40,15 @@ const desktopSizes = motif === 'tide' ? '100vw' : motif === 'access' ? '50vw' : 
   }
   .health-atmosphere[data-tone='dark'] { opacity: .34; }
   .health-atmosphere[data-health-atmosphere='access'] img { object-position: center 38%; }
-  .health-atmosphere[data-health-atmosphere='tide'] {
+  .health-atmosphere-closing[data-tone='dark'] {
     inset: 0;
-    mask-image: linear-gradient(108deg, transparent 12%, #000 78%);
+    opacity: .27;
+    mask-image: linear-gradient(105deg, transparent 12%, #000 86%);
+  }
+  .health-atmosphere-closing img { filter: grayscale(.8); }
+  .health-atmosphere-closing[data-health-atmosphere='closing-home'] {
+    inset-block-end: 25%;
+    mask-image: radial-gradient(ellipse at 90% 30%, #000 4%, transparent 76%);
   }
   .health-atmosphere[data-health-atmosphere='tide'] img { object-position: center 75%; }
   @media (max-width: 699px) {
@@ -50,7 +58,14 @@ const desktopSizes = motif === 'tide' ? '100vw' : motif === 'access' ? '50vw' : 
       mask-image: linear-gradient(170deg, #000, transparent 58%);
     }
     .health-atmosphere[data-tone='dark'] { opacity: .24; }
-    .health-atmosphere[data-health-atmosphere='tide'] { mask-image: linear-gradient(167deg, transparent 12%, #000); }
+    .health-atmosphere-closing[data-tone='dark'] {
+      opacity: .18;
+      mask-image: linear-gradient(155deg, #000 5%, transparent 83%);
+    }
+    .health-atmosphere-closing[data-health-atmosphere='closing-home'] {
+      inset-block-end: 50%;
+      mask-image: radial-gradient(ellipse at 90% 9%, #000 6%, transparent 85%);
+    }
   }
   @media (forced-colors: active), print {
     .health-atmosphere { display: none; }

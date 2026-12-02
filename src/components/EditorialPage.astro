@@ -74,7 +74,6 @@ const { page, routes } = Astro.props;
 const [hero, ...sections] = page.data.sections;
 const locale = getLocale(Astro.url.pathname);
 const isProcess = page.data.id === 'health.how-it-works';
-const isTrust = page.data.id === 'health.trust';
 const sampleQuestion = page.data.id === 'health.demo'
   ? (await getHome(locale)).scenes.find((scene) => scene.id === 'consultation')?.items[0]?.title
   : undefined;
@@ -87,6 +86,14 @@ const art = pageArt[page.data.id] ?? {
   prose: ['quiet'] as ProseVariant[],
   featureReverse: false,
 };
+const finalConversion = sections.findLast((section) => section.type === 'conversion');
+const closingMotifs = {
+  process: 'closing-process',
+  example: 'closing-example',
+  evidence: 'tide',
+  clinical: 'closing-clinical',
+  choice: 'closing-access',
+} as const;
 
 const proseIds = sections
   .filter((section) => section.type === 'prose')
@@ -326,14 +333,15 @@ const captureForSection = (id: string) => {
     }
 
     if (section.type === 'conversion') {
+      const final = section === finalConversion;
       return (
         <section
-          class:list={['sc-closing', `sc-closing-${art.closing}`]}
+          class:list={['sc-closing', `sc-closing-${art.closing}`, final && 'sc-closing-final']}
           id={section.id}
           data-visual-scene
           aria-labelledby={`section-${section.id}`}
         >
-          {isTrust && <HealthAtmosphere motif="tide" tone="dark" />}
+          {final && <HealthAtmosphere motif={closingMotifs[art.family]} tone="dark" closing />}
           <div class="sc-closing-copy" data-scene-copy>
             <h2 id={`section-${section.id}`}>{section.title}</h2>
             {section.text && <p>{section.text}</p>}

@@ -67,7 +67,7 @@ test('las imágenes aportadas cargan con recortes propios y originales conservad
   const hero = page.locator('[data-hero-image]');
   await expect(hero).toHaveAttribute('src', '/images/home-workspace-poster-1600.webp');
   await expect.poll(() => hero.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
-  for (const selector of ['[data-health-ending-photo] img']) {
+  for (const selector of ['[data-health-atmosphere="closing-home"] img']) {
     const image = page.locator(selector);
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);

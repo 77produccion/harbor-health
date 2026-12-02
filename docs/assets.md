@@ -53,6 +53,23 @@ Cada motivo `health-atmosphere-*` tiene recortes 4:5 para móvil (480 y 720 px) 
 
 Las portadas de Cómo funciona y Ejemplo usan dos composiciones distintas generadas con GPT Images (`health-editorial-process-*` y `health-editorial-example-*`): escáner con papel en blanco y preparación de una libreta, respectivamente. Son imágenes ambientales: no describen equipos requeridos, usuarios ni datos reales. Se sirven como WebP de 640/1200 px o JPEG de respaldo. Las fotos interiores se asignan por identificador de sección en `src/lib/editorial-media.ts` y no se heredan entre rutas.
 
+### Fondos de los CTA finales de Harbor Health
+
+Los seis cierres usan una base azul y un fondo decorativo estático por vista. `HealthAtmosphere.astro` limita la opacidad al 27 % en escritorio y al 18 % en móvil, antes del desvanecido. Se conserva el mismo esquema de recortes WebP y respaldo JPEG.
+
+| Vista | Fuente del motivo |
+| --- | --- |
+| Portada | `src/assets/health-notebook.jpg`, libreta de Unsplash documentada arriba. |
+| Cómo funciona | `editorial-writing-1400.webp`, detalle de manos escribiendo. |
+| Ejemplo | `editorial-questions-1400.webp`, la imagen original de preparación, reencuadrada para el cierre. |
+| Fuentes y límites | `health-atmosphere-tide-*`, superficie de agua generada. |
+| Profesionales | [Libro abierto junto a una planta · Pexels](https://www.pexels.com/photo/an-open-book-on-a-table-next-to-a-plant-15954750). |
+| Acceso | [Luz de ventana sobre pared azul · Pexels](https://www.pexels.com/photo/sun-shining-on-blue-wall-through-sheer-curtain-16260994). |
+
+Las dos imágenes de Pexels se usan con su [licencia de contenido](https://www.pexels.com/license/) y se sirven como derivados locales. Los fondos no son material clínico ni representan usuarios del producto.
+
+**Preselección de vídeo de stock, sin integrar:** [superficie marina en cámara lenta](https://www.pexels.com/video/serene-blue-ocean-surface-in-slow-motion-33937706), [escritura en una libreta](https://www.pexels.com/video/person-writing-on-a-notebook-8478110) y [páginas de un libro](https://www.pexels.com/video/close-up-view-of-the-flipping-pages-of-an-old-book-13617608). Para una prueba, seleccionar un tramo horizontal breve, sin audio, sin marcas ni texto legible, y conservar la imagen estática como respaldo.
+
 ## Capturas de producto
 
 `content/product-captures.json` contiene dimensiones, pies y textos alternativos de las ocho capturas integradas, además de los controles del visor en siete idiomas. Las capturas siguen en inglés, con `lang="en"`, sin simular traducciones de la interfaz. `ProductCapture.astro` proporciona carga diferida, fuentes responsive y enlaces a la imagen completa. Con JavaScript, `src/scripts/capture-viewer.ts` abre un diálogo en la misma página, con entrada/salida suave, zoom, desplazamiento de la imagen ampliada, Escape, cierre exterior y retorno del foco. La imagen completa se carga al abrir el visor. Sin JavaScript, el enlace conserva su destino en la misma pestaña; no abre ventanas nuevas.

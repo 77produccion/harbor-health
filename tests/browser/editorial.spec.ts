@@ -53,17 +53,20 @@ test('las vistas interiores no comparten fotografías ni descargan capturas del 
 });
 
 for (const [route, motifs] of [
-  ['como-funciona', ['paper']],
+  ['como-funciona', ['paper', 'closing-process']],
   ['conocimiento-y-limites', ['tide']],
-  ['profesionales', ['reference']],
-  ['ejemplo', []],
-  ['acceso', ['access']],
+  ['profesionales', ['reference', 'closing-clinical']],
+  ['ejemplo', ['closing-example']],
+  ['acceso', ['access', 'closing-access']],
 ] as const) {
   test(`${route}: fondos selectivos, adaptativos y sin bloquear enlaces`, async ({ page }) => {
     for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`/es/${route}/`);
       const layers = page.locator('[data-health-atmosphere]');
+      const closing = page.locator('.sc-closing-final');
+      await expect(closing.locator('[data-health-atmosphere]')).toHaveCount(1);
+      await expect(closing).toHaveCSS('background-color', 'rgb(6, 26, 51)');
       expect(await layers.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-health-atmosphere')))).toEqual(motifs);
       for (const layer of await layers.all()) {
         const img = layer.locator('img');

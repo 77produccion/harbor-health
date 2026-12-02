@@ -1,7 +1,6 @@
 ---
 import type { HomeScene } from '../../lib/content';
-import { Image } from 'astro:assets';
-import notebook from '../../assets/health-notebook.jpg';
+import HealthAtmosphere from '../HealthAtmosphere.astro';
 import HomeAction from './HomeAction.astro';
 import HomeTextLink from './HomeTextLink.astro';
 import LegalLinks from '../LegalLinks.astro';
@@ -16,6 +15,7 @@ const locale = getLocale(Astro.url.pathname);
 ---
 
 <footer id={scene.id} class="hw-section hw-closing health-ending closing" data-home-scene={scene.id}>
+  <HealthAtmosphere motif="closing-home" tone="dark" closing />
   <div class="hw-wrap wrap">
     <div class="health-ending-grid">
       <div class="health-ending-copy">
@@ -30,16 +30,6 @@ const locale = getLocale(Astro.url.pathname);
             <HomeTextLink id={id} placement="closing" />
           ))}
         </div>
-      </div>
-      <div class="health-ending-photo" aria-hidden="true" data-health-ending-photo>
-        <Image
-          src={notebook}
-          widths={[480, 800, 1200, 1600]}
-          sizes="(max-width: 819px) 90vw, 52vw"
-          format="webp"
-          alt=""
-          loading="lazy"
-        />
       </div>
     </div>
     <div class="hw-footer-bottom" data-closing-foot>

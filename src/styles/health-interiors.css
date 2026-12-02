@@ -39,6 +39,27 @@
 .sc-page:is(.sc-page-process, .sc-page-evidence, .sc-page-clinical) .sc-closing {
   background: radial-gradient(ellipse at 88% 14%, #24536b, transparent 70%), #061a33;
 }
+.sc-page .sc-closing.sc-closing-final {
+  color: #fff;
+  background: radial-gradient(ellipse at 87% 22%, #21516c, transparent 80%), #061a33;
+}
+.sc-page .sc-closing-final::after { content: none; }
+.sc-page .sc-closing-final .sc-closing-copy > p { color: #e6eef6; }
+.sc-page .sc-closing-final .sc-actions a.action:not(.action-secondary) {
+  color: #061a33;
+  background: #f7fbff;
+  border-color: #f7fbff;
+}
+.sc-page .sc-closing-final .sc-actions a.action-secondary {
+  color: #f2f8fb;
+  background: #061a33;
+  border-color: #c2d7e4;
+}
+.sc-page .sc-closing-final .sc-actions a.action:hover {
+  color: #061a33;
+  background: #d9edf7;
+  border-color: #d9edf7;
+}
 
 .sc-editorial-process {
   position: relative;

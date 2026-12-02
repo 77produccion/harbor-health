@@ -3,7 +3,7 @@ import { stat } from 'node:fs/promises';
 import test from 'node:test';
 import sharp from 'sharp';
 
-test('los cuatro fondos tienen recortes móviles, WebP adaptativos y respaldo JPEG ligero', async () => {
+test('los fondos tienen recortes móviles, WebP adaptativos y respaldo JPEG ligero', async () => {
   const variants = [
     [480, 600, 'webp', 35_000],
     [720, 900, 'webp', 65_000],
@@ -12,7 +12,10 @@ test('los cuatro fondos tienen recortes móviles, WebP adaptativos y respaldo JP
     [480, 600, 'jpg', 45_000],
     [800, 450, 'jpg', 50_000],
   ];
-  for (const motif of ['paper', 'reference', 'access', 'tide']) {
+  for (const motif of [
+    'paper', 'reference', 'access', 'tide',
+    'closing-home', 'closing-process', 'closing-example', 'closing-clinical', 'closing-access',
+  ]) {
     for (const [width, height, extension, budget] of variants) {
       const file = `public/images/health-atmosphere-${motif}-${width}.${extension}`;
       const { size } = await stat(file);
