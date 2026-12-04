@@ -3,7 +3,7 @@ import CommercialLayout from '../../../layouts/CommercialLayout.astro';
 import LivingHeader from '../../../components/living/LivingHeader.astro';
 import LivingFooter from '../../../components/living/LivingFooter.astro';
 import { getUI, locales } from '../../../lib/i18n';
-import { termsRoute, privacyRoute, privacyUI, privacyArticles, publicContactEmail } from '../../../lib/legal';
+import { termsRoute, privacyRoute, healthPrivacyRoute, privacyUI, privacyArticles, publicContactEmail } from '../../../lib/legal';
 import '../../../styles/living.css';
 
 export function getStaticPaths() {
@@ -23,7 +23,7 @@ const ui = getUI(Astro.url.pathname);
       <p>{copy.intro}</p>
       <ul>
         <li><a href={`${termsRoute(locale, 'harbor-living')}#article-${privacyArticles['harbor-living']}`}>{copy.title} · Harbor Living</a></li>
-        <li><a href={`${termsRoute(locale, 'harbor-health')}#article-${privacyArticles['harbor-health']}`}>{copy.title} · Harbor Health</a></li>
+        <li><a href={healthPrivacyRoute(locale)}>{copy.title} · Harbor Health</a></li>
       </ul>
       <p><a href={`mailto:${publicContactEmail}`}>{publicContactEmail}</a></p>
     </div>

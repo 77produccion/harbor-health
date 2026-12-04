@@ -1,0 +1,59 @@
+{
+  "title": "Deklarashon di privasidat di Harbor Health",
+  "description": "Kon Harbor Health ta usa informashon di kuenta i informenan di salú, kon funshonnan opshonal di inteligensia artifisial (IA) ta traha i kon bo por manehá òf eliminá bo informashon.",
+  "termsLabel": "Kondishonnan di Harbor Health",
+  "deletionLabel": "Eliminashon di kuenta di Harbor Health",
+  "originalLabel": "Lesa e vershon original na ingles",
+  "sections": [
+    {
+      "id": "operator",
+      "title": "Ken ta operá Harbor Health",
+      "paragraphs": [
+        "Integrative Wellness bv ta operá Harbor Health, inkluyendo e app mobil i su portal di kuenta di salú. Nos adrès ta FD Rooseveltweg 280, Curaçao, i nos number di registrashon ta 153971. Pa petishonnan tokante privasidat, manda un e-mail na info@myharborliving.com."
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Informashon ku nos ta usa",
+      "paragraphs": [
+        "Nos ta usa bo adrès di e-mail, bo identifikadó di kuenta i registronan di inisio di seshon pa krea bo kuenta, outentiká bo i mantené bo kuenta sigur. Bo profil por inkluí bo nòmber, fecha di nasementu, sekso biológiko, pais di residensia i idioma. Nos ta usa e detayenan aki pa verifiká si bo ta kumpli ku e rekerimentonan i pa mustra informashon relevante pa bo.",
+        "Ora bo subi un PDF òf un foto, saka un foto den e app òf pega teksto, nos ta risibí e material ku bo manda. E por inkluí nòmbernan, fechanan i otro detayenan den un informe. Nos ta usa e informenan, balornan di laboratorio, kondishonnan di salú i remedinan ku bo introdusí pa organisá bo registronan di salú i duna splikashonnan edukativo. Nos ta warda e resultadonan, preguntanan òf notanan ku bo skohe di konservá pa nan keda disponibel den bo kuenta.",
+        "Nos ta usa registronan di bo selekshonnan tokante privasidat, aktividat di kuenta i petishonnan di sosten pa respetá bo selekshonnan, kontestá petishonnan i protehá e servisio. Dunadónan outorisá di servisio por prosesá informashon na nos nòmber pa hospedá e servisio i proveé e funshonnan deskribí akinan. Nos no ta bende bo datonan personal."
+      ]
+    },
+    {
+      "id": "external-ai",
+      "title": "Prosesamentu opshonal dor di IA eksterno",
+      "paragraphs": [
+        "Den Konfigurashon, bou di Konsentimentu i privasidat, Harbor Health ta mustra avisonan separá pa e funshonnan ku por kompartí datonan personal ku un dunadó di servisio di IA eksterno. Nos avisonan ta identifiká OpenAI i Google Gemini komo posibel dunadónan di servisio. Loke un dunadó por risibí ta dependé di e funshon ku bo usa.",
+        "E funshon di ekstrakshon di informe por manda teksto di informe, fotografianan òf un PDF kompleto pa lesa i ekstraktá e resultadonan. E fail por kontené informashon ku ta identifiká un persona.",
+        "E funshon di preguntanan tokante un informe por manda e temanan selekshoná i teksto edukativo relashoná pa e dunadó por sugerí preguntanan. E funshon aki no ta manda e informe ni e balornan di su resultadonan.",
+        "Un splikashon tokante un tema di salú por manda e nòmber di un remedi òf di un kondishon di salú. Revishon di konsultashon, kaminda e ta disponibel, por manda e motibu di bo bishita, bo notanan i kualke resúmen ku bo atachá.",
+        "Bo por revisá i kambia bo selekshonnan den Konfigurashon, bou di Konsentimentu i privasidat. Bo por prepará preguntanan bo mes tambe."
+      ]
+    },
+    {
+      "id": "choices",
+      "title": "Investigashon i bo selekshonnan tokante privasidat",
+      "paragraphs": [
+        "Investigashon ta opshonal i ta desaktivá for di prinsipio. Si bo duna bo konsentimentu i bo informashon ta wòrdu usá pa investigashon, e informashon usá pa e propósito ei ta wòrdu anonimisá. Bo por kambia bo selekshon tokante investigashon den Konfigurashon.",
+        "Manda nos un e-mail pa puntra tokante bo informashon, pidi akseso òf korekshon, òf pidi nos pa eliminá e informashon. Nos por pidi bo pa verifiká ku bo tin kontrol di e kuenta. No manda kontraseña ni dokumentonan médiko atachá via e-mail. Bo mester tin por lo ménos 18 aña pa usa Harbor Health."
+      ]
+    },
+    {
+      "id": "retention",
+      "title": "Retenshon i eliminashon di kuenta",
+      "paragraphs": [
+        "Nos ta warda e registronan di bo kuenta pa proveé e servisio i respetá bo selekshonnan. Bo por eliminá bo kuenta di Harbor Health den Konfigurashon òf sigui e instrukshonnan pa eliminá kuenta den e enlase aki bou.",
+        "Despues ku e kuenta sera, nos ta eliminá bo resultadonan i splikashonnan den 30 dia, a ménos ku lei eksigí pa nos warda nan mas tempu. Pa motibu di seguridat i auditoria, nos ta warda registronan limitá di seguridat i auditoria i un referensia interno di kuenta sin datonan di akseso. Harbor Family tin un proseso separá pa eliminá kuenta."
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Seguridat i kambionan na e deklarashon aki",
+      "paragraphs": [
+        "Nos ta usa HTTPS pa protehá komunikashon ku Harbor Health i kontrolnan di akseso na kuenta pa limitá akseso na bo informashon. Si e deklarashon aki kambia, e vershon vigente lo ta disponibel riba e página aki. Si bo tin pregunta, tuma kontakto ku nos na info@myharborliving.com."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Datenschutzerklärung von Harbor Health",
+  "description": "Wie Harbor Health Kontodaten und Gesundheitsberichte verwendet, wie optionale KI-Funktionen arbeiten und wie Sie Ihre Daten verwalten oder löschen können.",
+  "termsLabel": "Nutzungsbedingungen von Harbor Health",
+  "deletionLabel": "Harbor Health-Konto löschen",
+  "originalLabel": "Englische Originalfassung lesen",
+  "sections": [
+    {
+      "id": "operator",
+      "title": "Wer Harbor Health betreibt",
+      "paragraphs": [
+        "Integrative Wellness bv betreibt Harbor Health, einschließlich der mobilen App und des dazugehörigen Portals für Gesundheitskonten. Unsere Anschrift lautet FD Rooseveltweg 280, Curaçao. Unsere Registernummer ist 153971. Anfragen zum Datenschutz richten Sie per E-Mail an info@myharborliving.com."
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Welche Daten wir verwenden",
+      "paragraphs": [
+        "Wir verwenden Ihre E-Mail-Adresse, Ihre Kontokennung und Aufzeichnungen zu Ihren Anmeldungen, um Ihr Konto einzurichten, Ihre Anmeldung zu überprüfen und Ihr Konto zu schützen. Ihr Profil kann Ihren Namen, Ihr Geburtsdatum, Ihr biologisches Geschlecht, Ihr Wohnsitzland und Ihre Sprache enthalten. Wir verwenden diese Angaben, um die Voraussetzungen für die Nutzung zu prüfen und Ihnen relevante Informationen anzuzeigen.",
+        "Wenn Sie eine PDF-Datei oder ein Foto hochladen, in der App ein Foto aufnehmen oder Text einfügen, erhalten wir die von Ihnen übermittelten Inhalte. Ein Bericht kann Namen, Datumsangaben und weitere Angaben enthalten. Wir verwenden die von Ihnen eingegebenen Berichte, Laborwerte, Erkrankungen und Medikamente, um Ihre Gesundheitsunterlagen zu ordnen und Ihnen Erläuterungen zu geben. Ergebnisse, Fragen oder Notizen, die Sie behalten möchten, speichern wir, damit sie in Ihrem Konto verfügbar bleiben.",
+        "Wir verwenden Aufzeichnungen über Ihre Datenschutzentscheidungen, Kontoaktivitäten und Supportanfragen, um Ihre Entscheidungen zu respektieren, Anfragen zu beantworten und den Dienst zu schützen. Beauftragte Dienstleister können in unserem Auftrag Daten verarbeiten, um den Dienst zu hosten und die hier beschriebenen Funktionen bereitzustellen. Wir verkaufen Ihre personenbezogenen Daten nicht."
+      ]
+    },
+    {
+      "id": "external-ai",
+      "title": "Optionale Verarbeitung durch externe KI",
+      "paragraphs": [
+        "In den Einstellungen unter „Zustimmung und Datenschutz“ zeigt Harbor Health separate Hinweise zu Funktionen an, die personenbezogene Daten an einen externen KI-Anbieter weitergeben können. In unseren Hinweisen nennen wir OpenAI und Google Gemini als mögliche Anbieter. Welche Daten ein Anbieter erhalten kann, hängt von der Funktion ab, die Sie verwenden.",
+        "Beim Auslesen eines Berichts können Berichtstext, Fotos oder eine vollständige PDF-Datei übermittelt werden, damit Befunde gelesen und extrahiert werden können. Die Datei kann Angaben enthalten, die Rückschlüsse auf die Identität zulassen.",
+        "Für Fragen zu einem Bericht können ausgewählte Themen und zugehörige Erläuterungen übermittelt werden, damit der Anbieter Fragen vorschlagen kann. Diese Funktion übermittelt weder den Bericht noch die darin enthaltenen Ergebniswerte.",
+        "Für eine Erläuterung zu einem Gesundheitsthema kann der Name eines Medikaments oder einer Erkrankung übermittelt werden. Bei der Durchsicht einer Konsultation können, sofern diese Funktion verfügbar ist, der Grund für Ihren Besuch, Ihre Notizen und die von Ihnen angehängten Zusammenfassungen übermittelt werden.",
+        "Sie können Ihre Auswahl in den Einstellungen unter „Zustimmung und Datenschutz“ einsehen und ändern. Sie können Fragen auch selbst vorbereiten."
+      ]
+    },
+    {
+      "id": "choices",
+      "title": "Forschung und Ihre Datenschutzentscheidungen",
+      "paragraphs": [
+        "Die Teilnahme an der Forschung ist freiwillig und standardmäßig deaktiviert. Wenn Sie zustimmen und Ihre Daten für Forschungszwecke verwendet werden, werden die zu diesem Zweck verwendeten Daten anonymisiert. Ihre Entscheidung zur Forschung können Sie in den Einstellungen ändern.",
+        "Schreiben Sie uns eine E-Mail, wenn Sie Fragen zu Ihren Daten haben, Auskunft oder Berichtigung wünschen oder uns um Löschung bitten möchten. Wir können Sie bitten, nachzuweisen, dass Sie das Konto kontrollieren. Senden Sie keine Passwörter oder medizinischen Anhänge per E-Mail. Sie müssen mindestens 18 Jahre alt sein, um Harbor Health nutzen zu können."
+      ]
+    },
+    {
+      "id": "retention",
+      "title": "Aufbewahrung und Kontolöschung",
+      "paragraphs": [
+        "Wir bewahren Ihre Kontodaten auf, um den Dienst bereitzustellen und Ihre Entscheidungen zu berücksichtigen. Sie können Ihr Harbor Health-Konto in den Einstellungen löschen oder der unten verlinkten Anleitung zur Kontolöschung folgen.",
+        "Wir löschen Ihre Ergebnisse und Erläuterungen innerhalb von 30 Tagen nach der Kontoschließung, sofern wir sie nicht aufgrund gesetzlicher Vorgaben länger aufbewahren müssen. Für Sicherheits- und Prüfzwecke bewahren wir in begrenztem Umfang Sicherheits- und Prüfprotokolle sowie eine interne Kontoreferenz ohne Zugangsdaten auf. Für Harbor Family gilt ein separates Verfahren zur Kontolöschung."
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Sicherheit und Änderungen dieser Datenschutzerklärung",
+      "paragraphs": [
+        "Wir schützen die Kommunikation mit Harbor Health durch HTTPS und begrenzen den Zugriff auf Ihre Daten durch Zugangskontrollen für Konten. Wenn sich diese Datenschutzerklärung ändert, finden Sie die aktuelle Fassung auf dieser Seite. Bei Fragen schreiben Sie an info@myharborliving.com."
+      ]
+    }
+  ]
+}

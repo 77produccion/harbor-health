@@ -1,0 +1,94 @@
+---
+import en from '../../../../content/legal/health-privacy/en.json';
+import es from '../../../../content/legal/health-privacy/es.json';
+import nl from '../../../../content/legal/health-privacy/nl.json';
+import fr from '../../../../content/legal/health-privacy/fr.json';
+import pt from '../../../../content/legal/health-privacy/pt.json';
+import de from '../../../../content/legal/health-privacy/de.json';
+import pap from '../../../../content/legal/health-privacy/pap.json';
+import Footer from '../../../components/Footer.astro';
+import Header from '../../../components/Header.astro';
+import CommercialLayout from '../../../layouts/CommercialLayout.astro';
+import { accountDeletionRoute } from '../../../lib/account-deletion';
+import { getPageRoutes } from '../../../lib/content';
+import { locales } from '../../../lib/i18n';
+import { healthPrivacyRoute, publicContactEmail, termsRoute } from '../../../lib/legal';
+
+const policies = { en, es, nl, fr, pt, de, pap };
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+
+const { locale } = Astro.props;
+const policy = policies[locale];
+const routes = await getPageRoutes(locale);
+const languageRoutes = locales.map((language) => ({ locale: language, route: healthPrivacyRoute(language) }));
+---
+
+<CommercialLayout
+  title={policy.title}
+  description={policy.description}
+  branded={{ name: 'Harbor Health', kind: 'legal', route: healthPrivacyRoute(locale) }}
+  languageRoutes={languageRoutes}
+  cookiePrompt={false}
+>
+  <Header routes={routes} />
+  <main id="contenido" class="health-privacy">
+    <article class="privacy-content" aria-labelledby="privacy-title">
+      <h1 id="privacy-title">{policy.title}</h1>
+      {locale !== 'en' && <p><a href={healthPrivacyRoute('en')} hreflang="en">{policy.originalLabel}</a></p>}
+      {policy.sections.map((section) => (
+        <section id={section.id} aria-labelledby={`${section.id}-title`}>
+          <h2 id={`${section.id}-title`}>{section.title}</h2>
+          {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </section>
+      ))}
+      <ul class="privacy-resources">
+        <li><a href={accountDeletionRoute(locale)}>{policy.deletionLabel}</a></li>
+        <li><a href={termsRoute(locale, 'harbor-health')}>{policy.termsLabel}</a></li>
+        <li><a href={`mailto:${publicContactEmail}`}>{publicContactEmail}</a></li>
+      </ul>
+    </article>
+  </main>
+  <Footer />
+</CommercialLayout>
+
+<style>
+  .health-privacy {
+    background: #f3f7fa;
+    color: #061a33;
+    padding-block: clamp(7rem, 14vw, 10rem) clamp(3rem, 9vw, 6rem);
+  }
+  .privacy-content {
+    width: min(43rem, calc(100% - 2.5rem));
+    margin-inline: auto;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.12;
+    margin: 0 0 1.25rem;
+  }
+  section {
+    border-block-start: 1px solid #ccd6df;
+    margin-block-start: 2rem;
+    padding-block-start: 1.5rem;
+    scroll-margin-block-start: 7rem;
+  }
+  h2 {
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+    line-height: 1.35;
+    margin: 0 0 .75rem;
+  }
+  .privacy-resources {
+    padding-inline-start: 1.25rem;
+    margin-block: 2rem 0;
+  }
+  a {
+    color: #3558b0;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+</style>

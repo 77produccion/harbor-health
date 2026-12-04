@@ -59,6 +59,10 @@ export function privacyRoute(locale: Locale) {
   return `/${locale}/legal/privacy/`;
 }
 
+export function healthPrivacyRoute(locale: Locale) {
+  return `/${locale}/legal/harbor-health-privacy/`;
+}
+
 export function cookiesRoute(locale: Locale) {
   return `/${locale}/legal/cookies/`;
 }
