@@ -3,7 +3,7 @@ import CommercialLayout from '../../../layouts/CommercialLayout.astro';
 import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import { getPageRoutes } from '../../../lib/content';
-import { getTerms, legalUI, relatedClause, termsRoute, termsSlugs } from '../../../lib/legal';
+import { getTerms, legalUI, privacyUI, privacyArticles, healthPrivacyRoute, relatedClause, termsRoute, termsSlugs } from '../../../lib/legal';
 import { locales } from '../../../lib/i18n';
 
 export function getStaticPaths() {
@@ -82,6 +82,9 @@ function groupBlocks(blocks: Block[]) {
                 </p>
               );
             })}
+            {slug === 'harbor-health' && section.number === privacyArticles['harbor-health'] && (
+              <a class="terms-privacy-link" href={healthPrivacyRoute(locale)}>{privacyUI[locale].title} · Harbor Health</a>
+            )}
           </section>
         ))}
       </article>
@@ -114,6 +117,7 @@ function groupBlocks(blocks: Block[]) {
   article section + section { margin-block-start: 2.5rem; }
   article h2 { border-bottom: 1px solid #d3dee7; padding-block-end: .6rem; margin-block-end: 1rem; }
   article p { display: grid; grid-template-columns: 3.5ch minmax(0, 1fr); gap: 1ch; margin-block: .75rem; }
+  .terms-privacy-link { display: inline-block; margin-block-start: .75rem; }
   .terms-number { font-variant-numeric: tabular-nums; white-space: nowrap; }
   article ul { padding-inline-start: 1.4em; margin-block: .75rem; }
   article li + li { margin-block-start: .55rem; }

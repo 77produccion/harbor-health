@@ -1,0 +1,59 @@
+{
+  "title": "Harbor Health Privacy Policy",
+  "description": "How Harbor Health uses account information and health reports, how optional AI features work, and how to manage or delete your information.",
+  "termsLabel": "Harbor Health terms",
+  "deletionLabel": "Harbor Health account deletion",
+  "originalLabel": "Read the original English version",
+  "sections": [
+    {
+      "id": "operator",
+      "title": "Who operates Harbor Health",
+      "paragraphs": [
+        "Integrative Wellness bv operates Harbor Health, including the mobile app and its health account portal. Our address is FD Rooseveltweg 280, Curaçao, and our registration number is 153971. For privacy requests, email info@myharborliving.com."
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Information we use",
+      "paragraphs": [
+        "We use your email address, account identifier and sign-in records to set up your account, authenticate you and keep it secure. Your profile can include your name, date of birth, biological sex, country of residence and language. We use these details to check eligibility and to show information relevant to you.",
+        "When you upload a PDF or photo, take a photo in the app or paste text, we receive the material you submit. It can include names, dates and other details in a report. We use reports, lab values, conditions and medications you enter to organize your health records and provide educational explanations. We save the results, questions or notes you choose to keep so they are available in your account.",
+        "We use records of privacy choices, account activity and support requests to honor your choices, respond to requests and protect the service. Authorized service providers may handle information on our behalf to host the service and provide the features described here. We do not sell your personal information."
+      ]
+    },
+    {
+      "id": "external-ai",
+      "title": "Optional processing by external AI",
+      "paragraphs": [
+        "Under Consents and privacy in Settings, Harbor Health shows separate notices for features that can share personal information with an external AI provider. Our notices identify OpenAI and Google Gemini as possible providers. What a provider may receive depends on the feature you use.",
+        "Report extraction may send report text, photographs or a complete PDF to read and extract findings. The file can contain identifying information.",
+        "Questions about a report may send selected topics and related educational text so the provider can suggest questions. This feature does not send the report or its result values.",
+        "An explanation about a health topic may send the name of a medication or condition. Consultation review, where available, may send the reason for your visit, your notes and any summaries you attach.",
+        "You can review and change your choices in Consents and privacy in Settings. You can also prepare questions yourself."
+      ]
+    },
+    {
+      "id": "choices",
+      "title": "Research and your privacy choices",
+      "paragraphs": [
+        "Research is optional and off by default. If you agree and your information is used for research, the information used for that purpose is anonymized. You can change your research choice in Settings.",
+        "Email us to ask about your information, request access or correction, or ask us to delete it. We may ask you to verify that you control the account. Keep passwords and medical attachments out of email. You must be at least 18 years old to use Harbor Health."
+      ]
+    },
+    {
+      "id": "retention",
+      "title": "Retention and account deletion",
+      "paragraphs": [
+        "Your account records are kept to provide the service and honor your choices. You can delete your Harbor Health account in Settings or follow the account deletion instructions linked below.",
+        "We delete your results and explanations within 30 days after account closure, unless the law requires us to retain them longer. We keep limited security and audit records and an internal account reference without credentials for security and audit purposes. Harbor Family has a separate account deletion process."
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Security and changes to this policy",
+      "paragraphs": [
+        "We use HTTPS to protect communication with Harbor Health and account access controls to limit access to your information. If this policy changes, the current version will be available on this page. Contact info@myharborliving.com if you have questions."
+      ]
+    }
+  ]
+}

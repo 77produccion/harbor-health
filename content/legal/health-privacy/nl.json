@@ -1,0 +1,59 @@
+{
+  "title": "Privacyverklaring van Harbor Health",
+  "description": "Hoe Harbor Health accountgegevens en medische rapporten gebruikt, hoe optionele AI-functies werken en hoe u uw gegevens kunt beheren of verwijderen.",
+  "termsLabel": "Voorwaarden van Harbor Health",
+  "deletionLabel": "Uw Harbor Health-account verwijderen",
+  "originalLabel": "Lees de oorspronkelijke Engelse versie",
+  "sections": [
+    {
+      "id": "operator",
+      "title": "Wie Harbor Health beheert",
+      "paragraphs": [
+        "Integrative Wellness bv beheert Harbor Health, inclusief de mobiele app en het bijbehorende portaal voor gezondheidsaccounts. Ons adres is FD Rooseveltweg 280, Curaçao, en ons registratienummer is 153971. Voor privacyverzoeken kunt u een e-mail sturen naar info@myharborliving.com."
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Welke gegevens we gebruiken",
+      "paragraphs": [
+        "We gebruiken uw e-mailadres, account-ID en gegevens over uw aanmeldingen om uw account aan te maken, uw identiteit bij het aanmelden te verifiëren en uw account te beveiligen. Uw profiel kan uw naam, geboortedatum, biologisch geslacht, woonland en taal bevatten. We gebruiken deze gegevens om te controleren of u in aanmerking komt en om informatie te tonen die voor u relevant is.",
+        "Wanneer u een pdf of foto uploadt, in de app een foto maakt of tekst plakt, ontvangen we het materiaal dat u aanlevert. Een rapport kan namen, datums en andere gegevens bevatten. We gebruiken de rapporten, laboratoriumwaarden, aandoeningen en geneesmiddelen die u aanlevert om uw gezondheidsdossier te ordenen en informatieve uitleg te geven. De resultaten, vragen of notities die u wilt bewaren, slaan we op zodat ze in uw account beschikbaar blijven.",
+        "We gebruiken gegevens over uw privacykeuzes, accountactiviteit en ondersteuningsverzoeken om uw keuzes te respecteren, op verzoeken te reageren en de dienst te beschermen. Gemachtigde dienstverleners kunnen namens ons gegevens verwerken om de dienst te hosten en de hier beschreven functies aan te bieden. We verkopen uw persoonsgegevens niet."
+      ]
+    },
+    {
+      "id": "external-ai",
+      "title": "Optionele verwerking door externe AI",
+      "paragraphs": [
+        "Onder ‘Toestemmingen en privacy’ in Instellingen toont Harbor Health afzonderlijke meldingen voor functies die persoonsgegevens met een externe AI-aanbieder kunnen delen. In onze meldingen noemen we OpenAI en Google Gemini als mogelijke aanbieders. Welke gegevens een aanbieder kan ontvangen, hangt af van de functie die u gebruikt.",
+        "Bij het uitlezen van een rapport kunnen de tekst van het rapport, foto's of een volledige pdf worden verstuurd om bevindingen te lezen en eruit te halen. Het bestand kan identificerende gegevens bevatten.",
+        "Bij vragen over een rapport kunnen geselecteerde onderwerpen en bijbehorende informatieve teksten worden verstuurd, zodat de aanbieder vragen kan voorstellen. Deze functie stuurt het rapport en de resultaatwaarden niet door.",
+        "Voor uitleg over een gezondheidsonderwerp kan de naam van een geneesmiddel of aandoening worden verstuurd. Bij het doornemen van een consult, als deze functie beschikbaar is, kunnen de reden voor uw bezoek, uw notities en eventuele door u toegevoegde samenvattingen worden verstuurd.",
+        "U kunt uw keuzes bekijken en wijzigen onder ‘Toestemmingen en privacy’ in Instellingen. U kunt ook zelf vragen voorbereiden."
+      ]
+    },
+    {
+      "id": "choices",
+      "title": "Onderzoek en uw privacykeuzes",
+      "paragraphs": [
+        "Onderzoek is optioneel en staat standaard uit. Als u toestemming geeft en uw gegevens voor onderzoek worden gebruikt, worden de voor dat doel gebruikte gegevens geanonimiseerd. U kunt uw keuze voor onderzoek wijzigen in Instellingen.",
+        "Stuur ons een e-mail als u vragen hebt over uw gegevens, inzage of correctie wilt vragen of ons wilt verzoeken uw gegevens te verwijderen. We kunnen u vragen aan te tonen dat u het account beheert. Stuur geen wachtwoorden of medische bijlagen per e-mail. U moet minstens 18 jaar oud zijn om Harbor Health te gebruiken."
+      ]
+    },
+    {
+      "id": "retention",
+      "title": "Bewaring en verwijdering van uw account",
+      "paragraphs": [
+        "We bewaren uw accountgegevens om de dienst te leveren en uw keuzes te respecteren. U kunt uw Harbor Health-account verwijderen in Instellingen of via de link hieronder de instructies voor accountverwijdering volgen.",
+        "We verwijderen uw resultaten en uitleg binnen 30 dagen na sluiting van uw account, tenzij wij die volgens de wet langer moeten bewaren. Voor beveiligings- en auditdoeleinden bewaren we een beperkt aantal beveiligings- en auditgegevens en een interne accountreferentie zonder inloggegevens. Voor Harbor Family geldt een aparte procedure voor accountverwijdering."
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Beveiliging en wijzigingen van deze privacyverklaring",
+      "paragraphs": [
+        "We gebruiken HTTPS om de communicatie met Harbor Health te beschermen en toegangscontroles voor accounts om de toegang tot uw gegevens te beperken. Als deze privacyverklaring wijzigt, staat de actuele versie op deze pagina. Stuur een e-mail naar info@myharborliving.com als u vragen hebt."
+      ]
+    }
+  ]
+}
